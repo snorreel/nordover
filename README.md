@@ -4,6 +4,7 @@ Et norsk ordspill til jul for familie og venner. Dere får fem «Nevn en …»-s
 
 ## Spill
 
+- På nett for alle, uten konto: https://snorreel.github.io/nordover/ (topplista lagres bare på hver enhet)
 - På claude.ai: https://claude.ai/artifact/J9X8ZabR7osuXfpQetxd1v (den delte topplista virker bare her)
 - Lokalt: last ned `index.html` og åpne den i en nettleser. Da lagres resultatene bare i den nettleseren.
 

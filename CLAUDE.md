@@ -7,6 +7,8 @@ Spillet er én selvstendig fil, `index.html`, uten avhengigheter. Norsk bokmål,
 Spillet ligger også som en artifact på claude.ai:
 https://claude.ai/artifact/J9X8ZabR7osuXfpQetxd1v
 
+Den åpne utgaven ligger på GitHub Pages, https://snorreel.github.io/nordover/, og bygges fra `index.html` på `main`.
+
 Eieren vil at alle endringer skal lagres i dette repoet. Derfor:
 
 1. Gjør endringen i `index.html` i repoet.
