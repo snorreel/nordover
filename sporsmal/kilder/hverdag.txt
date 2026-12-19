@@ -1,0 +1,121 @@
+# Hverdag: hjemme, jobb, skole og ting rundt oss
+
+? Nevn et yrke
+1: Lærer, Lege
+2: Sykepleier, Politi/politimann, Brannmann/brannkonstabel
+3: Snekker, Rørlegger, Elektriker, Kokk, Frisør
+4: Advokat, Tannlege, Bonde, Pilot, Ingeniør
+5: Butikkmedarbeider/kasserer, Bussjåfør/sjåfør, Journalist, Prest, Fisker
+6: Veterinær, Murer, Maler, Baker, Arkitekt, Programmerer
+7: Dommer, Psykolog, Bibliotekar, Postbud, Mekaniker, Rektor
+8: Gartner, Skomaker, Urmaker, Fotograf, Regnskapsfører, Farmasøyt
+9: Smed, Glassblåser, Sotare/feier, Tolk, Kranfører, Geolog
+10: Gullsmed, Tapetserer, Hovslager, Fyrvokter, Bøkker, Sadelmaker
+
+? Nevn noe man finner på et kjøkken
+1: Kjøleskap, Komfyr/ovn
+2: Kaffetrakter/kaffemaskin, Vask/kjøkkenvask, Mikrobølgeovn/mikro
+3: Oppvaskmaskin, Kjele, Stekepanne, Kniv, Vannkoker
+4: Brødrister, Skjærefjøl, Bestikk, Tallerkener, Glass
+5: Fryser, Sleiv, Stekespade, Ostehøvel, Rivjern
+6: Kjøkkenhåndkle, Avtrekksvifte/vifte, Mikser, Kjøkkenvekt, Krydderhylle
+7: Kjøkkenbenk, Brødboks, Durkslag, Hvitløkspresse, Vaffeljern
+8: Eggedeler, Morter, Salatslynge, Potetmoser, Kakerist
+9: Hakkekniv, Mandoline, Kjøkkenrull, Sous vide, Pastamaskin
+10: Pizzastein, Wok, Sitronpresse, Kjevle, Trakt
+
+? Nevn noe man finner på et bad
+1: Dusj, Toalett/do
+2: Tannbørste, Speil, Vask/servant, Badekar
+3: Sjampo, Såpe, Håndkle, Tannkrem
+4: Hårføner, Dopapir, Badematte, Balsam, Deodorant
+5: Bodylotion/krem, Barberhøvel, Sminke, Vaskemaskin, Hårbørste
+6: Dusjforheng, Tørketrommel, Kam, Plaster, Tannkrus
+7: Neglesaks, Bomullspinner, Badeand, Varmekabler, Vekt/badevekt
+8: Medisinskap, Ansiktsmaske, Pinsett, Tanntråd, Rettetang
+9: Fotfil, Bidé, Vannlås, Ventilasjon, Krølltang
+10: Sluk, Badebombe, Luffa, Bomullspads, Dusjhylle
+
+? Nevn et møbel
+1: Sofa, Stol
+2: Bord, Seng, Skap
+3: Kommode, Bokhylle, Lenestol, Spisebord
+4: Salongbord, Nattbord, Garderobeskap, Skrivebord
+5: Krakk, Benk, Puff, Hylle, TV-benk
+6: Gyngestol, Sovesofa, Køyeseng, Barskap, Sjeselong
+7: Skjenk, Vitrineskap, Kontorstol, Hjørnesofa, Speil
+8: Sekretær, Chaiselong, Barstol, Toalettbord, Kiste
+9: Kubbestol, Chesterfield, Pall, Himmelseng
+10: Divan, Taburett, Konsollbord, Ottoman, Stumtjener
+
+? Nevn noe man har med i sekken på tur
+1: Matpakke, Vannflaske/drikkeflaske
+2: Sjokolade/Kvikk Lunsj, Termos, Appelsin
+3: Ekstra klær, Regntøy, Sitteunderlag, Kart
+4: Kompass, Plaster/førstehjelpsskrin, Lue, Votter, Mobil
+5: Solkrem, Kniv, Hodelykt, Kakao, Pølser
+6: Fyrstikker, Ullgenser, Myggspray, Solbriller, Toalettpapir
+7: Primus, Grillpølser, Sovepose, Telt, Kikkert
+8: Turstoler, Engangsgrill, Bålpanne, Ekstra sokker, Powerbank
+9: Saks, Tau, Vindsekk, Tursokker, Fiskestang
+10: Kaffekjele, Vannrenser, Bjørnebjelle, Fløyte/signalfløyte, Bivuakksekk
+
+? Nevn et skolefag
+1: Matte/matematikk, Norsk
+2: Engelsk, Gym/kroppsøving, Naturfag
+3: Samfunnsfag, KRLE/RLE/religion, Musikk, Kunst og håndverk
+4: Historie, Geografi, Tysk, Spansk, Fransk
+5: Mat og helse, Fysikk, Kjemi, Biologi
+6: Programmering, Valgfag, Arbeidslivsfag, Psykologi
+7: Samisk, Rettslære, Økonomi, Sosiologi, Filosofi
+8: Kinesisk, Latin, Teknologi og forskningslære, Markedsføring
+9: Entreprenørskap, Kommunikasjon og kultur, Geofag, Sosialkunnskap
+10: Kroppsøvingsteori, Folkehelse, Gresk, Medier og kommunikasjon
+
+? Nevn noe som har hjul
+1: Bil, Sykkel
+2: Buss, Tog, Barnevogn
+3: Skateboard/rullebrett, Lastebil, Motorsykkel, Sparkesykkel
+4: Trikk, Traktor, Rullestol, Rulleskøyter, Handlevogn
+5: Fly, Koffert, Trillebår, Kontorstol, Kjerre
+6: Gressklipper, Campingvogn, Moped, Rullator, Gåstol
+7: Hjullaster, Gravemaskin, Brannbil, Ambulanse, Hestevogn
+8: Tilhenger, Rulleski, Segway, Hoverboard, Gokart
+9: Lekebil, Løpesykkel, Trehjulssykkel, Pariserhjul, Kanon
+10: Spinnrokk, Vannmølle, Marsrover/rover, Hamsterhjul
+
+? Nevn noe som er rundt
+1: Ball, Sol
+2: Hjul, Måne, Jordkloden/jorda, Appelsin
+3: Pizza, Tallerken, Mynt, Klokke
+4: Ring, Smultring/donut, Eple, Knapp, Ost
+5: Bolle, Pannekake, Tomat, Øye, Bobler/såpebobler
+6: Kule, Perle, Planet, Ballong, CD
+7: Rundkjøring, Hulahopring, Dartskive, Livbøye, Globus
+8: Kompass, Medalje, Pupill, Trommeskinn, Sirkel
+9: Kuppel, Kumlokk, Rattet, Linse, Erter
+10: Snøball, Lakrisrull, Hjulkapsel, Taklampe, Rundstykke
+
+? Nevn noe man kan samle på
+1: Frimerker, Mynter
+2: Kort/fotballkort, Pokémonkort, Steiner
+3: Klistremerker, Skjell, Bøker, Servietter
+4: Viskelær, Postkort, Figurer, Vinylplater/plater, Lego
+5: Penger, Sedler, Kapsler, Autografer, Tegneserier
+6: Fjær, Kopper, Krus, Ølbokser, Nøkkelringer
+7: Fingerbøl, Pins, Spillkort, Dukker, Biler/lekebiler
+8: Konvolutter, Fyrstikkesker, Insekter, Fossiler, Mineraler
+9: Billetter, Kokebøker, Snøkuler, Teskjeer, Ugler
+10: Kart, Kvitteringer, Pez-dispensere, Gamle telefoner, Bryggerietiketter
+
+? Nevn en hobby
+1: Strikking/strikke, Fotball
+2: Lesing/lese, Gaming/dataspill, Tegning/tegne
+3: Fiske, Baking/bake, Musikk, Trening, Dans
+4: Turgåing/gå tur, Fotografering, Matlaging, Hagearbeid, Sying
+5: Maling, Sang/kor, Jakt, Klatring, Ridning
+6: Hekling, Golf, Sjakk, Puslespill, Modellbygging
+7: Brodering, Keramikk, Snekring, Fuglekikking, Seiling
+8: Geocaching, Kalligrafi, Origami, Teater, Yoga
+9: Biavl/birøkt, Treskjæring, Frimerkesamling, Astronomi, Paragliding
+10: Modelltog, Smiing, Sopplukking, Vevning, Bokbinding

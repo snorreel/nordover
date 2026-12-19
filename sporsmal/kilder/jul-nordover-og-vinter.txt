@@ -1,0 +1,181 @@
+# Jul og vinter: reisen nordover, Arktis og kalde dager
+
+? Nevn noe som har med reinsdyr å gjøre [jul]
+1: Rudolf, Julenissen/nissen
+2: Slede/sleden, Gevir/horn, Samer/samisk
+3: Finnmark, Reinsdyrkjøtt/reinkjøtt, Lav/reinlav, Vidda/fjellvidda
+4: Finnbiff, Reindrift, Flokk/reinflokk, Lasso, Pels/reinskinn
+5: Joik, Lavvo, Kautokeino, Karasjok, Gjeter/reingjeter
+6: Kalv/reinkalv, Simle, Okse, Bukk, Sommerbeite, Vinterbeite
+7: Bidos, Øremerke/merking, Skilleanlegg/skilling, Reingjerde, Flytting/reinflytting
+8: Villrein, Hardangervidda, Rondane, Snøhetta, Dovrefjell
+9: Svalbardrein, Karibu, Tundra, Klover/klov, Bast, Kjørerein
+10: Pulk/pulkkjøring, Rajd, Reinkappkjøring, Reindriftsutøver, Duodji, Siida
+
+? Nevn et dyr som lever i Arktis [jul]
+1: Isbjørn, Reinsdyr/rein
+2: Sel, Hvalross, Fjellrev/polarrev
+3: Snøugle, Hval, Moskus/moskusokse, Lemen
+4: Narhval, Hvithval/beluga, Ulv/polarulv, Polarhare/snøhare
+5: Ringsel, Storkobbe, Grønlandssel, Grønlandshval, Rype/svalbardrype
+6: Polartorsk, Lomvi, Alkekonge, Polarmåke, Ærfugl, Snøspurv
+7: Røye, Krill, Hvalhai/grønlandshai, Kongeørn, Lunde
+8: Jerv, Hermelin/røyskatt, Kortnebbgås, Krykkje, Havhest
+9: Ismåke, Polarlomvi, Tyvjo, Fjæreplytt, Grønlandsulv
+10: Springhale, Amfipode, Vingesnegl, Isbjørnunge, Polarlomvi-koloni
+
+? Nevn noe man kan finne på Svalbard [jul]
+1: Isbjørn, Snø/is
+2: Longyearbyen, Gruver/kullgruve, Isbre/bre
+3: Snøscooter/snøskuter, Fjell, Reinsdyr/svalbardrein, Nordlys
+4: Mørketid, Midnattssol, Hvalross, Frøhvelvet/Svalbard globale frøhvelv
+5: Barentsburg, Ny-Ålesund, Hundespann/hunder, Fjellrev, Universitetet/UNIS
+6: Pyramiden, Permafrost, Sysselmesteren/sysselmannen, Kirken, Gevær
+7: Svalbardposten, Spitsbergen, Isfjorden, Polarforskere/forskning, Kull
+8: Nordaustlandet, Hornsund, Bjørnøya, Hopen, Kongsfjorden
+9: Svalbardrype, Kongsbreen, Hiorthfjellet, Taubanesentralen, Gamle taubaner
+10: Huset, Mine 7/Gruve 7, Svalbard lufthavn, Sveagruva, Kapp Linné, Jan Mayen
+
+? Nevn et sted i Nord-Norge [jul]
+1: Tromsø, Bodø
+2: Nordkapp, Lofoten, Alta
+3: Narvik, Hammerfest, Kirkenes, Harstad
+4: Vardø, Vadsø, Svolvær, Mo i Rana, Kautokeino
+5: Karasjok, Senja, Vesterålen, Andenes, Finnsnes
+6: Honningsvåg, Sortland, Mosjøen, Reine, Saltstraumen, Lyngen
+7: Stokmarknes, Brønnøysund, Sandnessjøen, Fauske, Skjervøy, Tana
+8: Henningsvåg, Kjøllefjord, Båtsfjord, Berlevåg, Mehamn, Lakselv
+9: Hamarøy, Kvaløya, Træna, Røst, Værøy, Nusfjord, Å
+10: Gamvik, Hasvik, Loppa, Kvænangen, Måsøy, Lebesby, Grense Jakobselv
+
+? Nevn noe som er hvitt [jul]
+1: Snø, Melk
+2: Isbjørn, Sukker, Papir
+3: Skyer/sky, Salt, Tenner/tann, Snømann
+4: Mel, Egg/eggehvite, Svane, Is
+5: Brudekjole, Måke, Ris, Joggesko, Kjøleskap
+6: Krem, Marshmallows, Bomull, Hvitløk, Tannkrem, Vaskemaskin
+7: Hvite hus/Det hvite hus, Sauer/sau, Snøugle, Klinikkfrakk/legefrakk, Kritt
+8: Månen, Elfenben, Porselen, Kokosnøtt-innmat/kokos, Liljer, Hermelin
+9: Gips, Fjellrev om vinteren, Kalk, Hvitveis, Maskeradedrakt-spøkelse/spøkelse
+10: Albino, Perlemor, Vatt, Tofu, Hvitt flagg, Marmor
+
+? Nevn noe som er kaldt [jul]
+1: Is, Snø
+2: Kjøleskap, Fryser, Iskrem
+3: Vinter, Nordpolen, Antarktis/Sydpolen, Isbiter
+4: Vann/isvann, Kulde, Vind, Metall
+5: Brus, Øl, Isbjørn, Fjellet, Havet
+6: Sibir, Grønland, Iskaffe, Frostrøyk, Kald hånd/hender
+7: Verdensrommet, Rimfrost, Fiskepinner, Is-te, Kaldbad
+8: Flytende nitrogen, Tørris, Gazpacho, Kald pizza, Isbre
+9: Absolutt nullpunkt, Pluto, Vostok-stasjonen, Kryotank, Kalde føtter
+10: Kaldfront, Kaldtvannskran, Kaldpressa juice, Kaldtbord, Kald krig
+
+? Nevn noe man kan gjøre inne når det er kaldt ute [jul]
+1: Se på TV/se film, Lese/lese bok
+2: Spille spill/brettspill, Bake, Spille dataspill
+3: Drikke kakao, Strikke, Sove, Tenne i peisen
+4: Legge puslespill, Tegne, Høre musikk, Lage mat
+5: Ha kosekveld, Spille kort, Pakke inn gaver, Ringe noen
+6: Bade, Synge, Danse, Trene, Lage pepperkakehus
+7: Male, Brodere, Bygge Lego, Skrive dikt, Rydde
+8: Sy, Hekle, Spille piano, Lage julekort, Skrive dagbok
+9: Lage origami, Spille sjakk, Lage stearinlys, Se på bilder
+10: Lage modellfly, Gjøre yoga, Lære et språk, Lage kubbelys, Sortere frimerker
+
+? Nevn noe som er godt å drikke når det er kaldt [jul]
+1: Kakao/varm sjokolade, Te
+2: Kaffe, Gløgg
+3: Solbærtoddy/toddy, Varm saft, Buljong, Suppe
+4: Melk, Varmt vann med sitron, Eplegløgg
+5: Chai, Irish coffee, Latte, Pepperminte
+6: Ingefærshot/ingefærte, Varm eplesaft, Gingerbread latte, Glühwein
+7: Kamillete, Rooibos, Grønn te, Kakao med krem, Varm melk med honning
+8: Nypete, Sjokoladedrikk med chili, Mate, Varm solbærsaft
+9: Gurkemeie-latte/gyllen melk, Varm blåbærsuppe, Salep, Sbiten
+10: Butterbeer, Kumis, Varm hyllebærsaft, Varm kirsebærsuppe
+
+? Nevn noe man kan skli eller ake på [jul]
+1: Akebrett, Kjelke
+2: Ski, Skøyter, Snowboard/snøbrett
+3: Rattkjelke, Stiga, Plastpose/søppelsekk, Sparkstøtting/spark
+4: Rumpebrett, Bananski, Is, Rumpa/baken
+5: Kjelke med ratt, Slede, Snøskuter, Badestamp-lokk
+6: Bob/bobsleigh, Skeleton, Aking, Isbane
+7: Langrennsski, Telemarksski, Glattisen, Isflak
+8: Badering, Plastlokk, Gummimatte, Pappeske
+9: Rutsjebane, Brødfjøl, Strykebrett, Smørbrett
+10: Akesekk, Toboggan, Luge, Brett av is, Isstol
+
+? Nevn noe man ser på himmelen om vinteren [jul]
+1: Nordlys, Stjerner
+2: Månen, Skyer, Snø/snøfall
+3: Fly, Fullmåne, Stjerneskudd, Polarstjernen/Nordstjernen
+4: Raketter/fyrverkeri, Melkeveien, Karlsvogna/Store bjørn, Fugler
+5: Venus/morgenstjernen, Orion, Satellitter/satellitt, Måneskinn
+6: Jupiter, Mars, Romstasjonen/ISS, Halvmåne, Solnedgang
+7: Perlemorskyer, Halo/haloring, Lilla himmel, Sola lavt på himmelen
+8: Sirius, Plejadene/syvstjernen, Kassiopeia, Komet
+9: Betelgeuse, Andromeda, Tvillingene, Måneglorie, Lysstolper
+10: Geminidene, Polarlys-korona, Zodiakallys, Kvadrantidene, Noctilucente skyer
+
+? Nevn en ting man trenger på en tur til Nordpolen [jul]
+1: Varme klær, Ski
+2: Telt, Mat, Sovepose, Slede/pulk
+3: Kompass, GPS, Votter, Lue, Gevær
+4: Primus/kokeapparat, Hunder/hundespann, Solbriller/snøbriller, Kart
+5: Satellittelefon, Fyrstikker, Termos, Ullundertøy, Dunjakke
+6: Kniv, Tau, Isøks, Nødpeilesender, Sjokolade, Førstehjelpsutstyr
+7: Kart og kompass, Brensel, Ekstra sokker, Hodelykt, Snøspade
+8: Isbjørnvakt, Drivstoff, Fettkrem, Pemmikan, Truger
+9: Tørrdrakt, Isskruer, Solcellepanel, Pulkseler, Rypefett
+10: Nansen-slede, Kajakk, Signalpistol, Sekstant, Polarskuta Fram/Fram
+
+? Nevn noe man finner i en peisestue eller på en hytte [jul]
+1: Peis, Ved
+2: Sofa, Lenestol, Ski, Lys
+3: Teppe/pledd, Spill, Bøker, Peiskrok
+4: Gyngestol, Kortstokk, Kakkelovn/vedovn, Lyktestaker
+5: Reinsdyrskinn/saueskinn, Gevir på veggen, Utedo, Gamle blader
+6: Fyrstikker, Gjestebok, Puslespill, Hyttebok, Termos
+7: Primus, Parafinlampe, Vedkurv, Rosemaling, Kubbestol
+8: Vannbøtte, Tinnkrus, Lusekofte, Gammel radio, Kubbelys
+9: Bilder av elg, Gammel klokke, Oljelampe, Strikkekurv, Vaffeljern
+10: Spikket kjepp, Fiskestang, Tørkestativ for votter, Bålpanne, Kaffekjele
+
+? Nevn en kjent polfarer eller oppdager [jul]
+1: Roald Amundsen/Amundsen, Fridtjof Nansen/Nansen
+2: Christoffer Columbus/Columbus, Børge Ousland/Ousland
+3: Liv Arnesen, Robert Scott/Scott, Thor Heyerdahl/Heyerdahl, Leiv Eiriksson/Leif Erikson
+4: Ernest Shackleton/Shackleton, Marco Polo, Vasco da Gama, Magellan/Ferdinand Magellan
+5: Robert Peary/Peary, Hjalmar Johansen, Erling Kagge/Kagge, Cecilie Skog, James Cook/Kaptein Cook
+6: Otto Sverdrup/Sverdrup, Eirik Raude/Eirik Raudes, Neil Armstrong, Lewis og Clark
+7: Frederick Cook, Ann Bancroft, Ranulph Fiennes, Monica Kristensen, Henry Hudson
+8: Umberto Nobile/Nobile, Matthew Henson, Willem Barentsz/Barentsz, Vitus Bering/Bering, John Franklin
+9: Salomon August Andrée/Andrée, Knud Rasmussen, Helge Ingstad, Tryggve Gran, Hanne Ingstad
+10: Oscar Wisting, Olav Bjaaland, Adrien de Gerlache, Douglas Mawson, Nils Nordenskiöld/Adolf Erik Nordenskiöld
+
+? Nevn noe som henger i et vindu i desember [jul]
+1: Adventsstjerne/stjerne, Lysestake/adventslysestake
+2: Julestjerne, Lys/lyslenke, Julegardiner/gardiner
+3: Kranser/krans, Julehjerte/julehjerter, Nisser
+4: Papirstjerne, Juletrepynt, Snøfnugg, Englelenke
+5: Adventskalender, Lysbue, Glitter, Ullsokker
+6: Mistelten, Kongler, Vindusklistremerker, Julekuler
+7: Blomster/julerose, Amaryllis, Halmstjerne, Pepperkaker
+8: Glassengel, Lysslynge, Fuglemat, Sølvlametta
+9: Frostroser, Tegninger, Fröbelstjerne, Silhuett av nissen
+10: Rimfrost, Postkort, Pepperkakehus, Juletrebelysning
+
+? Nevn noe man gjør på nyttårsaften [jul]
+1: Skyter opp raketter/fyrverkeri, Feirer/fest
+2: Skåler/skåle, Drikker champagne/musserende, Ser på fyrverkeri
+3: Teller ned, Spiser god mat, Ser kongens tale, Lager nyttårsforsett
+4: Kysser ved midnatt, Pynter seg, Danser, Spiser kalkun
+5: Spiser pinnekjøtt, Ser på TV, Spiller spill, Har bursdag
+6: Tenner stjerneskudd/stjerneskudd, Går på fest, Tar bilder, Blir sent oppe
+7: Ser revy/nyttårsrevy, Hører klokkene slå tolv, Spiser kransekake, Ringer venner
+8: Støper tinn, Spiser tolv druer, Hopper fra stolen ved midnatt, Ser Dinner for One
+9: Skriver forsett på lapp, Går i kirken, Ser nyttårskonserten fra Wien, Lager nyttårsbord
+10: Sover før tolv, Passer på hunden, Rydder raketter, Bader i havet, Ser stjernehimmel

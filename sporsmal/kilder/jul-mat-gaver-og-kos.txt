@@ -1,0 +1,145 @@
+# Jul og vinter: mat, gaver og julekos
+
+? Nevn noe som ligger i en julegodtepose eller konfekteske [jul]
+1: Sjokolade, Marsipan
+2: Twist, Kong Haakon, Non Stop
+3: Seigmenn, Smågodt, Mandler, Nøtter
+4: Firkløver, Daim, Kvikk Lunsj, Japp, Smash
+5: Appelsin/klementin, Fruktdrops, Lakris, Polkagris/kandisstokk
+6: Kremtopper, Melkesjokolade, Fudge, Kokosboller, Delicatoboller
+7: Valnøtter, Hasselnøtter, Fiken, Dadler, Karameller
+8: Trøfler, Konfekt med likør, Nougat, Krokan, Kokostopper
+9: Rosiner, Konfektrull, Sukkerkuler, Sukkerstenger, Gelehjerter
+10: Pastiller, Drops med mynte, Kandiserte frukter, Pepperkakehjerte, Sjokoladepenger/gullpenger
+
+? Nevn noe som kan lages av marsipan [jul]
+1: Marsipangris/gris, Marsipankake
+2: Marsipanbrød, Konfekt, Marsipanfigurer
+3: Kransekake, Frukt av marsipan/marsipanfrukt, Nisser, Prinsesskake
+4: Marsipanroser, Marsipanpoteter, Julekonfekt, Hjerter
+5: Mandelmasse, Sjokoladekonfekt, Marsipanlokk, Dyr
+6: Snømenn, Kakepynt, Juletrær, Marsipanstang/Ritter
+7: Napoleonskake, Kvæfjordkake, Bløtkake, Marsipankuler
+8: Marsipanbokstaver, Bryllupskakepynt, Stjerner, Bamser
+9: Pepperkaker med marsipan, Wienerbrød, Mandelbunn
+10: Calisson, Mazapán, Lübecker Marzipan, Mozartkugeln, Reinsdyr
+
+? Nevn en julegave man kan lage selv [jul]
+1: Tegning, Julekort
+2: Strikkede sokker/sokker, Votter, Lue, Pepperkaker
+3: Skjerf, Smykker, Konfekt, Stearinlys/lys
+4: Julekule, Kalender, Fotoalbum, Syltetøy
+5: Brodert duk, Keramikk, Bilde/maleri, Gavekort med tjenester
+6: Fuglebrett, Spikket kniv, Halmstjerne, Pute, Kakemiks på glass
+7: Såpe, Badesalt, Granola, Lappeteppe, Dikt
+8: Leirskulptur, Hjemmelaget pesto, Lysestake, Sukkerskrubb
+9: Fotokalender, Brent mandel, Smykkeskrin, Treskål
+10: Sang, Spilleliste, Pakke med frø, Luktepose, Kortspill
+
+? Nevn noe som lukter jul [jul]
+1: Pepperkaker, Gran/juletre
+2: Ribbe, Kanel, Gløgg
+3: Pinnekjøtt, Appelsin, Nellik, Stearinlys/lys
+4: Klementiner, Julekaker, Kakebaking, Røkelse
+5: Lutefisk, Peis/vedfyring, Risengrynsgrøt, Kardemomme
+6: Appelsin med nellik, Kaffe, Sirup, Brente mandler
+7: Julerose, Hyasint, Krydderkake, Surkål, Rødkål
+8: Sjokolade, Muskat, Stjerneanis, Ingefær
+9: Kirken, Glasur, Ullgensere, Fyrstikker
+10: Svisker, Røkt kjøtt, Einer, Granbar i vasen
+
+? Nevn noe som er rødt og hvitt [jul]
+1: Nisselue, Julenissen
+2: Polkagris/kandisstokk, Norsk flagg/flagget, Coca-Cola
+3: Sopp/fluesopp, Dompap, Peppermyntestokk, Julestrømpe
+4: Pakkebånd, Hjerter, Rutete duk, Danmark/dansk flagg
+5: Fyrtårn, Sperrebånd, Supporterskjerf, Trafikkjegle
+6: Sveits/sveitsisk flagg, Canada/kanadisk flagg, Polen, Østerrike
+7: Tannkrem med striper, Redningsbøye, Brannbil-stige, Bommer på vegen/bom
+8: Japans flagg, Indonesias flagg, Sjakkbrett-duk, Sykebil
+9: Sjømerker, Perus flagg, Pølsevogn, Sirkustelt
+10: Hvor er Willy/Willy/Wally, Arsenal, Lykkehjul, Sjøredningsskøyte
+
+? Nevn noe man gjør for å forberede jula [jul]
+1: Baker, Handler julegaver/kjøper gaver
+2: Pynter, Vasker/julevask, Pakker inn gaver
+3: Skriver julekort, Kjøper juletre, Lager mat, Pynter treet
+4: Tenner adventslys, Lager pepperkakehus, Planlegger, Lager julekonfekt
+5: Henter juletre i skogen, Henger opp lys, Stryker duker, Lager julegrøt
+6: Kjøper ribbe, Bestiller pinnekjøtt, Pusser sølvtøy, Rydder
+7: Lager lutefisk, Kjører hjem, Lager julenek, Øver på julesanger
+8: Klipper julehjerter, Lager kransekake, Skifter gardiner, Pusser vinduer
+9: Setter ut mat til nissen, Skifter sengetøy, Lager sylte, Feier pipa
+10: Lager julefilmliste, Henger opp mistelten, Vasker bilen, Lager ønskeliste
+
+? Nevn en julekalender på TV [jul]
+1: Jul i Blåfjell, Jul på Månetoppen
+2: Jul i Skomakergata, Nissene på låven, Snøfall
+3: Amalies jul, Jul i Svingen, Stjernestøv
+4: Nissene over skog og hei, Kometkameratene
+5: Sunes jul, Mysteriet på Greveholm
+6: Pagten, Nissebanden
+7: The Julekalender, Jesus & Josefine/Jesus og Josefine
+8: Absalons hemmelighed/Absalons hemmelighet, Tjuvarnas jul
+9: Julestjerner, Hotell Gyllene Knorren
+10: Jul på Vesterbro, Brødrene Mortensens jul
+
+? Nevn noe som kan smelte [jul]
+1: Is/iskrem, Snø
+2: Snømann, Sjokolade, Smør
+3: Istapper, Stearinlys/lys, Ost
+4: Isbre, Hjertet/et hjerte, Plast, Voks
+5: Metall, Glass, Sukker, Havis
+6: Polarisen, Permafrost, Gull, Jern, Karamell
+7: Bly, Tinn, Marshmallows, Lava/stein, Kakao
+8: Fett, Smult, Gelé, Gummi, Asfalt
+9: Snøengel, Frostroser, Tinnsoldat, Snøslott
+10: Lodd, Kvikksølv, Bivoks, Parafin, Lim
+
+? Nevn noe som er laget av ull [jul]
+1: Votter, Lue, Genser
+2: Sokker, Skjerf, Kofte/lusekofte
+3: Ullundertøy/stilongs, Teppe/pledd, Garn, Vest
+4: Mariusgenser, Strikkejakke, Dress, Pannebånd, Tøfler
+5: Filt, Tovede tøfler/tovede ting, Kåpe, Pulsvanter, Ullsåle
+6: Bunad, Hatt, Frakk, Teppe på gulvet, Nisselue
+7: Undertrøye, Babyull, Balaklava, Hettegenser, Sitteunderlag
+8: Kilt, Tweed, Merinogenser, Kashmir, Fiskelue
+9: Poncho, Alpakkaskjerf, Gobelin, Ryeteppe/rye
+10: Isolasjon, Tennisball, Biljardbord-duk, Pianohammere
+
+? Nevn en varm rett som er god om vinteren [jul]
+1: Lapskaus, Fårikål
+2: Suppe, Gryte/gryterett, Kjøttkaker
+3: Ertesuppe, Pinnekjøtt, Raspeballer/komle/kumle, Lasagne
+4: Elggryte/viltgryte, Reinsdyrgryte, Grøt, Chili con carne
+5: Kjøttsuppe, Fiskesuppe, Betasuppe, Taco
+6: Kålruletter, Biff stroganoff, Sodd, Ostefondue
+7: Finnbiff, Ribbe, Bacalao, Gulasj, Raclette
+8: Komle med sideflesk, Plukkfisk, Persetorsk, Graut
+9: Kumle med kålrabistappe, Rømmegrøt, Smalahove, Fenalår
+10: Boeuf bourguignon, Cassoulet, Pot-au-feu, Borsjtsj, Ramen
+
+? Nevn noe som glitrer eller glimter [jul]
+1: Glitter, Stjerner
+2: Julekuler, Snø, Diamant/diamanter
+3: Smykker, Gull, Sølv, Lys
+4: Paljetter, Is, Julepynt, Vann
+5: Ringer, Krystaller, Glass, Nordlys
+6: Lametta, Snøkrystall, Speil, Fyrverkeri
+7: Perler, Øyne, Kongekrone, Rimfrost, Sjøen i sola
+8: Glimmer, Discokule, Sølvbestikk, Edelstener
+9: Morgendugg, Fiskeskjell, Sølvpapir, Kråkesølv
+10: Pyritt/kattegull, Glitterlim, Ildfluer/lysfluer, Morild
+
+? Nevn noe man legger merke til på en kirke [jul]
+1: Kors, Klokker/kirkeklokker
+2: Tårn/kirketårn, Alter, Orgel
+3: Glassmalerier/vinduer, Benker, Prest, Lysestaker
+4: Prekestol, Døpefont, Kirkegård, Lys
+5: Spir, Kirkebok, Salmebok, Altertavle
+6: Krusifiks, Våpenhus, Kirkerotte, Kirkeskip, Klokkestabel
+7: Kor, Sakristi, Votivskip, Lysglobe
+8: Værhane/tårnhane, Mosaikk, Vannspyere/gargoyler, Kirkeklokketau
+9: Prekestolhimling, Epitafium, Kalk, Oblater
+10: Kirkestue, Dragehoder, Sydportal, Stavverk, Krypt

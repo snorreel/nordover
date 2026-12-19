@@ -1,0 +1,145 @@
+# Geografi: land, byer, natur og steder
+
+? Nevn et land i Afrika
+1: Egypt, Sør-Afrika
+2: Kenya, Nigeria, Marokko
+3: Etiopia, Ghana, Tanzania, Kongo/DR Kongo
+4: Algerie, Tunisia, Uganda, Somalia, Madagaskar
+5: Libya, Sudan, Senegal, Zimbabwe, Angola, Mosambik
+6: Kamerun, Rwanda, Mali, Zambia, Namibia, Botswana, Elfenbenskysten
+7: Sør-Sudan, Eritrea, Malawi, Niger, Tsjad, Burkina Faso, Sierra Leone, Liberia
+8: Gambia, Gabon, Benin, Togo, Guinea, Burundi, Mauritania, Lesotho
+9: Eswatini/Swaziland, Djibouti, Kapp Verde, Mauritius, Seychellene, Den sentralafrikanske republikk
+10: Ekvatorial-Guinea, Guinea-Bissau, Komorene, São Tomé og Príncipe, Vest-Sahara
+
+? Nevn et land i Asia
+1: Kina, Japan
+2: India, Thailand, Sør-Korea/Korea
+3: Vietnam, Nord-Korea, Indonesia, Filippinene, Pakistan
+4: Iran, Irak, Afghanistan, Saudi-Arabia, Israel, Tyrkia
+5: Malaysia, Singapore, Nepal, Sri Lanka, Bangladesh, Mongolia
+6: Kambodsja, Laos, Myanmar/Burma, Syria, Jordan, Libanon, Qatar, De forente arabiske emirater/Emiratene
+7: Kasakhstan, Usbekistan, Taiwan, Kuwait, Oman, Jemen, Bhutan
+8: Kirgisistan, Tadsjikistan, Turkmenistan, Bahrain, Maldivene, Brunei, Øst-Timor
+9: Aserbajdsjan, Georgia, Armenia, Palestina, Kypros
+10: Macao, Hongkong, Tibet, Kurdistan
+
+? Nevn et land i Sør-Amerika eller Mellom-Amerika
+1: Brasil, Argentina
+2: Mexico, Chile, Colombia, Peru
+3: Venezuela, Cuba, Ecuador, Bolivia
+4: Uruguay, Paraguay, Costa Rica, Jamaica, Panama
+5: Guatemala, Honduras, Nicaragua, El Salvador, Den dominikanske republikk
+6: Haiti, Puerto Rico, Belize, Bahamas, Guyana, Surinam
+7: Fransk Guyana, Trinidad og Tobago, Barbados, Grenada
+8: Saint Lucia, Dominica, Antigua og Barbuda, Curaçao, Aruba
+9: Saint Kitts og Nevis, Saint Vincent og Grenadinene, Falklandsøyene, Bermuda
+10: Caymanøyene, Turks- og Caicosøyene, Guadeloupe, Martinique, Bonaire
+
+? Nevn en hovedstad utenfor Europa
+1: Washington/Washington D.C., Tokyo
+2: Beijing/Peking, Canberra, Ottawa
+3: Kairo, New Delhi/Delhi, Bangkok, Buenos Aires, Mexico by/Mexico City
+4: Seoul, Brasília, Nairobi, Lima, Santiago, Moskva
+5: Teheran, Bagdad, Jerusalem, Hanoi, Manila, Jakarta, Havana, Bogotá
+6: Ankara, Riyadh, Kabul, Islamabad, Kathmandu, Pretoria, Wellington, Caracas
+7: Abu Dhabi, Doha, Damaskus, Beirut, Addis Abeba, Accra, Rabat, Montevideo, Quito
+8: Ulan Bator, Kuala Lumpur, Phnom Penh, Dhaka, Nuuk, Dakar, Tunis, Algier, La Paz
+9: Astana, Tasjkent, Bisjkek, Vientiane, Asunción, Kingston, Kigali, Kampala, Luanda
+10: Ouagadougou, Bujumbura, Nouakchott, Paramaribo, Thimphu, Dili, Malé, Port Moresby, Tegucigalpa
+
+? Nevn en elv
+1: Nilen, Glomma
+2: Amazonas, Donau, Themsen, Mississippi
+3: Rhinen, Seinen, Gangesfloden/Ganges, Altaelva, Numedalslågen
+4: Volga, Jangtse, Tana/Tanaelva, Drammenselva, Akerselva
+5: Gudbrandsdalslågen/Lågen, Otra, Namsen, Gaula, Orkla, Elben
+6: Eufrat, Tigris, Jordan, Mekong, Indus, Colorado, Hudson
+7: Loire, Tiber, Ebro, Oder, Wisła/Weichsel, Dnepr, Rhône
+8: Orinoco, Kongo, Niger, Zambezi, Yukon, Mackenzie, Ob, Jenisej, Lena
+9: Reisaelva, Vefsna, Stjørdalselva, Begna, Mandalselva, Lærdalselva, Suldalslågen
+10: Pasvikelva, Driva, Rauma, Etna, Lomma, Sjoa, Vorma, Bævra
+
+? Nevn et fjell i Norge
+1: Galdhøpiggen, Glittertind
+2: Preikestolen, Gaustatoppen, Snøhetta
+3: Trolltunga, Romsdalshornet, Kjerag, Store Skagastølstind/Storen
+4: Besseggen, Stetind, Lyderhorn, Fløyen, Ulriken
+5: Lifjell, Norefjell, Fanaråken, Skarsnuten, Tromsdalstinden, Reinebringen
+6: Hornelen, Kolsåstoppen, Rondslottet, Synshorn, Mannen, Trollveggen
+7: Hårteigen, Hallingskarvet, Romsdalseggen, Slogen, Folgefonna, Veslefjellet
+8: Store Austanbotntind, Hesthornet, Skåla, Okshornan, Segla, Lodalskåpa
+9: Sukkertoppen, Sylan/Storsylen, Torghatten, Uranostind, Falketind
+10: Smørstabbtinden, Store Vengetind, Store Ringstind, Jiehkkevárri, Oksskolten
+
+? Nevn en innsjø i Norge
+1: Mjøsa
+2: Femunden, Randsfjorden, Tyrifjorden
+3: Hornindalsvatnet, Sognsvann, Øyeren, Gjende
+4: Snåsavatnet, Tinnsjøen, Bandak, Selbusjøen, Maridalsvannet
+5: Losby, Bygdin, Vinstre, Krøderen, Eikeren, Nisser
+6: Vansjø, Totak, Fyresvatn, Ringedalsvatnet, Tunhovdfjorden
+7: Ellenvatnet, Femsjøen, Akersvannet, Sperillen, Lomnessjøen
+8: Limingen, Altevatnet, Røssvatnet, Namsvatnet, Tunnsjøen
+9: Isteren, Aursunden, Rømsjøen, Byglandsfjorden, Hurdalssjøen
+10: Strynsvatnet, Lovatnet, Oppstrynsvatn, Skogseidvatnet, Vangsvatnet
+
+? Nevn et verdenshav, hav eller sjø
+1: Atlanterhavet, Stillehavet
+2: Nordsjøen, Middelhavet, Indiahavet/Det indiske hav
+3: Østersjøen, Barentshavet, Norskehavet, Svartehavet
+4: Nordishavet/Polhavet, Sørishavet, Det røde hav, Karibiske hav
+5: Skagerrak, Kattegat, Kaspihavet, Dødehavet
+6: Beringhavet, Adriaterhavet, Egeerhavet, Sørkinahavet, Gulfen
+7: Tasmanhavet, Japanhavet, Arabiahavet, Weddellhavet, Rosshavet
+8: Karahavet, Laptevhavet, Grønlandshavet, Irskesjøen, Sargassohavet
+9: Okhotskhavet, Gulehavet, Tyrrenhavet, Joniske hav, Ligurerhavet
+10: Arafurahavet, Celebeshavet, Sulusjøen, Hvitehavet, Aralsjøen
+
+? Nevn et norsk landskap eller fylke
+1: Viken, Vestland, Nordland
+2: Troms, Finnmark, Innlandet, Trøndelag
+3: Rogaland, Agder, Telemark, Vestfold, Oslo
+4: Hordaland, Akershus, Østfold, Buskerud, Møre og Romsdal
+5: Hedmark, Oppland, Sogn og Fjordane, Aust-Agder, Vest-Agder
+6: Gudbrandsdalen, Hallingdal, Valdres, Setesdal, Østerdalen
+7: Romerike, Hardanger, Sunnmøre, Nordmøre, Ryfylke, Jæren
+8: Lofoten, Vesterålen, Helgeland, Salten, Namdalen, Toten
+9: Hadeland, Ringerike, Numedal, Sunnhordland, Nordfjord, Fosen
+10: Solør, Odalen, Follo, Lister, Dalane, Inntrøndelag
+
+? Nevn en kjent bygning eller et byggverk i verden
+1: Eiffeltårnet, Pyramidene
+2: Den kinesiske mur, Big Ben, Frihetsgudinnen
+3: Taj Mahal, Colosseum, Det skjeve tårnet i Pisa, Empire State Building
+4: Operahuset i Sydney/Sydney-operaen, Burj Khalifa, Kreml, Det hvite hus
+5: Sagrada Família, Akropolis, Notre-Dame, Machu Picchu, Golden Gate
+6: Peterskirken, Brandenburger Tor, Louvre, Tower Bridge, Buckingham Palace
+7: Angkor Wat, Petra, Alhambra, Neuschwanstein, Triumfbuen
+8: Hagia Sofia, Petronas Towers, Atomium, Stonehenge, Sfinksen
+9: Chichén Itzá, Forbidden City/Den forbudte by, Burj al Arab, Pantheon, Christ the Redeemer/Kristusstatuen
+10: Borobudur, Guggenheim Bilbao, Shwedagon, Potala, Mont-Saint-Michel
+
+? Nevn en norsk turistattraksjon eller et landemerke
+1: Holmenkollen, Operaen/Operahuset
+2: Preikestolen, Geirangerfjorden, Nordkapp
+3: Bryggen, Vigelandsparken, Akershus festning, Slottet
+4: Trolltunga, Atlanterhavsvegen, Trollstigen, Lofoten
+5: Fløibanen, Kongsten, Nidarosdomen, Vøringsfossen, Stalheim
+6: Borgund stavkirke, Urnes stavkirke, Munchmuseet/MUNCH, Kon-Tiki-museet, Frammuseet
+7: Kjeragbolten, Steinsdalsfossen, Lysebotn, Flåmsbana, Briksdalsbreen
+8: Hurtigruten, Stavanger domkirke, Røros, Polarsirkelsenteret, Ishavskatedralen
+9: Saltstraumen, Hamningberg, Torghatten, Svartisen, Rondane
+10: Hovedøya, Gamle Hvaler kirke, Utstein kloster, Kystriksvegen, Tjøme
+
+? Nevn noe man kan se langs kysten
+1: Båter, Fyrtårn
+2: Måker, Sjø/hav, Strand
+3: Øyer, Holmer, Brygger, Sjøbuer/naust
+4: Fiskebåter, Svaberg, Seiler/seilbåt, Bølger
+5: Tang/tare, Skjell, Sel, Ferge, Hurtigruten
+6: Krabber, Brennmaneter/maneter, Skjær, Fiskere, Badegjester
+7: Strandkrabbe, Ærfugl, Teist, Oter, Moloer
+8: Sjøstjerner, Blåskjell, Rur, Tjeld, Strandsnegl
+9: Fiskeoppdrett/oppdrettsanlegg, Sjømerke, Varde, Strandvaskere
+10: Grisetang, Spekkhogger, Niser, Havørn, Lundefugl

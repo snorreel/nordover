@@ -1,0 +1,109 @@
+# Sport, historie og vitenskap
+
+? Nevn en kjent norsk idrettsutøver, nå eller før
+1: Erling Braut Haaland/Haaland, Marit Bjørgen/Bjørgen
+2: Petter Northug/Northug, Ole Einar Bjørndalen/Bjørndalen, Magnus Carlsen/Carlsen, Karsten Warholm/Warholm
+3: Jakob Ingebrigtsen/Ingebrigtsen, Therese Johaug/Johaug, Martin Ødegaard/Ødegaard, Johannes Høsflot Klæbo/Klæbo, Kjetil André Aamodt/Aamodt
+4: Aksel Lund Svindal/Svindal, Lasse Kjus/Kjus, Bjørn Dæhlie/Dæhlie, Ada Hegerberg/Hegerberg, Casper Ruud/Ruud
+5: Grete Waitz/Waitz, Sonja Henie/Henie, Johann Olav Koss/Koss, Ole Gunnar Solskjær/Solskjær, Henrik Kristoffersen/Kristoffersen
+6: Viktor Hovland/Hovland, Tiril Eckhoff, Johannes Thingnes Bø, Tarjei Bø, Ingrid Kristiansen, John Arne Riise/Riise
+7: Vegard Ulvang/Ulvang, Thomas Alsgaard/Alsgaard, Kari Traa, Hjalmar Andersen/Hjallis, Stein Eriksen
+8: Tore André Flo/Flo, Andreas Thorkildsen/Thorkildsen, Thor Hushovd/Hushovd, Gro Hammerseng, Heidi Løke
+9: Oscar Mathisen, Birger Ruud, Sondre Norheim, Thorleif Haug, Bjørg Eva Jensen
+10: Laila Schou Nilsen, Knut Johannesen/Kuppern, Fred Anton Maier, Jacob Tullin Thams, Ivar Ballangrud
+
+? Nevn en olympisk sommeridrett
+1: Friidrett, Svømming
+2: Fotball, Håndball, Sykling
+3: Turn, Bryting, Boksing, Basketball, Tennis
+4: Volleyball, Roing, Seiling, Bueskyting, Skyting
+5: Judo, Taekwondo, Fekting, Vektløfting, Kano/padling
+6: Stup, Ridning/dressur, Golf, Triatlon, Badminton, Bordtennis
+7: Sandvolleyball, Moderne femkamp, Rytmisk gymnastikk, Vannpolo, Hockey/landhockey
+8: Klatring/sportsklatring, Surfing, Skateboard, Breaking/breakdance, BMX
+9: Kunstsvømming, Trampoline, Rugby/sju-mannsrugby, Terrengsykling, Banesykling
+10: Karate, Baseball, Softball, Kitesurfing, Lacrosse
+
+? Nevn en norsk fotballklubb
+1: Rosenborg/RBK, Brann
+2: Vålerenga/VIF, Molde, Lillestrøm/LSK, Glimt/Bodø Glimt/BodøGlimt
+3: Viking, Strømsgodset/Godset, Odd, Tromsø/TIL, Lyn
+4: Sarpsborg 08/Sarpsborg, Haugesund/FKH, Aalesund/AaFK, Stabæk, Start
+5: Fredrikstad/FFK, Sandefjord, HamKam/Ham-Kam, Kristiansund/KBK
+6: Mjøndalen, Sogndal, Bryne, Moss, Skeid, Ranheim
+7: Raufoss, Kongsvinger, Hødd, Jerv, Strømmen, Åsane
+8: Sandnes Ulf, Ull/Kisa, Florø, Grorud, Egersund, Levanger
+9: Alta, Senja, Byåsen, Nest-Sotra, Asker, Lørenskog
+10: Mo, Fyllingsdalen, Hønefoss, Pors, Larvik Turn, Mercantile
+
+? Nevn en norsk konge eller dronning, nå eller før
+1: Harald/Kong Harald, Olav/Kong Olav
+2: Haakon/Kong Haakon, Sonja/Dronning Sonja, Harald Hårfagre
+3: Olav Tryggvason, Olav den hellige/Olav Haraldsson/Hellig-Olav, Maud/Dronning Maud
+4: Haakon VII/Haakon 7, Olav V/Olav 5, Harald V/Harald 5, Magnus Lagabøte
+5: Sverre Sigurdsson/Kong Sverre, Haakon Haakonsson, Harald Hardråde, Margrete/Dronning Margrete
+6: Eirik Blodøks, Haakon den gode, Magnus Berrføtt, Sigurd Jorsalfare, Olav Kyrre
+7: Christian IV/Christian 4, Oscar II/Oscar 2, Karl Johan, Haakon V Magnusson
+8: Inge Krokrygg, Magnus Erlingsson, Øystein Magnusson, Christian Frederik, Eirik Magnusson
+9: Haakon Sverresson, Guttorm Sigurdsson, Inge Bårdsson, Magnus Eriksson, Olav Haakonsson
+10: Harald Gille, Sigurd Munn, Øystein Haraldsson, Magnus den blinde, Håkon Herdebrei
+
+? Nevn en oppfinnelse som har forandret verden
+1: Hjulet, Telefon/mobiltelefon
+2: Internett, Datamaskin/PC, Lyspære
+3: Bil, Fly, Elektrisitet, Boktrykkerkunsten/trykkpressen
+4: TV, Radio, Kompass, Dampmaskin, Penicillin
+5: Klokke, Kamera, Kjøleskap, Vaksine, Kruttet
+6: Tog, Glass, Papir, Skrift, Brillene/briller
+7: Mikroskop, Teleskop, Røntgen, Telegraf, Satellitt
+8: Transistor, GPS, Batteri, Plast, Mikrobølgeovn
+9: Ostehøvel, Binders, Aerosolboks/sprayboks, Sikkerhetsnål, Glidelås
+10: Abakus, Hjerte-lunge-maskin, Pacemaker, Lynavleder, Hermetikkboks
+
+? Nevn noe man kan finne i verdensrommet
+1: Stjerner, Planeter
+2: Månen, Sola, Jorda
+3: Mars, Satellitter, Romstasjonen/ISS, Meteorer/stjerneskudd
+4: Sorte hull/svart hull, Kometer, Asteroider, Jupiter, Saturn
+5: Galakser, Melkeveien, Romskip, Astronauter, Venus
+6: Merkur, Uranus, Neptun, Pluto, Romsøppel
+7: Stjernetåker/tåke, Supernova, Asteroidebeltet, Hubble-teleskopet/Hubble
+8: Kvasar, Pulsar, Mørk materie, Romsonde, Romteleskop
+9: Exoplaneter, Oortskyen, Kuiperbeltet, Ganymedes, Titan
+10: Europa, Io, Kallisto, Ceres, Andromedagalaksen
+
+? Nevn en kroppsdel
+1: Hånd, Fot
+2: Hode, Arm, Bein
+3: Nese, Øre, Øye, Munn, Mage
+4: Hjerte, Kne, Albue, Finger, Tå
+5: Lunger, Hals, Skulder, Rygg, Lever
+6: Navle, Hæl, Ankel, Håndledd, Lår
+7: Nyrer, Tarmer, Milt, Bukspyttkjertel, Hjerne
+8: Øyenbryn, Øreflipp, Leggen, Kragebein, Ribbein
+9: Mandler, Blindtarm, Galleblære, Strupehode, Drøvel
+10: Skulderblad, Haleben, Akilles/akillessene, Mellomgulv, Tinning
+
+? Nevn en vinterolympisk øvelse eller idrett
+1: Langrenn, Alpint
+2: Skihopp, Skiskyting, Skøyter/hurtigløp på skøyter
+3: Ishockey, Kunstløp, Kombinert, Slalåm, Utfor
+4: Snowboard, Curling, Freestyle, Storslalåm, Super-G
+5: Bob, Aking, Skeleton, Kortbane/short track, Lagkonkurranse i hopp
+6: Halfpipe, Slopestyle, Hopp i stor bakke, Skicross, Sprint i langrenn
+7: Puckelpist, Big air, Fellesstart, Stafett, Jaktstart
+8: Parallellslalåm, Snowboardcross, Lagsprint, Monobob, Skiathlon
+9: Aerials, Masstart på skøyter, Lagtempo på skøyter, Kombinert lag
+10: Skimo/randonee/skifjellsport, Militærpatrulje, Skikjøring, Kjelkehockey, Hundekjøring
+
+? Nevn en kjent vitenskapsperson
+1: Albert Einstein/Einstein, Isaac Newton/Newton
+2: Charles Darwin/Darwin, Marie Curie/Curie, Galileo Galilei/Galileo
+3: Nikola Tesla/Tesla, Stephen Hawking/Hawking, Thomas Edison/Edison
+4: Kopernikus, Pythagoras, Arkimedes, Aristoteles, Alfred Nobel/Nobel
+5: Kristian Birkeland/Birkeland, Niels Bohr/Bohr, Louis Pasteur/Pasteur, Mendel/Gregor Mendel
+6: Ada Lovelace, Alan Turing, Johannes Kepler/Kepler, Tycho Brahe, Euklid
+7: Niels Henrik Abel/Abel, Gerhard Armauer Hansen/Armauer Hansen, Carl von Linné/Linné, Anders Celsius/Celsius, Michael Faraday/Faraday
+8: Max Planck, Werner Heisenberg, Erwin Schrödinger, Dmitrij Mendelejev/Mendelejev, Rosalind Franklin
+9: May-Britt Moser, Edvard Moser, Sophus Lie, Ivar Giæver, Lars Onsager
+10: Odd Hassel, Ragnar Frisch, Trygve Haavelmo, Vilhelm Bjerknes, Ellen Gleditsch

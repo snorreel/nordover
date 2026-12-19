@@ -1,0 +1,133 @@
+# Dyr og natur
+
+? Nevn et dyr som lever i Afrika
+1: Løve, Elefant
+2: Sjiraff, Sebra, Flodhest
+3: Neshorn, Gepard, Leopard, Krokodille
+4: Gorilla, Sjimpanse, Hyene, Struts, Antilope
+5: Bavian, Gnu, Bøffel, Flamingo, Kamel
+6: Vortesvin, Surikat, Gaselle, Lemur, Impala, Okapi
+7: Villhund, Kudu, Serval, Karakal, Mandrill, Pelikan
+8: Jordsvin, Bonobo, Springbukk, Sekretærfugl, Marabustork, Oryx
+9: Fennek, Dikdik, Eland, Grevysebra, Shoebill/skonebbstork, Kappbøffel
+10: Pangolin/skjelldyr, Galago, Klippegrevling, Bongo, Topi, Sitatunga
+
+? Nevn et insekt eller et annet lite kryp
+1: Maur, Flue
+2: Bie, Mygg, Edderkopp
+3: Sommerfugl, Veps, Marihøne, Gresshoppe
+4: Humle, Bille, Møll, Kakerlakk, Øyenstikker, Flått
+5: Siriss, Lus, Loppe, Termitt, Skorpion, Meitemark/mark
+6: Knott, Bladlus, Klegg, Sølvkre, Midd, Tusenbein
+7: Hjortebille, Snutebille, Ørentvist, Vannløper, Skolopender, Skrukketroll
+8: Kneler, Sikade, Stankelbein, Vevkjerring, Gullbasse
+9: Skarabé, Vandrende pinne, Nattsvermer, Torbist, Oldenborre
+10: Silkesommerfugl, Kjempevannkalv, Ildflue, Bjørnedyr, Spretthale
+
+? Nevn et dyr som lever i havet, men som ikke er en fisk
+1: Hval, Delfin
+2: Sel, Krabbe, Blekksprut
+3: Manet, Hummer, Reke, Sjøstjerne
+4: Hai, Skilpadde, Kreps, Sjøpinnsvin/kråkebolle
+5: Hvalross, Spekkhogger, Oter/sjøoter, Blåskjell, Østers
+6: Korall, Sjøanemone, Sjøløve, Pingvin, Kamskjell, Sjøku
+7: Narhval, Sjøpølse, Kongekrabbe, Sjøhest, Snegl
+8: Svamp, Sjøagurk, Nautilus, Sepia, Krill, Rur
+9: Dugong, Strandsnegl, Hjerteskjell, Sjøsprøyt, Børstemark
+10: Lysmanet, Portugisisk krigsskip, Sjøengel, Muslinger, Hesteskokrabbe
+
+? Nevn en dinosaur eller et forhistorisk dyr
+1: Tyrannosaurus rex/T-rex/Tyrannosaurus, Mammut
+2: Triceratops, Velociraptor, Stegosaurus
+3: Brontosaurus, Diplodocus, Pterodactyl/flygeøgle, Sabeltanntiger
+4: Ankylosaurus, Spinosaurus, Brachiosaurus, Ullhåret neshorn
+5: Allosaurus, Parasaurolophus, Iguanodon, Pachycephalosaurus, Dodo
+6: Megalodon, Plesiosaurus, Mosasaurus, Archaeopteryx, Ichthyosaurus
+7: Giganotosaurus, Carnotaurus, Gallimimus, Dilophosaurus, Kjempedovendyr
+8: Argentinosaurus, Therizinosaurus, Compsognathus, Deinonychus, Trilobitt
+9: Oviraptor, Microraptor, Kentrosaurus, Dimetrodon, Quetzalcoatlus
+10: Predator X, Troodon, Maiasaura, Edmontosaurus, Coelophysis
+
+? Nevn en blomst
+1: Rose, Tulipan
+2: Solsikke, Løvetann, Prestekrage
+3: Lilje, Fiol, Liljekonvall, Blåklokke, Hvitveis
+4: Orkidé, Kornblomst, Krokus, Påskelilje, Nellik
+5: Hestehov, Smørblomst, Valmue, Lavendel, Gerbera, Hyasint
+6: Pelargonia, Begonia, Dahlia/georgine, Peon, Hortensia, Lupin
+7: Forglemmegei, Gullregn, Syrin, Magnolia, Kløver, Ringblomst
+8: Revebjelle, Gullris, Engkall, Tiriltunge, Rødkløver, Akeleie
+9: Marisko, Blåveis, Kattefot, Engsoleie, Røsslyng, Brudespore
+10: Myrull, Søstermarihand, Rosenrot, Trollurt, Bergfrue, Fjellsmelle
+
+? Nevn en sopp
+1: Kantarell, Sjampinjong
+2: Fluesopp, Steinsopp, Traktkantarell
+3: Piggsopp, Rørsopp, Shiitake, Østerssopp
+4: Kremle, Morkel, Trøffel, Rød fluesopp
+5: Sandsopp, Smørsopp, Matriske, Brunskrubb, Hvit fluesopp
+6: Giftslørsopp, Røyksopp, Kragesopp, Pantersopp
+7: Pepperriske, Fåresopp, Ospesopp, Rødskrubb, Kusopp
+8: Honningsopp, Svartkremle, Kjempesopp, Begersopp, Grønn fluesopp
+9: Blomkålsopp, Blodriske, Rimsopp, Skjellsopp, Knollsopp
+10: Fløyelsfot, Enoki, Kjukesopp/kjuke, Judasøre, Sommertrøffel
+
+? Nevn et gårdsdyr eller husdyr
+1: Ku, Gris
+2: Høne/høns, Sau, Hest
+3: Geit, Katt, Hund, Kanin
+4: Hane, And, Gås, Kalkun, Kylling
+5: Lam, Kalv, Esel, Okse, Føll
+6: Alpakka, Lama, Bie, Ponni, Muldyr
+7: Struts, Kje, Vaktel, Perlehøne, Påfugl
+8: Vannbøffel, Jak, Kamel, Due, Fasan
+9: Moskusand, Gimmer, Vær, Bukk, Galt
+10: Purke, Kvige, Hingst, Vallak, Unghest
+
+? Nevn et dyr som kan fly
+1: Fugl, Flaggermus
+2: Ørn, Måke, Due, Bie
+3: Flue, Sommerfugl, Mygg, Papegøye
+4: Ugle, Kråke, Spurv, Veps, Marihøne
+5: Svane, Gås, And, Falk, Hauk
+6: Kolibri, Øyenstikker, Humle, Pelikan, Albatross
+7: Flygeekorn/flygende ekorn, Flygefisk, Kondor, Stork, Flamingo
+8: Flyvehund/flygende hund, Hegre, Trane, Sangsvane, Gjøk
+9: Flygende frosk, Flygeslange, Sukkerglider, Flygeøgle/drakeøgle
+10: Colugo/flygemaki, Flygende maur, Kjempeflyvehund, Flygende blekksprut
+
+? Nevn et dyr som går i dvale om vinteren
+1: Bjørn, Pinnsvin
+2: Flaggermus, Frosk
+3: Grevling, Slange, Skilpadde, Hoggorm
+4: Firfisle, Humle, Padde, Snegl
+5: Murmeldyr, Siesel, Sommerfugl, Hasselmus
+6: Bie, Salamander, Lemur, Jordekorn
+7: Veps, Marihøne, Stålorm, Snok
+8: Dvergflaggermus, Nordflaggermus, Skogmus, Meitemark
+9: Syvsover, Fettlemur, Kjempesalamander
+10: Bjørnedyr, Prærieekorn, Isbjørnbinne
+
+? Nevn noe man kan finne i skogen
+1: Trær/tre, Sopp
+2: Bær, Kongler, Elg, Mose
+3: Maur/maurtue, Stein, Pinner/kvister, Rev, Ekorn
+4: Blåbær, Tyttebær, Bekk, Hytte, Sti
+5: Rådyr, Grevling, Hugget ved, Lav, Bregner
+6: Røtter, Hogstfelt, Hjort, Ugle, Lyng, Gamle stubber
+7: Jaktbu/jakttårn, Gapahuk, Bålplass, Hoggorm, Spettmeis
+8: Myr, Tjern, Gaupe, Jerv, Ulv, Tiur
+9: Bilvrak, Troll, Huldra, Bjørnehi, Gamle steingjerder
+10: Dyrespor, Spikkekniv, Barnåler, Kildevann, Skogsfrue
+
+? Nevn et kattedyr eller hundedyr
+1: Løve, Ulv
+2: Tiger, Rev, Gaupe
+3: Leopard, Gepard, Jaguar, Huskatt
+4: Puma, Sjakal, Fjellrev, Prærieulv/koyote, Snøleopard
+5: Ozelot, Dingo, Afrikansk villhund/villhund, Serval, Karakal, Mårhund
+6: Fennek, Manul/pallaskatt, Ørkenrev, Manet ulv/gråmanet ulv
+7: Margay, Sandkatt, Buskhund, Rødulv, Villkatt
+8: Jungelkatt, Andesrev, Marmorkatt, Amurleopard
+9: Fiskekatt, Flathodekatt, Pampasrev, Kortøret hund
+10: Gullkatt, Pampaskatt, Etiopisk ulv, Borneokatt

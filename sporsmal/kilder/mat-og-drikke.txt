@@ -1,0 +1,121 @@
+# Mat og drikke
+
+? Nevn noe man kan ha på brødskiva
+1: Brunost, Leverpostei
+2: Syltetøy, Ost/gulost, Skinke
+3: Makrell i tomat, Kaviar, Salami, Egg
+4: Nugatti, Peanøttsmør, Agurk, Tomat, Banan
+5: Servelat, Fiskepudding, Hvitost, Rekesalat, Sardiner
+6: Prim, Smøreost, Honning, Avokado, Kokt skinke, Røkelaks
+7: Sylte, Rullepølse, Fårepølse, Majones, Sirup
+8: Italiensk salat, Sild, Kalkunpålegg, Paprikapostei, Lammerull
+9: Spekeskinke, Hummus, Pesto, Erteskudd, Karbonade
+10: Gomme, Pultost, Mysmør, Grøtost, Krabbesmør
+
+? Nevn en norsk middagsrett
+1: Fårikål, Kjøttkaker
+2: Taco, Fiskekaker, Pølser
+3: Fiskeboller, Kjøttdeig/spagetti, Lapskaus, Raspeballer/komle/kumle
+4: Pinnekjøtt, Ribbe, Kylling, Laks, Torsk
+5: Pannekaker, Karbonader, Plukkfisk, Ertesuppe, Lutefisk
+6: Sodd, Kålruletter, Fiskegrateng, Kjøttboller, Klippfisk
+7: Persetorsk, Rakfisk, Lammelår, Elgstek, Kokt torsk
+8: Smalahove, Sjømannsbiff, Reinsdyrstek, Finnbiff, Mølje
+9: Sei med løk, Lungemos, Persesild, Fiskesuppe fra Bergen/bergensk fiskesuppe, Kams
+10: Kumle med duppe, Brennsnut, Forloren skilpadde, Betasuppe
+
+? Nevn en rett fra et annet land
+1: Pizza, Taco
+2: Sushi, Pasta, Hamburger
+3: Kebab, Lasagne, Paella, Burrito
+4: Curry, Pad thai, Nudler, Spring rolls/vårruller
+5: Ramen, Falafel, Gyros, Tapas, Risotto
+6: Moussaka, Gulasj, Fish and chips, Hummus, Ceviche
+7: Tikka masala, Dim sum, Pho, Biryani, Enchiladas, Tortilla
+8: Bibimbap, Pierogi, Borsjtsj, Couscous, Tagine, Schnitzel
+9: Feijoada, Jollof-ris/jollof, Shakshuka, Poutine, Haggis, Bao
+10: Injera, Bobotie, Laksa, Rendang, Khachapuri, Pupusa
+
+? Nevn noe man kan drikke
+1: Vann, Melk
+2: Kaffe, Te, Brus
+3: Juice, Saft, Øl, Vin
+4: Kakao, Smoothie, Cola, Eplemost, Energidrikk
+5: Sprudlevann/farris, Iste, Kefir, Milkshake, Akevitt
+6: Brennevin, Sider, Cognac, Whisky, Vodka, Gløgg
+7: Kulturmelk, Kombucha, Yoghurtdrikk, Lassi, Champagne
+8: Sake, Rom, Tequila, Mjød, Kvass, Sangria
+9: Buttermilk/kjernemelk, Mate, Bubble tea, Horchata, Grappa
+10: Kumis, Pisco, Kaktusvann, Aloe vera-juice, Bjørkesevje
+
+? Nevn en type brød eller bakverk
+1: Loff, Grovbrød
+2: Rundstykke, Kanelbolle, Croissant
+3: Baguette, Skolebolle, Wienerbrød, Muffins
+4: Rugbrød, Ciabatta, Knekkebrød, Pita, Horn
+5: Lefse, Flatbrød, Bagel, Focaccia, Naan
+6: Kneippbrød, Vørterbrød, Polarbrød, Tortilla, Brioche
+7: Surdeigsbrød, Lompe, Grissini, Donut/smultring
+8: Pumpernickel, Chapati, Krumkake, Kringle, Pretzel/kringla
+9: Challah, Panettone, Sconer, Tebrød, Havrelefse
+10: Injera, Cornbread, Lavash, Bao-bolle, Pandesal
+
+? Nevn en pastatype
+1: Spagetti/spaghetti, Makaroni
+2: Penne, Lasagne, Fusilli/skruer
+3: Tagliatelle, Tortellini, Ravioli
+4: Farfalle/sløyfer, Linguine, Fettuccine, Rigatoni
+5: Cannelloni, Gnocchi, Pappardelle, Orzo
+6: Conchiglie/skjell, Vermicelli, Capellini/englehår, Ziti
+7: Bucatini, Orecchiette, Cavatappi, Tortiglioni
+8: Gemelli, Ditalini, Paccheri, Strozzapreti
+9: Trofie, Mafalde, Radiatori, Campanelle
+10: Casarecce, Lumaconi, Agnolotti, Fregola, Pici
+
+? Nevn en issmak
+1: Sjokolade, Vanilje
+2: Jordbær, Karamell, Pistasj
+3: Kokos, Mango, Lakris, Bringebær
+4: Cookies/cookie dough, Mint/peppermynte, Nøtt/hasselnøtt, Kaffe, Salt karamell
+5: Banan, Sitron, Blåbær, Tutti frutti, Stracciatella
+6: Rom og rosin/rum raisin, Yoghurt, Bubblegum/tyggegummi, Toffee, Pære
+7: Pasjonsfrukt, Lime, Bringebær og lakris, Kirsebær, Mandel
+8: Lavendel, Matcha/grønn te, Ingefær, Rabarbra, Melon
+9: Brunost, Kanel, Multer, Honning, Rosmarin
+10: Sort sesam, Basilikum, Olivenolje, Wasabi, Bacon
+
+? Nevn noe som er søtt
+1: Sukker, Godteri/godt
+2: Sjokolade, Kake, Honning
+3: Is/iskrem, Brus, Syltetøy, Sirup
+4: Frukt, Banan, Saft, Karameller, Marsipan
+5: Bolle, Smultring, Sukkerspinn, Druer, Rosiner
+6: Melis, Kondensert melk, Mango, Dadler, Fudge
+7: Lønnesirup, Agave, Melon, Kandiserte frukter, Søtpotet
+8: Stevia, Søtlakris, Baklava, Halva, Turkish delight
+9: Søtsuppe, Rabarbra med sukker, Karamellpudding, Gummibjørner
+10: Sukkerbete, Sukkerrør, Mjød, Søtmelk
+
+? Nevn noe som er surt
+1: Sitron, Lime
+2: Eddik, Rabarbra, Sure godterier/surt godteri
+3: Grønne epler/eple, Grapefrukt, Yoghurt, Surmelk
+4: Rips, Tyttebær, Tranebær, Pickles/sylteagurk
+5: Surkål, Kimchi, Kefir, Rømme, Tamarind
+6: Stikkelsbær, Krekling, Multe, Ingefær-shot, Surdeig
+7: Kombucha, Kiwi, Appelsin, Ananas, Sure strips
+8: Sitronsyre, Engsyre, Pomelo, Granateple
+9: Sumac, Kapers, Surkirsebær, Tamarillo
+10: Yuzu, Kumquat, Kalamansi, Askorbinsyre
+
+? Nevn noe man kan grille
+1: Pølser, Hamburgere/burger
+2: Kjøtt, Kylling, Biff, Spareribs
+3: Laks, Maiskolber/mais, Grønnsaker, Grillspyd
+4: Svinekotelett, Lammekoteletter, Reker, Poteter
+5: Halloumi, Sopp, Paprika, Bananer, Squash
+6: Ananas, Aubergine, Kongereker, Ørret, Makrell
+7: Brød/pinnebrød, Marshmallows, Fersken, Hvalbiff, Kalkun
+8: Indrefilet, Entrecôte, Hamburgerrygg/bacon, Skalldyr, Kebab
+9: Hel fisk, Hummer, Lam på spyd, Rødløk, Avokado
+10: Vannmelon, Romaine/romanosalat, Tofu, Pizza, Østers
