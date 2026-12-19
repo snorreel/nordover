@@ -31,3 +31,6 @@ create policy "alle kan lese"      on public.spillere for select to anon using (
 create policy "alle kan legge til" on public.spillere for insert to anon with check (true);
 create policy "alle kan oppdatere" on public.spillere for update to anon using (true) with check (true);
 create policy "alle kan fjerne"    on public.spillere for delete to anon using (true);
+
+-- Last skjemaet på nytt i API-et, så nye kolonner virker med en gang
+notify pgrst, 'reload schema';
