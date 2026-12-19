@@ -2196,14 +2196,11 @@ function visMeny(){const s=stat();$("#meny").innerHTML=`<div><div class="topp"><
 /* ═════════════════════════ DUELL ═════════════════════════
    To spillere mot hverandre. Den ene lager en duell og får en kode, den andre skriver inn koden.
    Hver spiller har sin egen rad (kode+«a» eller kode+«b»), så de aldri skriver over hverandre.
-   Utenfor claude.ai ligger radene i Supabase-tabellen «dueller», på claude.ai i sidens egen database. */
+   Radene ligger i Supabase-tabellen «dueller». På claude.ai er duellen skjult. */
 const KODETEGN="ABCDEFGHJKMNPRSTUVWXYZ23456789",PULS=4000,BORTE=25000;
 let D=null; // {kode,plass,rader:{a,b},stopp,puls,motPuls,motSett,skrives,igjen,lobby,feil}
 function duellKilde(){
-  if(window.claude?.use){if(!cdb)return null;const hent=k=>cdb.collection("dueller").where("kode","==",k).get().then(s=>s.docs.map(d=>d.data()));
-    return{hent,skriv:r=>cdb.doc("dueller/"+r.id).set({...r,sett:Date.now()}),
-      lytt(k,cb){let u=null,t=null,av=false;try{u=cdb.collection("dueller").where("kode","==",k).onSnapshot(s=>cb(s.docs.map(d=>d.data())),()=>{})}catch{}
-        if(typeof u!=="function"){const g=()=>{if(av)return;hent(k).then(cb,()=>{}).finally(()=>{if(!av)t=setTimeout(g,1500)})};g()}return()=>{av=true;clearTimeout(t);if(typeof u==="function")u()}}}}
+  if(window.claude?.use)return null; // på claude.ai kan bare eieren lagre, så duellen finnes bare på GitHub Pages
   const k=KONFIG.supabase;if(!k?.url||!k?.nokkel)return null;
   const u=k.url.trim().replace(/\/+$/,"")+"/rest/v1/dueller",h={apikey:k.nokkel,"Content-Type":"application/json",...(k.nokkel.startsWith("eyJ")?{Authorization:"Bearer "+k.nokkel}:{})},ok=r=>{if(!r.ok)throw Error(r.status);return r};
   const hent=kode=>fetch(u+"?select=*&kode=eq."+encodeURIComponent(kode),{headers:h,cache:"no-store"}).then(ok).then(r=>r.json());
