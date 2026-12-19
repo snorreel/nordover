@@ -28,6 +28,7 @@ textarea{resize:vertical;line-height:1.4}
 
 .kort::before{content:"";position:absolute;inset:-11px 0 auto;height:15px;background:radial-gradient(ellipse 17px 12px at 50% 100%,#fff 97%,#0000) center bottom/26px 15px round no-repeat}
 #logo{position:relative;display:flex;font-size:clamp(3.6rem,17vw,7rem);font-weight:900;line-height:1;letter-spacing:-.03em;color:#fff;margin-bottom:.42em;-webkit-text-stroke:.14em var(--blekk);paint-order:stroke fill}
+@media(max-width:700px){#logo{margin-top:.3em}}
 #logo span{transform:translateY(calc(var(--i)*.055em)) rotate(calc(var(--i)*1deg))}
 #logo .lue{position:absolute;left:-.2em;top:-.36em;width:.82em;transform:rotate(-14deg);-webkit-text-stroke:0;z-index:1}
 .ingress{background:var(--blekk);color:#fff;border-radius:18px;padding:.6em 1.1em;text-align:center;font-weight:600;max-width:27rem;text-wrap:balance}
@@ -60,6 +61,14 @@ textarea{resize:vertical;line-height:1.4}
 @keyframes rampe{0%{transform:translate(60%,50%) rotate(40deg) scale(.4);opacity:0}12%{transform:rotate(-8deg) scale(1.08);opacity:1}18%,84%{transform:none;opacity:1}100%{transform:translate(50%,70%) rotate(30deg) scale(.5);opacity:0}}
 .svarkort .hoved{margin-top:.4rem}
 
+/* Kartet over reisen */
+.kart{margin:0;width:100%;display:grid;gap:.3rem}
+.kart svg{display:block;width:min(100%,calc(22vh*2.44));margin-inline:auto;height:auto;border-radius:16px;background:linear-gradient(#cfe4f3,#a9cfe9)}
+.kart figcaption{font-weight:700;color:var(--svak);font-size:.95rem;text-align:center}
+.kart .st{fill:#fff;stroke:var(--blekk);stroke-width:2}.kart .st.forbi{fill:var(--gul)}
+.kart text{font:800 12px var(--f);fill:var(--blekk);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;opacity:0}
+.kart text.her,.kart text.neste,.kart text.pol{opacity:1}.kart text.neste,.kart text.pol{font-weight:700;fill:var(--svak)}
+#slutt .kart text{font-size:11px}#slutt .kart figcaption{display:none}
 #slutt{display:grid;gap:.9rem;margin-block:auto}
 #slutt .stort{font-size:clamp(2.3rem,9vw,3.6rem);font-weight:900;line-height:1}
 #slutt .svar{list-style:none;margin:0;padding:0}
@@ -93,6 +102,18 @@ dialog{border:0;padding:0;background:#fff;color:var(--blekk);border-radius:22px}
 details.p{border:2px solid var(--linje);border-radius:14px}details.p summary{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 14px;cursor:pointer;font-weight:700;min-height:48px}
 .kropp{padding:4px 14px 14px;display:grid;gap:12px}.to{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:12px}
 #toast{position:fixed;inset:auto auto 18px 50%;translate:-50% 0;background:var(--blekk);color:#fff;padding:8px 18px;border:0;border-radius:99px;margin:0;width:max-content;max-width:92vw;gap:14px;align-items:center}
+#duellinje{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;width:100%;max-width:36rem}
+.dbrikke{background:var(--blekk);color:#fff;border-radius:99px;padding:.25em .9em .25em .3em;display:flex;align-items:center;gap:.5em;font-weight:800;flex:1 1 13rem;max-width:18rem}
+.dbrikke>span:not(.av){flex:1;display:grid;line-height:1.15;overflow-wrap:anywhere}.dbrikke small{font-weight:600;color:#c9d8e6;font-size:.82rem}.dbrikke .av,.mot .av{width:32px;height:32px;font-size:.95rem;flex:none}.dbrikke>b{white-space:nowrap;font-variant-numeric:tabular-nums}
+#duellinje.slutt .dbrikke{max-width:none}
+.mot{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:#eef3f7;border-radius:14px;padding:.45em .9em;font-weight:700;width:100%}.mot.vent{color:var(--svak)}.mot .av{width:32px;height:32px}
+#videre:disabled{opacity:.45;cursor:default;filter:none}
+#duell{width:min(92vw,30rem);max-height:92vh;padding:1.2rem}#duell>div{display:grid;gap:.8rem}
+#duell .kode{font-size:3.2rem;font-weight:900;letter-spacing:.25em;text-align:center;line-height:1;font-variant-numeric:tabular-nums}
+#blimed{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;border-top:2px solid var(--linje);padding-top:.9rem}#blimed label{display:grid;gap:4px;font-weight:700}
+#kodefelt{text-transform:uppercase;letter-spacing:.3em;font-size:1.3rem;font-weight:800}
+.lenke{background:none;padding:0 .2em;min-height:0;text-decoration:underline;font-weight:700;color:inherit}.feil{color:#a31522;font-weight:700}.feil:empty{display:none}
+.duellknapp{width:min(100%,21rem);background:#fff}
 #toast:popover-open{display:flex}#toast button{color:var(--blekk)}
 @media(prefers-reduced-motion:reduce){*,#rampe,#rampe .arm{animation:none!important;transition:none!important}}
 </style>
@@ -105,6 +126,7 @@ details.p{border:2px solid var(--linje);border-radius:14px}details.p summary{dis
 <dialog id="meny" aria-label="Meny"></dialog>
 <dialog id="lag" aria-label="Spillere"></dialog>
 <dialog id="topp" aria-label="Toppliste"></dialog>
+<dialog id="duell" aria-label="Spill mot en venn"></dialog>
 <dialog id="red" aria-label="Redigering">
 <header><div class="topp"><h2>Rediger spillet</h2><button data-a="lukkRed">Ferdig</button></div>
 <div class="faner" role="tablist"><button role="tab" data-a="fane" data-v="sporsmal">Spørsmål</button><button role="tab" data-a="fane" data-v="regler">Regler</button><button role="tab" data-a="fane" data-v="tekster">Tekster</button><button role="tab" data-a="fane" data-v="lagre">Lagre og del</button></div></header>
@@ -199,6 +221,8 @@ const KONFIG = {
     ettDyr: "Ett nytt reinsdyr",
     ingenDyr: "Ingen nye reinsdyr",
     framme: "Dere er framme ved {sted}!",
+    kartNeste: "{antall} reinsdyr til {sted}",
+    kartEtt: "Ett reinsdyr til {sted}",
     videre: "Videre",
     tilSlutt: "Se hvor langt dere kom",
     sluttTittel: "Så langt nord kom dere",
@@ -2011,7 +2035,7 @@ function himmel(gy,t,s,p){
   const g=c.createLinearGradient(0,0,0,gy),n=mjuk(0,8,p);g.addColorStop(0,"#0b1643");g.addColorStop(.5,n>.5?"#1d3a7e":"#2c4590");g.addColorStop(.85,`rgb(${166-110*n|0},${127-10*n|0},${174-10*n|0})`);g.addColorStop(1,`rgb(${255-130*n|0},${192-10*n|0},${154+40*n|0})`);c.fillStyle=g;c.fillRect(0,0,W,H);
   for(let i=0;i<80;i++){const Y=hash(i+9)*gy*.85;O(((hash(i)*W-p*20*s)%W+W)%W,Y,(.8+hash(i+70)*1.4)*Math.max(.8,s),`rgba(255,255,255,${.35+.6*(.5+.5*Math.sin(t*1.5+i*3))})`)}
   for(let k=0;k<3;k++){const h=gy-(260+k*95)*s-n*40*s;for(let x=0;x<W;x+=6){const X=x+p*60*s,yy=h+Math.sin(X*.005/s+t*.25+k*2)*46*s+Math.sin(X*.013/s-t*.2+k)*16*s,l=(120+50*Math.sin(X*.021/s+t*.6+k*3)+n*90)*s,a=(.13+.27*n)*(.55+.45*Math.sin(X*.008/s+t*.3+k*1.5)),q=c.createLinearGradient(0,yy-l,0,yy);q.addColorStop(0,"rgba(150,90,255,0)");q.addColorStop(.55,`rgba(90,220,200,${a*.7})`);q.addColorStop(.84,`rgba(130,255,190,${a})`);q.addColorStop(1,"rgba(130,255,190,0)");c.fillStyle=q;c.fillRect(x,yy-l,6,l)}}
-  const mx=W*.84,my=Math.min(gy-330*s,H*.3);O(mx,my,50*s,"#fff6d022");O(mx,my,34*s,"#fff3cf");O(mx-9*s,my-8*s,6*s,"#ead9a8");O(mx+10*s,my+8*s,8*s,"#ead9a8")}
+  const smal=W<700&&H>W,mx=W*(smal?.8:.84),my=smal?Math.max(H*.36,($(".ingress")?.getBoundingClientRect().bottom||0)+52*Math.max(s,.7)):Math.min(gy-330*s,H*.3);O(mx,my,50*s,"#fff6d022");O(mx,my,34*s,"#fff3cf");O(mx-9*s,my-8*s,6*s,"#ead9a8");O(mx+10*s,my+8*s,8*s,"#ead9a8")}
 function aas(gy,s,x0,par,h,f,sk,tre=0){ // en fjellrekke som ruller med egen fart
   const o=x0*par,d=70*s;c.beginPath();c.moveTo(0,H);const a=Math.floor(o/d)-1,b=Math.ceil((o+W)/d)+1,yy=i=>gy-h*s*(.25+.75*hash(i*3+sk)*(i%2?1:.55));for(let i=a;i<=b;i++)c.lineTo(i*d-o,yy(i));c.lineTo(W,H);c.fillStyle=f;c.fill();
   if(tre>0)for(let i=a*3;i<=b*3;i++){if(hash(i+sk*7)>tre)continue;const X=i*d/3-o,j=Math.floor(i/3),u=(i/3)-j,Y=yy(j)*(1-u)+yy(j+1)*u;GRAN2(X,Y+6*s,s*(.34+.2*hash(i+4)))}}
@@ -2053,7 +2077,7 @@ const ramme=ms=>{tegn(ms);requestAnimationFrame(ramme)};
 /* ═════════════════════════ SPILLET ═════════════════════════ */
 let S={skjerm:"start",ids:[],nr:0,igjen:0,ferdig:false,res:[],dagens:false,svar:""},melding="";
 const klare=()=>I.sporsmal.filter(q=>q.tekst.trim()&&svarliste(q).length);
-const spm=()=>I.sporsmal.find(q=>q.id===S.ids[S.nr]),sum=()=>S.res.reduce((a,r)=>a+r.rein,0);
+const spm=()=>S.duell?S.duell.q[S.nr]:I.sporsmal.find(q=>q.id===S.ids[S.nr]),sum=()=>S.res.reduce((a,r)=>a+r.rein,0);
 const dagNr=(d=new Date)=>Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
 // Runder: døgnet deles i bolker på «nyeHver» timer (00, 04, 08 …). Hver runde har sitt eget nummer
 const rundeNr=(d=new Date)=>{const t=I.regler.nyeHver;return dagNr(d)*Math.ceil(24/t)+Math.floor(d.getHours()/t)};
@@ -2079,7 +2103,7 @@ function supabase(){const k=KONFIG.supabase;if(!k?.url||!k?.nokkel)return null;c
   // Mangler tabellen kolonnen «runde» (supabase.sql er ikke kjørt på nytt), lagres resten likevel
   return{doc:p=>({set:d=>post(p,d).catch(e=>{if(e.message!=="400"||!("runde"in d))throw e;const{runde,...r}=d;return post(p,r)}),delete:()=>fetch(u+"?id=eq."+encodeURIComponent(idAv(p)),{method:"DELETE",headers:h}).then(ok)}),
    collection:()=>({onSnapshot(cb){const hent=()=>{if(!document.hidden)fetch(u+"?select=*",{headers:h}).then(ok).then(r=>r.json()).then(l=>cb({docs:l.map(({id,...d})=>({id,data:()=>d})),metadata:{fromCache:false}})).catch(()=>{})};hent();setInterval(hent,15000);document.addEventListener("visibilitychange",hent)}})}}
-async function koble(){try{db=await window.claude?.use?.("db")}catch{}db??=supabase();if(!db)return;deling="delt";
+async function koble(){try{db=cdb=await window.claude?.use?.("db")}catch{}db??=supabase();if(cdb&&D)duellLytt();if(!db)return;deling="delt";
   db.collection("spillere").onSnapshot(s=>{const fjern=new Set;s.docs.forEach(d=>{fjern.add(d.id);const n=rensSp(d.data()),l=SP[d.id];if(!l||!l.usynk||n.antall>l.antall)SP[d.id]={...n,runde:Math.max(n.runde,l?.runde||0),usynk:false}});
     if(!s.metadata?.fromCache){for(const id in SP)if(!fjern.has(id)){if(SP[id].usynk)send(id);else delete SP[id]}else if(SP[id].usynk)send(id)}lagreSp();oppdater()},()=>{deling="lese";oppdater()})}
 const av=p=>`<span class="av" style="background:${FARGE[p.farge][1]}" aria-hidden="true">${esc([...p.navn][0]?.toUpperCase()||"?")}</span>`;
@@ -2091,8 +2115,8 @@ let startEtter=false;
 function tegnLag(){const l=Object.entries(SP).sort((a,b)=>a[1].navn.localeCompare(b[1].navn,"nb")),brukt=l.map(x=>x[1].farge),ledig=Math.max(0,FARGE.findIndex((_,i)=>!brukt.includes(i)));
   $("#lag").innerHTML=`<div><div class="topp"><h2>${T("hvem")}</h2><button class="rund" data-a="lukk" aria-label="Lukk" style="background:#e6eef4">✕</button></div>${l.map(([id,p])=>`<div class="valg"><button data-a="velgSp" data-v="${esc(id)}" class="${id===meg?"meg":""}">${av(p)}<span>${esc(p.navn)}<br><small class="note">${p.runde===rundeNr()?`${p.dagens} reinsdyr denne runden`:"Har ikke kjørt denne runden"}</small></span></button><button class="fjern" data-a="slettSp" data-v="${esc(id)}" aria-label="Fjern ${esc(p.navn)}">✕</button></div>`).join("")}
   <form id="nyspiller" autocomplete="off"><label>Ny spiller eller nytt lag<input id="spnavn" maxlength="24" placeholder="Navn"></label><fieldset class="farger"><legend>Farge på sleden</legend>${FARGE.map((f,i)=>`<input type="radio" name="farge" value="${i}" style="--c:${f[0]}" aria-label="${f[3]}" ${i===ledig?"checked":""}>`).join("")}</fieldset><button class="hoved">Legg til</button></form></div>`}
-function visLag(s){startEtter=!!s;tegnLag();$("#lag").showModal();if(!Object.keys(SP).length)$("#spnavn").focus()}
-function velgSp(id){if(!SP[id])return;meg=id;lagreSp();lukk();if(startEtter)return start();if(S.skjerm!=="spill"){S={...S,skjerm:"start",ids:[],res:[],nr:0,ferdig:false};reis(0,1600)}vis()}
+function visLag(s){startEtter=s===true?"start":s||false;tegnLag();$("#lag").showModal();if(!Object.keys(SP).length)$("#spnavn").focus()}
+function velgSp(id){if(!SP[id])return;meg=id;lagreSp();lukk();if(startEtter)return startEtter==="duell"?visDuell():start();if(S.skjerm!=="spill"){S={...S,skjerm:"start",ids:[],res:[],nr:0,ferdig:false};reis(0,1600)}vis()}
 function start(){if(!spiller())return visLag(true);if(!les("hjelpSett")&&!hjelpSett)return visHjelp(true);
   const runde=rundeNr(),dagens=stat().runde!==runde,ids=dagens?rundensIds(runde):nyeIds();if(!ids.length)return toast("Legg til minst ett spørsmål under «Rediger»");
   skriv("brukt",(les("brukt")||[]).filter(i=>!ids.includes(i)).concat(ids));
@@ -2111,39 +2135,150 @@ function rampe(tekst){const l=I.tekster.rampenissen.split("|").map(x=>x.trim()).
   <path d="M44 87C54 102 76 102 86 85C76 91 56 92 44 87Z" fill="#7a1420" stroke="#0a2540" stroke-width="3.4" stroke-linejoin="round"/><path d="M60 91H69V97H60Z" fill="#fff"/>
   <g stroke="#0a2540" stroke-width="4" stroke-linejoin="round"><path fill="#1f8a54" d="M24 56C28 24 52 6 84 2C104 0 120 12 122 28L112 32C106 22 96 20 92 22C100 34 104 46 104 56Z"/><path fill="#d3222f" d="M22 52C46 42 82 42 106 52C110 58 108 64 104 65C80 56 48 56 26 65C20 64 18 58 22 52Z"/><circle cx="118" cy="34" r="8" fill="#ffd25a"/></g></svg></div>`);clearTimeout(rTid);rTid=setTimeout(()=>$("#rampe")?.remove(),2900)}
 
-function ferdig(navn,n,grunn="",rettet=false){if(S.ferdig)return;const q=spm();const for0=stoppet(sum()).navn;S.res.push({tekst:q.tekst,navn,n,rein:n<0?0:I.nivaer[n].rein,grunn,rettet});const naa=stoppet(sum()).navn;S.res.at(-1).framme=naa!==for0?naa:"";S.ferdig=true;S.svar="";melding="";reis(sum());vis();if(grunn==="tidUte")rampe(I.tekster.rampeTid);setTimeout(()=>$("#videre")?.focus({preventScroll:true}),500)}
-function videre(){if(!S.ferdig)return;S.nr++;S.ferdig=false;S.igjen=I.regler.sekunder;
+function ferdig(navn,n,grunn="",rettet=false){if(S.ferdig)return;const q=spm();const for0=stoppet(sum()).navn;S.res.push({tekst:q.tekst,navn,n,rein:n<0?0:I.nivaer[n].rein,grunn,rettet});const naa=stoppet(sum()).navn;S.res.at(-1).framme=naa!==for0?naa:"";S.ferdig=true;S.svar="";melding="";reis(sum());vis();if(S.duell)duellSkriv();if(grunn==="tidUte")rampe(I.tekster.rampeTid);setTimeout(()=>$("#videre")?.focus({preventScroll:true}),500)}
+function videre(){if(!S.ferdig||S.duell&&!duellKan())return;S.nr++;S.ferdig=false;S.igjen=S.duell?.sek||I.regler.sekunder;S.frist=Date.now()+S.igjen*1000;
   if(S.nr>=S.ids.length){S.skjerm="slutt";const s=spiller()||{...TOM},m=sum(),d=dagNr();s.antall++;s.sum+=m;s.best=Math.max(s.best,m+1);if(S.dagens&&s.runde!==S.runde){s.runde=S.runde;s.dagens=m+1;if(s.sist!==d){s.rad=s.sist===d-1?s.rad+1:1;s.sist=d}}if(spiller())endret(meg)}
   vis();app.scrollTop=0;$("#svar")?.focus()}
 const knapper='<button class="rund" data-a="meny" aria-label="Meny">⋯</button>';
 const steg=()=>`<ol id="steg" aria-label="Spørsmål ${Math.min(S.nr+1,S.ids.length)} av ${S.ids.length}">${S.ids.map((_,i)=>{const r=S.res[i];return`<li class="${r?r.rein?"ok":"bom":i===S.nr?"na":""}">${r?r.rein:""}</li>`}).join("")}</ol>`;
+// Kartet: en snirklete rute fra Drøbak til Nordpolen. Sleden flytter seg fra «fra» til «til» reinsdyr
+const KVEI="M26 134C64 136 74 108 112 110S160 124 192 100S236 66 272 76S326 72 344 34";
+function kart(fra,til){const her=stoppet(til),nest=REIS[REIS.indexOf(her)+1],ig=nest?nest.rein-til:0,F=FARGE[spiller()?.farge]||FARGE[0];
+  return`<figure class="kart" data-fra="${fra}" data-til="${til}"><svg viewBox="0 0 380 156" role="img" aria-label="Kart: dere er ved ${esc(her.navn)}${nest?`, neste stopp er ${esc(nest.navn)}`:""}">
+  <g fill="none" stroke-linecap="round" opacity=".55" stroke="#fff" stroke-width="1.6"><path d="M40 40q6-4 12 0t12 0M300 128q6-4 12 0t12 0M150 34q6-4 12 0t12 0"/></g>
+  <g font-weight="900" text-anchor="middle"><path d="M22 34l8-20 8 20-8-5z" fill="var(--blekk)"/><text x="30" y="48" style="opacity:1;font-size:11px">N</text></g>
+  <path d="${KVEI}" fill="none" stroke="#9fbfd6" stroke-width="34" stroke-linecap="round"/><path d="${KVEI}" fill="none" stroke="#f4f9fc" stroke-width="30" stroke-linecap="round"/>
+  <path d="${KVEI}" fill="none" stroke="#8ba0b1" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+  <path class="spor" d="${KVEI}" pathLength="100" fill="none" stroke="var(--oransje)" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100"/>
+  <g class="stopp">${REIS.map((r,i)=>`<circle class="st" r="${i===REIS.length-1?0:5}"/><text class="${r===her?"her":r===nest?"neste":""}${i===REIS.length-1?" pol":""}" text-anchor="middle">${esc(r.navn)}</text>`).join("")}</g>
+  <g transform="translate(344 34)"><path d="M0 0V-26" stroke="var(--blekk)" stroke-width="4" stroke-linecap="round"/><path d="M0 0V-26" stroke="#fff" stroke-width="2.4" stroke-dasharray="3 3"/><path d="M0-34l2.4 5 5.4.6-4 3.7 1 5.3-4.8-2.6-4.8 2.6 1-5.3-4-3.7 5.4-.6z" fill="var(--gul)" stroke="var(--blekk)" stroke-width="1.5" stroke-linejoin="round"/></g>
+  <g class="slede"><circle r="12" fill="${F[0]}" stroke="#fff" stroke-width="3"/><svg x="-8" y="-8" width="16" height="16" style="color:#fff"><use href="#rein"/></svg></g></svg>
+  <figcaption>${nest?ig>1?T("kartNeste",{antall:ig,sted:nest.navn}):T("kartEtt",{sted:nest.navn}):T("sluttPol")}</figcaption></figure>`}
+function kartGo(){const k=$("#app .kart");if(!k)return;const v=k.querySelector(".spor"),L=v.getTotalLength(),n=REIS.length-1,pt=f=>v.getPointAtLength(L*Math.min(1,Math.max(0,f))),
+  fra=plass(+k.dataset.fra)/n,til=plass(+k.dataset.til)/n,st=k.querySelectorAll(".st"),tx=k.querySelectorAll(".stopp text"),sl=k.querySelector(".slede");
+  REIS.forEach((r,i)=>{const p=pt(i/n);st[i].setAttribute("cx",p.x);st[i].setAttribute("cy",p.y);st[i].classList.toggle("forbi",+k.dataset.til>=r.rein);
+    const t=tx[i];if(i===n){t.setAttribute("x",p.x-14);t.setAttribute("y",p.y-12);t.setAttribute("text-anchor","end");return}
+    t.setAttribute("x",Math.min(330,Math.max(44,p.x)));t.setAttribute("y",t.classList.contains("her")?(p.y+31<=152?p.y+31:p.y-21):p.y-14)});
+  const h=k.querySelector("text.her"),ne=k.querySelector("text.neste");if(h&&ne&&+h.getAttribute("y")<+ne.getAttribute("y")+20&&Math.abs(h.getAttribute("x")-ne.getAttribute("x"))<90)ne.setAttribute("y",+ne.getAttribute("y")+40);
+  const sett=f=>{const p=pt(f);sl.setAttribute("transform",`translate(${p.x} ${p.y})`);v.setAttribute("stroke-dasharray",`${f*100} 100`)};
+  if(rolig.matches||fra===til)return sett(til);sett(fra);const t0=performance.now()+350,d=1400;
+  const steg=t=>{if(!sl.isConnected)return;const x=Math.min(1,Math.max(0,(t-t0)/d)),e=x<.5?2*x*x:1-(-2*x+2)**2/2;sett(fra+(til-fra)*e);if(x<1)requestAnimationFrame(steg)};requestAnimationFrame(steg)}
 const VIS={
 start(){const s=stat(),d=s.runde===rundeNr();
   app.innerHTML=`<div class="topp">${knapper}<button class="rund" data-a="hjelp" aria-label="${T("hjelpTittel")}">?</button></div>
   <h1 id="logo" aria-label="${T("tittel")}">${[...I.tekster.tittel].map((b,i)=>`<span aria-hidden="true" style="--i:${i}">${b===" "?"&nbsp;":esc(b)}</span>`).join("")}<svg class="lue" viewBox="-30 -46 72 56" aria-hidden="true"><g stroke="#0a2540" stroke-width="3" stroke-linejoin="round"><path fill="#d3222f" d="M-21 0C-18 -26 -6 -40 10 -42C24 -42 34 -30 36 -14L26 -12C22 -20 20 -22 17 -21L21 0Z"/><circle cx="31" cy="-10" r="8" fill="#fff"/><path fill="#fff" d="M-24 -6H24C30 -6 30 7 24 7H-24C-30 7 -30 -6 -24 -6Z"/></g></svg></h1>
   <p class="ingress"><b>${T("ingressPerle")}</b><br>${T("ingress")}</p>
-  <div class="bunn"><button class="hoved" data-a="start">${d?T("startNytt"):T("start")}</button><div class="to2"><button data-a="lag">${spiller()?av(spiller())+`<span>${esc(spiller().navn)}</span>`:"Velg spiller"}</button><button data-a="toppliste">${T("toppliste")}</button></div><p class="lapp">${d?`${T("dagens",{rein:s.dagens})}${s.rad>1?` · ${s.rad} dager på rad`:""}<br>`:""}${T("nyeSporsmal",{kl:nesteKl()})}</p></div>`},
+  <div class="bunn"><button class="hoved" data-a="start">${d?T("startNytt"):T("start")}</button><div class="to2"><button data-a="lag">${spiller()?av(spiller())+`<span>${esc(spiller().navn)}</span>`:"Velg spiller"}</button><button data-a="toppliste">${T("toppliste")}</button></div>${duellKilde()?'<button class="duellknapp" data-a="duell">Spill mot en venn</button>':""}<p class="lapp">${d?`${T("dagens",{rein:s.dagens})}${s.rad>1?` · ${s.rad} dager på rad`:""}<br>`:""}${T("nyeSporsmal",{kl:nesteKl()})}</p></div>`},
 spill(){const q=spm(),r=S.ferdig?S.res.at(-1):null;
   app.innerHTML=`<div class="topp">${knapper}${steg()}<output id="spann" aria-label="Reinsdyr i spannet"><span id="antall">${flokk.length||1}</span>${RI}</output></div>`+(r?
-  `<section class="kort svarkort" aria-live="polite"><p>${esc(r.tekst)}</p><h2>${r.navn?esc(r.navn):T(r.grunn)}</h2>${r.rettet?`<p class="note">${T("mente",{svar:r.navn})}</p>`:""}${r.n<0?"":`<span class="merke n${r.n+1}">${esc(I.nivaer[r.n].navn)}</span>`}<p class="pluss" style="font-size:1.6rem">${r.rein>1?T("nyeDyr",{antall:r.rein}):r.rein?T("ettDyr"):T("ingenDyr")}</p>${r.rein?`<div class="dyr" aria-hidden="true">${Array.from({length:r.rein},(_,i)=>RI.replace('class="ri"',`class="ri" style="--i:${i}"`)).join("")}</div>`:""}${r.framme?`<p><b>${T("framme",{sted:r.framme})}</b></p>`:""}<button class="hoved" id="videre" data-a="videre">${S.nr+1<S.ids.length?T("videre"):T("tilSlutt")}</button></section>`:
+  `<section class="kort svarkort" aria-live="polite"><p>${esc(r.tekst)}</p><h2>${r.navn?esc(r.navn):T(r.grunn)}</h2>${r.rettet?`<p class="note">${T("mente",{svar:r.navn})}</p>`:""}${r.n<0?"":`<span class="merke n${r.n+1}">${esc(I.nivaer[r.n].navn)}</span>`}<p class="pluss" style="font-size:1.6rem">${r.rein>1?T("nyeDyr",{antall:r.rein}):r.rein?T("ettDyr"):T("ingenDyr")}</p>${r.rein?`<div class="dyr" aria-hidden="true">${Array.from({length:r.rein},(_,i)=>RI.replace('class="ri"',`class="ri" style="--i:${i}"`)).join("")}</div>`:""}${r.framme?`<p><b>${T("framme",{sted:r.framme})}</b></p>`:""}${kart(sum()-r.rein,sum())}<button class="hoved" id="videre" data-a="videre">${S.nr+1<S.ids.length?T("videre"):T("tilSlutt")}</button></section>`:
   `<section class="kort"><h2 class="spm">${esc(q.tekst)}</h2><div id="luft" role="timer" aria-label="Tid igjen">${"<i></i>".repeat(Math.min(30,I.regler.sekunder))}</div>
    <form id="skjema" autocomplete="off"><input id="svar" aria-label="${T("felt")}" placeholder="${T("felt")}" value="${esc(S.svar)}" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="80"><button class="hoved">${T("svar")}</button></form>
    <div class="under"><p id="melding" role="status">${melding}</p><button data-a="hopp">${T("hoppOver")}</button></div></section>`);if(!r)luft()},
-slutt(){const m=sum(),her=stoppet(m),nest=REIS[REIS.indexOf(her)+1];
+slutt(){if(S.duell)return duellSlutt();const m=sum(),her=stoppet(m),nest=REIS[REIS.indexOf(her)+1];
   app.innerHTML=`<div class="topp">${knapper}<output id="spann" aria-label="Reinsdyr i spannet"><span id="antall">${m+1}</span>${RI}</output></div>
-  <section class="kort" id="slutt"><div><h2>${T("sluttTittel")}${spiller()?", "+esc(spiller().navn):""}</h2><p class="stort">${esc(her.navn)}</p><p>${nest?T(m?"sluttTekst":"sluttEn",{antall:m+1,neste:nest.navn}):T("sluttPol")}</p></div>
+  <section class="kort" id="slutt"><div><h2>${T("sluttTittel")}${spiller()?", "+esc(spiller().navn):""}</h2><p class="stort">${esc(her.navn)}</p><p>${nest?T(m?"sluttTekst":"sluttEn",{antall:m+1,neste:nest.navn}):T("sluttPol")}</p></div>${kart(0,m)}
   <ol class="svar">${S.res.map(r=>`<li><span>${esc(r.tekst)}</span><b>${r.navn?esc(r.navn):T("ingenSvar")}</b><span class="m" style="color:inherit">${r.rein?"+"+r.rein:0} ${RI}</span></li>`).join("")}</ol>
   <div class="rad"><button class="hoved" data-a="start">${T("startNytt")}</button><button data-a="nesteSp">${T("nesteSpiller")}</button><button data-a="kopierRes">${T("kopier")}</button></div>
   <div><div class="topp" style="margin-bottom:.5rem"><h2>${T("toppliste")} i dag</h2><button data-a="toppliste">Se hele</button></div><div id="mini">${liste("dag",5)}</div></div></section>`}};
-app.className="";const vis=()=>{app.className=S.skjerm;VIS[S.skjerm]();kb=$("#app .kort")?.getBoundingClientRect().bottom||0};
-function luft(){const l=$("#luft");if(!l)return;const n=l.children.length,igjen=Math.ceil(Math.max(0,S.igjen)/I.regler.sekunder*n);[...l.children].forEach((b,i)=>b.classList.toggle("ute",i>=igjen));l.classList.toggle("snart",S.igjen<=5)}
+app.className="";const vis=()=>{app.className=S.skjerm;VIS[S.skjerm]();kartGo();if(S.duell&&S.skjerm==="spill")duellPynt();kb=$("#app .kort")?.getBoundingClientRect().bottom||0};
+function luft(){const l=$("#luft");if(!l)return;const n=l.children.length,igjen=Math.ceil(Math.max(0,S.igjen)/(S.duell?.sek||I.regler.sekunder)*n);[...l.children].forEach((b,i)=>b.classList.toggle("ute",i>=igjen));l.classList.toggle("snart",S.igjen<=5)}
 let sist=performance.now();
-setInterval(()=>{const n=performance.now(),d=(n-sist)/1000;sist=n;if(S.skjerm!=="spill"||S.ferdig||document.hidden||document.querySelector("dialog[open]"))return; // pause i menyer og når fanen er skjult
-  S.igjen-=Math.min(d,1.5);if(S.igjen<=0)ferdig("",-1,"tidUte");else luft()},200);
+setInterval(()=>{const n=performance.now(),d=(n-sist)/1000;sist=n;if(S.skjerm!=="spill"||S.ferdig)return;
+  if(S.duell)S.igjen=(S.frist-Date.now())/1000; // i duellen går klokka hele tiden
+  else{if(document.hidden||document.querySelector("dialog[open]"))return; // pause i menyer og når fanen er skjult
+  S.igjen-=Math.min(d,1.5)}if(S.igjen<=0)ferdig("",-1,"tidUte");else luft()},200);
 function visHjelp(spill){const ex=I.tekster.hjelpSvar.split(",").map(x=>x.split("=")).map(([a,n])=>[a.trim(),Math.min(12,Math.max(1,+n||1))]);
   $("#hjelp").innerHTML=`<div><h2>${T("hjelpTittel")}</h2><p>${T("hjelp1",{antall:I.regler.antall,sekunder:I.regler.sekunder})}</p><p>${T("hjelp2")}</p><h3>${T("hjelpEksempel")}</h3><ol class="trapp">${ex.map(([a,n])=>`<li><span>${esc(a)}</span><span role="img" aria-label="${n} reinsdyr">${RI.replace(' role="img" aria-label="reinsdyr"',"").repeat(n)}</span></li>`).join("")}</ol><p>${T("hjelp3")}</p><button class="hoved" data-a="${spill?"skjonnerStart":"lukk"}">${T("skjonner")}</button></div>`;$("#hjelp").showModal()}
 function visMeny(){const s=stat();$("#meny").innerHTML=`<div><div class="topp"><h2>Meny</h2><button class="rund" data-a="lukk" aria-label="Lukk" style="background:#e6eef4">✕</button></div><div class="tall"><div><b>${s.sist>=dagNr()-1?s.rad:0}</b>dager på rad</div><div><b>${s.antall}</b>turer</div><div><b>${s.best}</b>største spann</div></div>
-  <button data-a="menyTopp">${T("toppliste")}</button>${S.skjerm==="spill"?"":`<button data-a="menyLag">Spillere</button>`}<button data-a="menyHjelp">${T("hjelpTittel")}</button><button data-a="rediger">Rediger spørsmål og regler</button>${S.skjerm==="start"?"":'<button data-a="tilStart">Til forsiden</button>'}</div>`;$("#meny").showModal()}
+  <button data-a="menyTopp">${T("toppliste")}</button>${S.skjerm==="spill"?"":`<button data-a="menyLag">Spillere</button>`}<button data-a="menyHjelp">${T("hjelpTittel")}</button>${S.duell&&S.skjerm==="spill"?"":'<button data-a="rediger">Rediger spørsmål og regler</button>'}${S.skjerm==="start"?"":'<button data-a="tilStart">Til forsiden</button>'}</div>`;$("#meny").showModal()}
+
+/* ═════════════════════════ DUELL ═════════════════════════
+   To spillere mot hverandre. Den ene lager en duell og får en kode, den andre skriver inn koden.
+   Hver spiller har sin egen rad (kode+«a» eller kode+«b»), så de aldri skriver over hverandre.
+   Radene ligger i Supabase-tabellen «dueller». På claude.ai er duellen skjult. */
+const KODETEGN="ABCDEFGHJKMNPRSTUVWXYZ23456789",PULS=4000,BORTE=25000;
+let D=null; // {kode,plass,rader:{a,b},stopp,puls,motPuls,motSett,skrives,igjen,lobby,feil}
+function duellKilde(){
+  if(window.claude?.use)return null; // på claude.ai kan bare eieren lagre, så duellen finnes bare på GitHub Pages
+  const k=KONFIG.supabase;if(!k?.url||!k?.nokkel)return null;
+  const u=k.url.trim().replace(/\/+$/,"")+"/rest/v1/dueller",h={apikey:k.nokkel,"Content-Type":"application/json",...(k.nokkel.startsWith("eyJ")?{Authorization:"Bearer "+k.nokkel}:{})},ok=r=>{if(!r.ok)throw Error(r.status);return r};
+  const hent=kode=>fetch(u+"?select=*&kode=eq."+encodeURIComponent(kode),{headers:h,cache:"no-store"}).then(ok).then(r=>r.json());
+  return{hent,skriv:r=>fetch(u,{method:"POST",headers:{...h,Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(r)}).then(ok),
+    lytt(kode,cb){let av=false,t=null;const g=()=>{if(av)return;hent(kode).then(l=>{if(!av)cb(l)},()=>{}).finally(()=>{if(!av)t=setTimeout(g,document.hidden?4000:1500)})};g();return()=>{av=true;clearTimeout(t)}}}}
+const tidAv=r=>typeof r?.sett==="number"?r.sett:Date.parse(r?.sett)||0;
+const rensSvar=l=>(Array.isArray(l)?l:[]).slice(0,30).map(x=>({navn:String(x?.navn||"").slice(0,80),rein:Math.min(20,Math.max(0,Math.round(+x?.rein)||0)),n:Math.min(N-1,Math.max(-1,Math.round(+x?.n)||0)),grunn:["tidUte","hoppet"].includes(x?.grunn)?x.grunn:""}));
+const motPlass=()=>D?.plass==="a"?"b":"a";
+const mot=()=>{const r=D?.rader?.[motPlass()];return r?{navn:String(r.navn||"Motstanderen").slice(0,24),farge:(Math.round(+r.farge)||0)%FARGE.length,svar:rensSvar(r.svar),ute:!!r.ute}:null};
+const motFerdig=()=>{const m=mot();return!!m&&!!S.duell&&m.svar.length>=S.duell.q.length};
+const motBorte=()=>{if(!D)return false;const m=mot();if(!m)return Date.now()-D.motSett>BORTE;return!motFerdig()&&(m.ute||Date.now()-D.motSett>BORTE)};
+const minId=()=>/^p[a-z0-9]{1,12}$/.test(meg||"")?meg:"pgjest";
+function minRad(){const p=spiller()||{navn:"Uten navn",farge:0};return{id:D.kode+D.plass,kode:D.kode,plass:D.plass,spiller:minId(),navn:p.navn.slice(0,24)||"Uten navn",farge:p.farge,
+  oppsett:D.plass==="a"?D.oppsett:null,svar:(S.duell?.kode===D.kode?S.res:[]).map(r=>({navn:r.navn,rein:r.rein,n:r.n,grunn:r.grunn})),puls:D.puls,ute:!!D.ute}}
+async function duellSkriv(){if(!D)return;const k=duellKilde();if(!k)return;if(D.skrives){D.igjen=true;return}D.skrives=true;D.puls=(D.puls+1)%1e6;
+  try{await k.skriv(minRad());D.feil=0}catch{D.feil=(D.feil||0)+1}D.skrives=false;if(D.igjen){D.igjen=false;duellSkriv()}}
+function duellLytt(){const k=duellKilde();if(!k||!D)return;D.stopp?.();const kode=D.kode;D.stopp=k.lytt(kode,l=>{if(D?.kode!==kode)return;const r={a:null,b:null};for(const x of l)if(x?.kode===kode&&(x.plass==="a"||x.plass==="b"))r[x.plass]=x;
+  const m=r[motPlass()];if(m&&m.puls!==D.motPuls){D.motPuls=m.puls;D.motSett=Date.now()}D.rader=r;duellNytt()})}
+function kobleDuell(kode,plass,oppsett){D?.stopp?.();D={kode,plass,oppsett,rader:{a:null,b:null},puls:0,motPuls:null,motSett:Date.now(),lobby:"",ute:false};duellLytt()}
+function forlatDuell(){if(!D)return;D.ute=true;const d=D;duellSkriv().finally(()=>d.stopp?.());D=null}
+setInterval(()=>{if(!D)return;if(Date.now()-(D.skrevet||0)>PULS){D.skrevet=Date.now();duellSkriv()}duellNytt()},1000);
+/* Når noe nytt kommer fra den andre: start duellen, eller oppdater det som vises */
+let duellSig="";
+function duellNytt(){if(!D)return;
+  if(D.lobby==="venter"&&D.rader.b&&!D.rader.b.ute){D.lobby="";lukkDuell();return startDuell(D.oppsett)}
+  if(!S.duell||S.duell.kode!==D.kode)return;const m=mot(),sig=JSON.stringify([m,motBorte(),S.skjerm,S.ferdig,S.res.length]);if(sig===duellSig)return;duellSig=sig;
+  if(S.skjerm==="slutt"){if(!document.querySelector("dialog[open]"))vis();return}if(S.skjerm==="spill")duellPynt()}
+const hvaSvarte=h=>h.navn?esc(h.navn):h.grunn==="tidUte"?"tiden gikk ut":h.grunn==="hoppet"?"hoppet over":T("ingenSvar");
+const tallMot=()=>{const m=mot();return m?m.svar.slice(0,S.res.length).reduce((a,r)=>a+r.rein,0):0};
+const brikke=(p,n,tekst)=>`<span class="dbrikke">${av(p)}<span><b>${esc(p.navn)}</b>${tekst?`<small>${tekst}</small>`:""}</span><b>${n} ${RI}</b></span>`;
+/* Duell-linja øverst og boksen med den andres svar på svarkortet */
+function duellPynt(){const m=mot();if(!m)return;const meg_=spiller()||{navn:"Dere",farge:0},hans=m.svar[S.nr];
+  const status=motBorte()?(m.ute?"har gitt seg":"er borte"):m.svar.length>S.nr?"har svart":"tenker …";
+  let l=$("#duellinje");if(!l){$("#app>.topp")?.insertAdjacentHTML("afterend",'<div id="duellinje" aria-live="polite"></div>');l=$("#duellinje")}
+  if(l)l.innerHTML=brikke(meg_,sum()+1,"Dere")+brikke(m,tallMot()+1,status);
+  const v=$("#videre");if(!v)return;let b=$("#motboks");if(!b){v.insertAdjacentHTML("beforebegin",'<div id="motboks"></div>');b=$("#motboks")}
+  b.innerHTML=hans?`${av(m)}<span><b>${esc(m.navn)}</b>: ${hvaSvarte(hans)}</span><b>${hans.rein?"+"+hans.rein:0} ${RI}</b>`:
+   motBorte()?`<span>${esc(m.navn)} ${m.ute?"har forlatt duellen.":"har ikke vært med på en stund."} Dere kan fortsette alene.</span>`:`<span>Venter på ${esc(m.navn)} …</span>`;
+  b.className=hans?"mot":"mot vent";const klar=!!hans||motBorte();v.disabled=!klar;v.setAttribute("aria-disabled",!klar)}
+function duellSlutt(){const m=mot()||{navn:"Motstanderen",farge:0,svar:[],ute:true},meg_=spiller()||{navn:"Dere",farge:0},a=sum(),b=m.svar.reduce((x,r)=>x+r.rein,0),ferdig_=motFerdig(),borte=!ferdig_&&motBorte();
+  const tittel=!ferdig_&&!borte?`Venter på at ${esc(m.navn)} blir ferdig …`:borte?`${esc(m.navn)} forsvant. Dere vinner duellen!`:a>b?"Dere vant duellen!":a<b?`${esc(m.navn)} vant duellen!`:"Uavgjort!";
+  app.innerHTML=`<div class="topp">${knapper}<output id="spann" aria-label="Reinsdyr i spannet"><span id="antall">${a+1}</span>${RI}</output></div>
+  <section class="kort" id="slutt" aria-live="polite"><div><h2>Duellen er ferdig</h2><p class="stort" style="font-size:clamp(1.8rem,7vw,2.8rem)">${tittel}</p>
+  ${ferdig_&&a===b?"<p>Begge spannene er like store.</p>":""}</div><div id="duellinje" class="slutt">${brikke(meg_,a+1,"Dere · "+esc(stoppet(a).navn))}${brikke(m,(ferdig_?b:m.svar.slice(0,S.res.length).reduce((x,r)=>x+r.rein,0))+1,ferdig_?esc(stoppet(b).navn):borte?"borte":"kjører fortsatt")}</div>
+  <ol class="svar">${S.res.map((r,i)=>{const h=m.svar[i];return`<li><span>${esc(r.tekst)}</span><b>${r.navn?esc(r.navn):T("ingenSvar")} <span class="m" style="color:inherit">${r.rein?"+"+r.rein:0} ${RI}</span></b><small>${esc(m.navn)}: ${h?hvaSvarte(h)+` · ${h.rein?"+"+h.rein:0} reinsdyr`:"…"}</small></li>`}).join("")}</ol>
+  <div class="rad"><button class="hoved" data-a="duell">Ny duell</button><button data-a="tilStart">Til forsiden</button></div></section>`}
+function lagKode(){let k="";const a=new Uint32Array(4);crypto.getRandomValues(a);for(const x of a)k+=KODETEGN[x%KODETEGN.length];return k}
+function startDuell(o){const q=(Array.isArray(o?.q)?o.q:[]).filter(x=>x&&typeof x.tekst==="string"&&Array.isArray(x.svar)).map((x,i)=>({id:String(x.id||"d"+i),tekst:x.tekst,svar:x.svar.map(String)})),sek=Math.min(600,Math.max(30,Math.round(+o?.sek)||30));
+  if(!q.length||!D)return;S={skjerm:"spill",ids:q.map(x=>x.id),nr:0,igjen:sek,frist:Date.now()+sek*1000,ferdig:false,res:[],dagens:false,svar:"",duell:{kode:D.kode,plass:D.plass,q,sek}};
+  melding="";duellSig="";flokk.length=1;reis(0,kam>0?1800:1);lukk();lukkDuell();vis();duellSkriv();$("#svar")?.focus()}
+/* Dialogen der duellen lages eller man blir med */
+function visDuell(feil=""){if(!spiller())return visLag("duell");const d=$("#duell"),venter=D?.lobby==="venter";
+  d.innerHTML=`<div><div class="topp"><h2>Spill mot en venn</h2><button class="rund" data-a="lukkDuell" aria-label="Lukk" style="background:#e6eef4">✕</button></div>${venter?
+   `<p>Koden til duellen er</p><p class="kode" aria-label="Koden er ${[...D.kode].join(" ")}">${D.kode}</p><p>Gi koden til den dere skal spille mot. Duellen starter så snart den andre har skrevet den inn.</p><p class="note" role="status">Venter på motstanderen …</p><div class="rad"><button data-a="kopierKode">Kopier koden</button><button data-a="lukkDuell">Avbryt</button></div>`:
+   `<p>Én lager en duell og får en kode. Den andre skriver inn koden. Dere får de samme spørsmålene, og spannet med flest reinsdyr vinner.</p>
+   <button class="hoved" data-a="lagDuell">Lag en duell</button>
+   <form id="blimed" autocomplete="off"><label>Har dere fått en kode?<input id="kodefelt" maxlength="4" placeholder="ABCD" autocapitalize="characters" spellcheck="false" enterkeyhint="go"></label><button>Bli med</button></form>
+   <p class="note">Dere spiller som ${esc(spiller().navn)}. <button class="lenke" data-a="duellLag">Bytt spiller</button></p>`}
+   <p id="dmelding" class="feil" role="alert">${esc(feil)}</p></div>`;if(!d.open)d.showModal();if(!venter)$("#kodefelt")?.focus()}
+function lukkDuell(){const d=$("#duell");if(d.open){d.dataset.stille="1";d.close();d.dataset.stille=""}}
+async function lagDuell(){const k=duellKilde();if(!k)return visDuell("Duell trenger nett. Prøv igjen om litt.");const ids=nyeIds();if(!ids.length)return visDuell("Legg til minst ett spørsmål under «Rediger»");
+  const oppsett={sek:I.regler.sekunder,q:ids.map(finn).filter(Boolean).map(({id,tekst,svar})=>({id,tekst,svar}))};$("#dmelding").textContent="Lager duellen …";
+  for(let n=0;n<6;n++){const kode=lagKode();let l;try{l=await k.hent(kode)}catch{return visDuell("Fikk ikke kontakt. Sjekk nettet og prøv igjen.")}
+    if(l.some(r=>Date.now()-tidAv(r)<864e5))continue;
+    skriv("brukt",(les("brukt")||[]).filter(i=>!ids.includes(i)).concat(ids));kobleDuell(kode,"a",oppsett);D.lobby="venter";
+    try{await k.skriv(minRad())}catch{D.stopp?.();D=null;return visDuell("Fikk ikke lagret duellen. Prøv igjen.")}D.skrevet=Date.now();return visDuell()}
+  visDuell("Fant ingen ledig kode. Prøv igjen.")}
+async function bliMed(tekst){const kode=tekst.toUpperCase().replace(/[^A-Z0-9]/g,"");if(kode.length!==4)return visDuell("Koden har fire tegn.");const k=duellKilde();if(!k)return visDuell("Duell trenger nett. Prøv igjen om litt.");
+  $("#dmelding").textContent="Ser etter duellen …";let l;try{l=await k.hent(kode)}catch{return visDuell("Fikk ikke kontakt. Sjekk nettet og prøv igjen.")}
+  const a=l.find(r=>r.plass==="a"),b=l.find(r=>r.plass==="b");
+  if(!a||a.ute||Date.now()-tidAv(a)>36e5||!a.oppsett)return visDuell("Fant ingen duell med den koden. Sjekk koden og prøv igjen.");
+  if(a.spiller===minId())return visDuell("Dette er deres egen duell. La den andre skrive inn koden.");
+  if(b&&b.spiller!==minId()&&!b.ute)return visDuell("Den duellen har allerede to spillere.");
+  kobleDuell(kode,"b",null);D.rader={a,b:null};D.motPuls=a.puls;try{await k.skriv(minRad())}catch{D.stopp?.();D=null;return visDuell("Fikk ikke bli med i duellen. Prøv igjen.")}D.skrevet=Date.now();startDuell(a.oppsett)}
+$("#duell").addEventListener("close",()=>{if($("#duell").dataset.stille)return;if(D?.lobby==="venter")forlatDuell()});
+const duellKan=()=>!!S.duell&&(!!mot()?.svar[S.nr]||motBorte());
+function slippDuell(){if(!D)return;if(S.duell&&S.skjerm==="slutt"&&S.res.length>=S.duell.q.length){D.stopp?.();D=null}else forlatDuell()}
+let cdb=null;
 
 /* ═════════════════════════ REDIGERING ═════════════════════════ */
 const red=$("#red"),inn=$("#redinn");let fane="sporsmal",aapen=null,angre=null,tTid;
@@ -2160,15 +2295,15 @@ lagre:()=>`<h2>Flytt til en annen maskin</h2><p>Endringene ligger bare i denne n
  <h2>Hent inn</h2><textarea id="innt" rows="4" aria-label="Lim inn innhold" placeholder="Lim inn teksten fra den andre maskinen"></textarea><div class="rad"><button data-a="hent">Bruk denne teksten</button></div><h2>Begynn på nytt</h2><p>Setter spørsmål, regler og tekster tilbake til originalen.</p><div class="rad"><button data-a="nullstill">Tilbakestill alt</button></div>`};
 function visRed(){document.querySelectorAll(".faner button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===fane));const y=red.scrollTop;inn.innerHTML=FANER[fane]();red.scrollTop=y}
 red.addEventListener("close",()=>{ // spørsmål kan være slettet mens spillet går
-  if(S.skjerm==="spill"){const ok=new Set(klare().map(q=>q.id)),led=stokk([...ok].filter(i=>!S.ids.includes(i)));S.ids=S.ids.map((id,i)=>i<S.res.length||ok.has(id)?id:led.pop()).filter(Boolean);if(S.nr>=S.ids.length)S.skjerm=S.res.length?"slutt":"start";S.igjen=Math.min(S.igjen,I.regler.sekunder)}
+  if(S.skjerm==="spill"&&!S.duell){const ok=new Set(klare().map(q=>q.id)),led=stokk([...ok].filter(i=>!S.ids.includes(i)));S.ids=S.ids.map((id,i)=>i<S.res.length||ok.has(id)?id:led.pop()).filter(Boolean);if(S.nr>=S.ids.length)S.skjerm=S.res.length?"slutt":"start";S.igjen=Math.min(S.igjen,I.regler.sekunder)}
   melding="";document.title=I.tekster.tittel||"Nordover!";vis()});
 async function kopierTekst(t,felt){try{await navigator.clipboard.writeText(t);toast("Kopiert")}catch{if(felt){felt.select();toast("Teksten er merket. Kopier den selv.")}else toast("Fikk ikke kopiert her")}}
 const lukk=()=>document.querySelectorAll("#hjelp[open],#meny[open],#lag[open],#topp[open]").forEach(d=>d.close());
-const H_={start,videre,hopp(){ferdig("",-1,"hoppet")},mente(v){const a=svarliste(spm()).find(s=>s.navn===v);if(a&&!S.ferdig)ferdig(a.navn,a.n,"",true)},
+const H_={start,videre,duell(){slippDuell();visDuell()},lagDuell,lukkDuell(){$("#duell").close()},duellLag(){lukkDuell();visLag("duell")},kopierKode(){if(D)kopierTekst(D.kode)},hopp(){ferdig("",-1,"hoppet")},mente(v){const a=svarliste(spm()).find(s=>s.navn===v);if(a&&!S.ferdig)ferdig(a.navn,a.n,"",true)},
  lag(){visLag(false)},menyLag(){lukk();visLag(false)},nesteSp(){visLag(true)},velgSp,toppliste(){tegnTopp();$("#topp").showModal()},menyTopp(){lukk();tegnTopp();$("#topp").showModal()},tl(v){tl=v;tegnTopp()},
  slettSp(id){const p=SP[id];if(!p)return;if($("#lag").dataset.sikker!==id){$("#lag").dataset.sikker=id;const b=[...document.querySelectorAll(".fjern")].find(x=>x.dataset.v===id);b.textContent="Fjern?";b.style.width="auto";b.style.color="#a31522";return}
   $("#lag").dataset.sikker="";delete SP[id];if(meg===id)meg=null;lagreSp();if(db)db.doc("spillere/"+id).delete().catch(()=>{deling="lese"});tegnLag();if(S.skjerm!=="spill")vis()},hjelp(){visHjelp()},meny:visMeny,lukk,skjonnerStart(){hjelpSett=true;skriv("hjelpSett",true);lukk();start()},menyHjelp(){lukk();visHjelp()},
- tilStart(){lukk();S={...S,skjerm:"start",ids:[],res:[],nr:0,ferdig:false};reis(0,1600);vis()},
+ tilStart(){lukk();slippDuell();S={...S,skjerm:"start",ids:[],res:[],nr:0,ferdig:false,duell:null};reis(0,1600);vis()},
  rediger(){lukk();S.svar=$("#svar")?.value||"";red.showModal();visRed()},lukkRed(){red.close()},fane(v){fane=v;visRed();red.scrollTop=0},
  nyttSpm(){const q={id:nyId(),tekst:"",jul:false,svar:KONFIG.nivaer.map(()=>"")};I.sporsmal.unshift(q);aapen=q.id;lagre();visRed();$("#qtekst").focus()},
  slettSpm(){const i=I.sporsmal.findIndex(q=>q.id===aapen),[q]=I.sporsmal.splice(i,1);aapen=null;lagre();visRed();toast("Spørsmålet er slettet",()=>I.sporsmal.splice(i,0,q))},
@@ -2177,7 +2312,7 @@ const H_={start,videre,hopp(){ferdig("",-1,"hoppet")},mente(v){const a=svarliste
  hent(){let d;try{d=JSON.parse($("#innt").value)}catch{}if(!d||!Array.isArray(d.sporsmal))return toast("Teksten kunne ikke leses. Kopier hele på nytt.");const f=I;I=rens(d);lagre();visRed();toast("Innholdet er hentet inn",()=>{I=f})},
  nullstill(){const f=I;I=rens({});aapen=null;lagre();visRed();toast("Alt er tilbakestilt",()=>{I=f})}};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)H_[b.dataset.a](b.dataset.v)});
-document.addEventListener("submit",e=>{if(e.target.id==="skjema"){e.preventDefault();svar()}else if(e.target.id==="nyspiller"){e.preventDefault();const n=$("#spnavn").value.trim();if(!n)return $("#spnavn").focus();const id="p"+Math.random().toString(36).slice(2,12);SP[id]=rensSp({ver:3,navn:n,farge:+e.target.farge.value});endret(id);velgSp(id)}});
+document.addEventListener("submit",e=>{if(e.target.id==="skjema"){e.preventDefault();svar()}else if(e.target.id==="blimed"){e.preventDefault();bliMed($("#kodefelt").value)}else if(e.target.id==="nyspiller"){e.preventDefault();const n=$("#spnavn").value.trim();if(!n)return $("#spnavn").focus();const id="p"+Math.random().toString(36).slice(2,12);SP[id]=rensSp({ver:3,navn:n,farge:+e.target.farge.value});endret(id);velgSp(id)}});
 inn.addEventListener("click",e=>{const s=e.target.closest("summary");if(!s)return;e.preventDefault();const id=s.parentNode.dataset.id;aapen=aapen===id?null:id;visRed();inn.querySelector("details[open]")?.scrollIntoView({block:"nearest"})});
 inn.addEventListener("input",e=>{const el=e.target,d=el.dataset,v=el.type==="checkbox"?el.checked:el.value,q=finn(aapen);
   if(d.jul)q.jul=v;else if(d.t)I.tekster[d.t]=v;else if(d.r){if(el.type==="number"){if(!(+v>=+el.min&&+v<=+el.max))return;I.regler[d.r]=Math.round(+v)}else I.regler[d.r]=v}
@@ -2186,7 +2321,7 @@ inn.addEventListener("input",e=>{const el=e.target,d=el.dataset,v=el.type==="che
 
 /* Tar vare på spillet hvis visningen laster siden på nytt */
 koble();
-const boot=d=>{if(d?.S&&VIS[d.S.skjerm]&&(d.S.res||[]).every(x=>Number.isFinite(x.rein))){S=d.S;if(S.skjerm==="spill"&&!spm())S.skjerm="start"}document.title=I.tekster.tittel||"Nordover!";kam=kamFra=kamTil=S.skjerm==="start"?0:plass(sum());maal();vis();requestAnimationFrame(ramme)};
+const boot=d=>{if(d?.S&&VIS[d.S.skjerm]&&(d.S.res||[]).every(x=>Number.isFinite(x.rein))){S=d.S;if(S.skjerm==="spill"&&!spm())S.skjerm="start";if(S.duell)kobleDuell(S.duell.kode,S.duell.plass,S.duell.plass==="a"?{sek:S.duell.sek,q:S.duell.q}:null)}document.title=I.tekster.tittel||"Nordover!";kam=kamFra=kamTil=S.skjerm==="start"?0:plass(sum());maal();vis();requestAnimationFrame(ramme)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S:{...S,svar:$("#svar")?.value||""}}));hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script>
