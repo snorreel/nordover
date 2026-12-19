@@ -2,108 +2,60 @@
 
 ? Nevn et ord for å gå
 1: Løpe, Spasere
-2: Jogge, Rusle, Trampe, Vandre
+2: Jogge, Rusle, Trampe, Vandre, Gå
 3: Hoppe, Marsjere, Snike, Labbe
-4: Liste seg/liste, Vralte, Tusle, Slentre, Krabbe
-5: Stavre, Halte, Trippe, Spankulere, Springe
-6: Subbe, Sjangle, Valse, Skride, Tasse
-7: Traske, Lunte, Slepe seg, Sprade
-8: Stolpre, Trå, Klampe, Stabbe
-9: Pilte, Daffe, Stampe
+4: Liste seg/liste, Vralte, Tusle, Slentre, Krabbe, Tråkke, Snike seg, Skritte, Trave, Spurte
+5: Stavre, Halte, Trippe, Spankulere, Springe, Sprinte, Pile av gårde, Luske, Smyge, Streife
+6: Subbe, Sjangle, Valse, Skride, Tasse, Sjokke, Strene, Haike, Fotvandre, Klyve
+7: Traske, Lunte, Slepe seg, Sprade, Paradere
+8: Stolpre, Trå, Klampe, Stabbe, Patruljere, Vagge
+9: Pilte, Daffe, Stampe, Krype, Åle seg, Kravle, Tumle
 10: Slarke, Lufse, Tøffe, Defilere
 
 ? Nevn et ord for å si noe
 1: Snakke, Rope
-2: Hviske, Fortelle, Skrike
-3: Mumle, Prate, Synge, Hyle
-4: Brøle, Kjefte, Stamme, Svare, Spørre
-5: Klage, Sladre, Skryte, Plapre
-6: Knurre, Hvese, Brumme, Bable, Messe
-7: Kvitre, Mase, Nynne, Gjenta, Skravle
-8: Snøvle, Lespe, Fable, Pludre
-9: Glefse, Sutre, Babble, Kakle
-10: Kverulere, Tøve, Fremsi, Deklamere
-
-? Nevn et ord for å le
-1: Fnise, Flire
-2: Knise, Gapskratte, Humre
-3: Skratte, Klukke, Glise
-4: Knegge, Smålé, Hikste
-5: Le seg ihjel/le seg i hjel, Le seg skakk, Hylle seg
-6: Gnegge, Fnyse, Skoggerle
-7: Knekke sammen, Le så tårene triller, Le høyt
-8: Gurgle, Kakle, Brøle av latter
-9: Gaule, Rulle rundt på gulvet
-10: Latterkrampe/ha latterkrampe, LOL, Haha, Hehe
+2: Hviske, Fortelle, Skrike, Si, Tale
+3: Mumle, Prate, Synge, Hyle, Kauke
+4: Brøle, Kjefte, Stamme, Svare, Spørre, Forklare, Beskrive
+5: Klage, Sladre, Skryte, Plapre, Kommentere, Ytre, Uttrykke, Nevne
+6: Knurre, Hvese, Brumme, Bable, Messe, Påstå, Hevde, Mene, Uttale, Meddele, Opplyse, Informere
+7: Kvitre, Mase, Nynne, Gjenta, Skravle, Muttre, Erkjenne, Innrømme, Tilstå
+8: Snøvle, Lespe, Fable, Pludre, Kviskre, Tiske
+9: Glefse, Sutre, Babble, Kakle, Skråle
+10: Kverulere, Tøve, Fremsi, Deklamere, Holde tale, Preke, Forelese, Erklære, Kunngjøre, Ytre seg, Uttale seg, Ta ordet
 
 ? Nevn et ord som betyr stor
 1: Kjempestor, Diger
-2: Svær, Gigantisk, Enorm
-3: Kolossal, Massiv, Høy, Bred
-4: Mektig, Bastant, Tykk
-5: Monumental, Uhyre, Grandios, Omfattende, Vid
-6: Ruvende, Storslått, Romslig, Voluminøs
-7: Feit, Kraftig, Tung, Dryg
-8: Titanisk, Herkulisk, Kjempemessig, Mastodontisk
-9: Overdimensjonert, Umåtelig, Uoverskuelig, Uendelig
-10: Grovvokst, Staut, Velvoksen, Kraftkar
+2: Svær, Gigantisk, Enorm, Kjempe
+3: Kolossal, Massiv, Høy, Bred, Gedigen, Enormt
+4: Mektig, Bastant, Tykk, Lang
+5: Monumental, Uhyre, Grandios, Omfattende, Vid, Kjempestort, Kolossalt, Rommelig
+6: Ruvende, Storslått, Romslig, Voluminøs, Massivt, Voldsomt, Veldig, Kjempedigert, Svært
+7: Feit, Kraftig, Tung, Dryg, Bombastisk, Monstrøs, Mastodont, Rikelig, Overdådig
+8: Titanisk, Herkulisk, Kjempemessig, Mastodontisk, Kraftig bygd, Storvokst, Bomstor, Kjempesvær
+9: Overdimensjonert, Umåtelig, Uoverskuelig, Uendelig, Megastor, Superstor
+10: Grovvokst, Staut, Velvoksen, Kraftkar, XXL, Jumbo, King size, Maxi
 
 ? Nevn et ord som begynner med «sol-»
 1: Solbriller, Solkrem
-2: Solsikke, Solnedgang, Soloppgang
-3: Solskinn, Solstråle, Solsystem, Solbær
-4: Solseng, Solbrent, Solstikk, Solcelle
+2: Solsikke, Solnedgang, Soloppgang, Solbrille, Solskjerm
+3: Solskinn, Solstråle, Solsystem, Solbær, Solenergi, Solcellepanel, Solkraft
+4: Solseng, Solbrent, Solstikk, Solcelle, Solsikkefrø
 5: Solformørkelse, Soldat, Solur, Solhverv
-6: Solarium, Solid, Solist, Solo
-7: Solveig, Solflekk, Solkatt, Solgløtt
-8: Solidarisk, Solvent, Solsort
-9: Solskjerming, Solfanger, Solvind, Solrenning
-10: Solør, Solarplexus, Solbakken, Solsikkeolje
-
-? Nevn et ord som begynner med «kake-»
-1: Kakeboks, Kakestykke
-2: Kakefat, Kakeform, Kakespade
-3: Kakemons, Kakebunn, Kakestativ
-4: Kakepynt, Kakebord, Kakesmuler
-5: Kakelys, Kakedeig, Kakeoppskrift, Kakebaker
-6: Kakemann, Kakemiks, Kakegaffel
-7: Kakelotteri, Kakeglasur, Kakekonkurranse, Kakebit
-8: Kakesalg, Kakeføre, Kakeslag
-9: Kakepapir, Kaketårn, Kakekniv
-10: Kakekrem, Kakeskje, Kakerist
-
-? Nevn et ord som rimer på «katt»
-1: Hatt, Natt
-2: Matt, Glatt, Skatt
-3: Flatt, Ratt, Kratt
-4: Tatt, Satt, Datt
-5: Bratt, Platt, Fatt
-6: Vatt, Spratt, Rabatt
-7: Midnatt, Flosshatt, Solhatt
-8: Cowboyhatt, Formuesskatt, Vinternatt
-9: Speilglatt, Sjørøverskatt, Julenatt
-10: Gatt, Sydvesthatt, Godnatt
-
-? Nevn et ord som slutter på «-fisk»
-1: Gullfisk, Lutefisk
-2: Klippfisk, Tørrfisk, Rakfisk
-3: Klovnefisk, Sverdfisk, Flatfisk
-4: Plukkfisk, Saltfisk, Ferskvannsfisk
-5: Flygefisk/flyvefisk, Klumpfisk, Sjøfisk
-6: Steinfisk, Hornfisk, Leppefisk
-7: Kirurgfisk, Engelfisk, Papegøyefisk
-8: Trompetfisk, Kofferfisk, Pinnsvinfisk
-9: Sebrafisk, Kampfisk, Glassfisk, Lyktefisk
-10: Sølvfisk, Bunnfisk, Agnfisk, Matfisk
+6: Solarium, Solid, Solist, Solo, Solgangsbris, Solsiden, Solvegg, Solside
+7: Solveig, Solflekk, Solkatt, Solgløtt, Solidaritet
+8: Solidarisk, Solvent, Solsort, Solokarriere, Solariet, Solcellepark
+9: Solskjerming, Solfanger, Solvind, Solrenning, Solbad, Solbading, Solbrun, Solblekt
+10: Solør, Solarplexus, Solbakken, Solsikkeolje, Solrik, Solfylt, Solsikkemark
 
 ? Nevn et ord som slutter på «-ball»
 1: Fotball, Håndball
 2: Basketball, Volleyball, Snøball
 3: Tennisball, Golfball, Badeball
-4: Bordtennisball, Innebandyball, Sprettball, Strandball
-5: Juleball, Maskeradeball, Kostymeball, Paintball
-6: Stressball, Treningsball, Dodgeball, Kanonball
-7: Hårball, Baseball, Rugbyball, Biljardball
-8: Softball, Netball, Vannpoloball, Bowlingball
+4: Bordtennisball, Innebandyball, Sprettball, Strandball, Bandyball, Hockeyball
+5: Juleball, Maskeradeball, Kostymeball, Paintball, Cricketball
+6: Stressball, Treningsball, Dodgeball, Kanonball, Pilatesball, Yogaball
+7: Hårball, Baseball, Rugbyball, Biljardball, Skumball
+8: Softball, Netball, Vannpoloball, Bowlingball, Lekeball, Gummiball, Plastball
 9: Krokketball, Kickball, Pingpongball, Gymball
 10: Russeball, Gallaball, Diskoball, Medisinball

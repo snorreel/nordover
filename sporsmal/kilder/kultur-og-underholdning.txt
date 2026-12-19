@@ -2,132 +2,132 @@
 
 ? Nevn en figur fra norske folkeeventyr
 1: Askeladden, Trollet/troll
-2: Bukkene Bruse, Kari Trestakk, Prinsessen
-3: Per og Pål, Kongen, Reveenka/Mikkel rev, Bamse Brakar
-4: Kvitebjørn kong Valemon, Gutten som kappåt med trollet, Tyrihans, Soria Moria
-5: Smørbukk, Haren, Mumle Gåsegg, Huldra, Gjertrud-fuglen
-6: Pannekaken, Veslefrikk, Kjerringa mot strømmen, Trollmor
-7: Mestermø, Risen som ikke hadde noe hjerte, Enkesønnen, Jomfru Maria
-8: Lillekort, Gudbrand i Lia, Den syvende far i huset, Jomfruen på glassberget
-9: Grimsborken, Herreper, Østenfor sol og vestenfor måne/Østenfor sol, Lurvehette
-10: Tro og utro, Somlekona, Vesle Aase gåsepike, Bjørnen og reven
+2: Bukkene Bruse, Kari Trestakk, Prinsessen, Bukken Bruse, Den store bukken Bruse, Lille bukken Bruse
+3: Per og Pål, Kongen, Reveenka/Mikkel rev, Bamse Brakar, Bamsen, Bjørnen, Reven
+4: Kvitebjørn kong Valemon, Gutten som kappåt med trollet, Tyrihans, Soria Moria, Kongsdatteren, Dronningen, Kjerringa, Gubben
+5: Smørbukk, Haren, Mumle Gåsegg, Huldra, Gjertrudsfuglen, Nøkken, Fossegrimen, Draugen, Tussen
+6: Pannekaken, Veslefrikk, Kjerringa mot strømmen, Trollmor, Trollkjerringa, Heksa, Rise/risen, Jutulen
+7: Mestermø, Risen som ikke hadde noe hjerte, Enkesønnen, Jomfru Maria, Kvitebjørn, Askeladdens brødre, Per og Pål og Espen Askeladd
+8: Lillekort, Gudbrand i Lia, Den syvende far i huset, Jomfruen på glassberget, Grisen, Hanen, Katten, Hunden, Bukken
+9: Grimsborken, Herreper, Østenfor sol og vestenfor måne/Østenfor sol, Lurvehette, De tre prinsessene i Berget det blå, Trollet med tre hoder
+10: Tro og utro, Somlekona, Vesle Aase gåsepike, Bjørnen og reven, Mestertyven, Gjete kongens harer, Han som gjette kongens harer, Kjetta på Dovre
 
 ? Nevn et eventyr av H.C. Andersen eller brødrene Grimm
 1: Den lille havfruen/Den lille havfrue, Askepott
-2: Den stygge andungen, Snøhvit, Rødhette
-3: Hans og Grete, Tornerose, Prinsessen på erten, Keiserens nye klær
-4: Snødronningen, Piken med svovelstikkene, Tommelise, Rapunsel
-5: Den standhaftige tinnsoldat/tinnsoldaten, Fyrtøyet, Bremerhavnmusikantene/Bremer bymusikanter, Froskekongen
-6: Nattergalen, De røde skoene, Rumleskaft, Gåsepiken
-7: Grantreet, Ulven og de syv kiddene/De sju geitekillingene, Klokken, De ville svanene
-8: Lykkens kalosjer, Svinedrengen, Snøhvit og Rosenrød, Den tapre lille skredder/Den tapre skredderen
-9: Klods-Hans, Hyrdinnen og skorsteinsfeieren, Bordet dekk deg, Fiskeren og hans kone
-10: Reisekameraten, Elverhøj, Den gyldne fugl, Lille Claus og store Claus
+2: Den stygge andungen, Snøhvit, Rødhette, Havfruen
+3: Hans og Grete, Tornerose, Prinsessen på erten, Keiserens nye klær, Prinsessen og erten, Keiserens klær
+4: Snødronningen, Piken med svovelstikkene, Tommelise, Rapunsel, Rødhette og ulven, Hans og Gretel
+5: Den standhaftige tinnsoldat/tinnsoldaten, Fyrtøyet, Bremer bymusikanter/Bremenmusikantene, Froskekongen, Snøhvit og de syv dvergene
+6: Nattergalen, De røde skoene, Rumleskaft, Gåsepiken, Musikantene fra Bremen, Den lille piken med svovelstikkene
+7: Grantreet, Ulven og de syv kiddene/De sju geitekillingene, Klokken, De ville svanene, Den grimme ælling, Grantræet, Den lille Ida's blomster/Den lille Idas blomster, Den flyvende koffert, Tepotten
+8: Lykkens kalosjer, Svinedrengen, Snøhvit og Rosenrød, Den tapre lille skredder/Den tapre skredderen, Ole Lukkøye, Flaskehalsen, Skyggen, Storkene, Hjertesorg, Det er ganske vist, Den uartige gutt
+9: Klods-Hans, Hyrdinnen og skorsteinsfeieren, Bordet dekk deg, Fiskeren og hans kone, Kongen som ble frosk, Djevelen med de tre gullhårene, Den kloke Else, Hans i lykken, Den lille gjetergutten, Tre fjær
+10: Reisekameraten, Elverhøj, Den gyldne fugl, Lille Claus og store Claus, Rottefangeren fra Hameln, Tolv dansende prinsesser, Jorinde og Joringel, Kongens sønn som ikke var redd, Gamle Sultan
 
 ? Nevn en Disney-figur
 1: Mikke Mus/Mikke, Donald Duck/Donald
 2: Langbein, Minni Mus/Minni, Pluto, Skrue McDuck/Onkel Skrue
-3: Ole Brumm, Simba, Askepott, Elsa, Snøhvit
-4: Anna, Olaf, Ariel, Aladdin, Dolly Duck, Bambi
-5: Ole Dole og Doffen, Tigergutt, Dumbo, Peter Pan, Pocahontas
-6: Mulan, Belle, Rapunsel, Moana/Vaiana, Stitch, Nemo
-7: Mowgli, Baloo, Timon, Pumba, Tinker Bell/Tingeling, Kaptein Krok
-8: Bestemor Duck, Fetter Anton, Petter Smart, B-gjengen, Magica fra Tryll
-9: Tiana, Merida, Kuzco, Hercules, Quasimodo, Esmeralda
-10: Gulbrand Gåsetopp, Mortimer Mus, Klarabella, Snipp og Snapp/Chip og Dale
+3: Ole Brumm, Simba, Askepott, Elsa, Snøhvit, Kristoff, Sven
+4: Anna, Olaf, Ariel, Aladdin, Dolly Duck, Bambi, Lynet McQueen/Lightning McQueen, Woody, Buzz Lightyear
+5: Ole Dole og Doffen, Tigergutt, Dumbo, Peter Pan, Pocahontas, Dory, Marlin, Sulley, Mike Wazowski
+6: Mulan, Belle, Rapunsel, Moana/Vaiana, Stitch, Nemo, Maui, Hei Hei, Pua, Miguel, Mirabel
+7: Mowgli, Baloo, Timon, Pumba, Tinker Bell/Tingeling, Kaptein Krok, Jasmin, Jafar, Genie/Ånden, Abu, Iago
+8: Bestemor Duck, Fetter Anton, Petter Smart, B-gjengen, Magica fra Tryll, Ursula, Sebastian, Flynder, Kong Triton, Eric
+9: Tiana, Merida, Kuzco, Hercules, Quasimodo, Esmeralda, Malefika, Cruella de Vil, Scar, Hades
+10: Gulbrand Gåsetopp, Mortimer Mus, Klarabella, Snipp og Snapp/Chip og Dale, Rafiki, Zazu, Mufasa, Nala, Pumbaa
 
 ? Nevn en superhelt
 1: Superman/Supermann, Batman/Flaggermusmannen
 2: Spider-Man/Edderkoppmannen, Iron Man, Wonder Woman
-3: Captain America, Thor, Hulk, Black Panther
+3: Captain America, Thor, Hulk, Black Panther, Kaptein Amerika, Hulken, Thor Odinson
 4: Flash, Aquaman, Wolverine, Black Widow, Captain Marvel
-5: Fantomet, Doctor Strange, Ant-Man, Deadpool, Green Lantern
+5: Fantomet, Doctor Strange, Ant-Man, Deadpool, Green Lantern, The Flash
 6: Hawkeye, Robin, Catwoman, Storm, Supergirl
-7: Cyclops, Scarlet Witch, Vision, Star-Lord, Groot, Shazam
-8: Daredevil, Silver Surfer, Cyborg, Batgirl, Gambit
-9: Green Arrow, Ms. Marvel, Nightwing, Blue Beetle, Moon Knight
-10: Martian Manhunter, She-Hulk, Squirrel Girl, Jessica Jones, Luke Cage
+7: Cyclops, Scarlet Witch, Vision, Star-Lord, Groot, Shazam, Spider-Gwen, Miles Morales
+8: Daredevil, Silver Surfer, Cyborg, Batgirl, Gambit, Professor X, Magneto, Jean Grey, Rogue, Beast
+9: Green Arrow, Ms. Marvel, Nightwing, Blue Beetle, Moon Knight, Hellboy, The Punisher, Blade, Ghost Rider
+10: Martian Manhunter, She-Hulk, Squirrel Girl, Jessica Jones, Luke Cage, Captain Underpants, Kaptein Kalsong
 
 ? Nevn en norsk forfatter, nå eller før
 1: Henrik Ibsen/Ibsen, Jo Nesbø/Nesbø
 2: Thorbjørn Egner/Egner, Knut Hamsun/Hamsun, Alf Prøysen/Prøysen
-3: Bjørnstjerne Bjørnson/Bjørnson, Sigrid Undset/Undset, Roald Dahl, Anne B. Ragde
-4: Karl Ove Knausgård/Knausgård, Jostein Gaarder/Gaarder, Maja Lunde, Anne Holt
-5: Jon Fosse/Fosse, Henrik Wergeland/Wergeland, Ludvig Holberg/Holberg, Camilla Collett, Erlend Loe
-6: Lars Saabye Christensen, Per Petterson, Herbjørg Wassmo, Tarjei Vesaas, Arnulf Øverland
-7: Gunnar Staalesen, Unni Lindell, Karin Fossum, Tor Åge Bringsværd, Kjersti Annesdatter Skomsvold
-8: Olav Duun, Kjell Askildsen, Dag Solstad, Aksel Sandemose, Cora Sandel
-9: Johan Borgen, Agnar Mykle, Inger Hagerup, Rolf Jacobsen, Olav H. Hauge
-10: Amalie Skram, Aasmund Olavsson Vinje, Ivar Aasen, Hans E. Kinck, Gunnar Reiss-Andersen
+3: Bjørnstjerne Bjørnson/Bjørnson, Sigrid Undset/Undset, Roald Dahl, Anne B. Ragde, Dahl
+4: Karl Ove Knausgård/Knausgård, Jostein Gaarder/Gaarder, Maja Lunde, Anne Holt, Lunde, Holt
+5: Jon Fosse/Fosse, Henrik Wergeland/Wergeland, Ludvig Holberg/Holberg, Camilla Collett, Erlend Loe, Collett, Loe
+6: Lars Saabye Christensen, Per Petterson, Herbjørg Wassmo, Tarjei Vesaas, Arnulf Øverland, Anne-Cath. Vestly/Vestly, Bjørn Rørvik, Maria Parr, Arne Svingen
+7: Gunnar Staalesen, Unni Lindell, Karin Fossum, Tor Åge Bringsværd, Kjersti Annesdatter Skomsvold, Jon Ewo, Endre Lund Eriksen, Hilde Hagerup
+8: Olav Duun, Kjell Askildsen, Dag Solstad, Aksel Sandemose, Cora Sandel, Asbjørnsen og Moe/Asbjørnsen/Moe, Peter Christen Asbjørnsen, Jørgen Moe
+9: Johan Borgen, Agnar Mykle, Inger Hagerup, Rolf Jacobsen, Olav H. Hauge, Tove Nilsen, Vigdis Hjorth, Linn Ullmann, Hanne Ørstavik
+10: Amalie Skram, Aasmund Olavsson Vinje, Ivar Aasen, Hans E. Kinck, Gunnar Reiss-Andersen, Johan Falkberget, Kristian Elster, Alexander Kielland, Jonas Lie
 
 ? Nevn en norsk artist eller et norsk band
 1: a-ha, Sissel/Sissel Kyrkjebø
 2: Kygo, Alan Walker, Aurora, Sigrid
-3: Åge Aleksandersen, DDE, Kaizers Orchestra, Morten Harket, Astrid S
-4: Bjørn Eidsvåg, Postgirobygget, Madcon, Röyksopp, Marcus & Martinus
-5: Dumdum Boys, deLillos, Raga Rockers, Jahn Teigen, Bobbysocks
-6: TIX, Kurt Nilsen, Ingrid Olava, Lars Lillo-Stenberg, Karpe
-7: Odd Nordstoga, Vamp, Hellbillies, Halvdan Sivertsen, Ane Brun
-8: Seigmen, Turbonegro, Motorpsycho, Gåte, Lillebjørn Nilsen
-9: Wenche Myhre, Kirsti Sparboe, Jan Eggum, Ole Paus, Mari Boine
-10: Ulver, Emperor, Darkthrone, Mayhem, Jan Garbarek
+3: Åge Aleksandersen, DDE, Kaizers Orchestra, Morten Harket, Astrid S, Åge
+4: Bjørn Eidsvåg, Postgirobygget, Madcon, Röyksopp, Marcus & Martinus, Marcus og Martinus
+5: Dumdum Boys, deLillos, Raga Rockers, Jahn Teigen, Bobbysocks, Ingebrigt Håker Flaten, Lene Marlin
+6: TIX, Kurt Nilsen, Ingrid Olava, Lars Lillo-Stenberg, Karpe, Hkeem, Karpe Diem, Cezinando, Arif
+7: Odd Nordstoga, Vamp, Hellbillies, Halvdan Sivertsen, Ane Brun, Jonas Fjeld, Anne Grete Preus
+8: Seigmen, Turbonegro, Motorpsycho, Gåte, Lillebjørn Nilsen, Bigbang/Big Bang, The Kids
+9: Wenche Myhre, Kirsti Sparboe, Jan Eggum, Ole Paus, Mari Boine, Sondre Lerche, Kings of Convenience
+10: Ulver, Emperor, Darkthrone, Mayhem, Jan Garbarek, Kaia Huuse, Ida Maria, Moddi, Sigvart Dagsland, Ingrid Bjørnov
 
 ? Nevn et TV-program eller en TV-serie fra Norge
 1: Skam, Mesternes mester
 2: Skal vi danse, 71 grader nord, Farmen
 3: Exit, Side om side, Lilyhammer, Nytt på nytt
-4: Hotel Cæsar, Norske Talenter, Kompani Lauritzen, Hvem kan slå Aamodt Kjus?
-5: Kongen befaler, Beforeigners, Ragnarok, Okkupert, Heimebane
-6: Vikingane/Norsemen, Rådebank, Førstegangstjenesten, Neste sommer, Valkyrien
-7: Brennpunkt, Debatten, Fleksnes, Nissene på låven, Borettslaget
-8: Mammon, Nobel, Kampen for tilværelsen, Brødrene Dal, Vestavind
-9: Himmelblå, Monsen minutt for minutt, Hurtigruten minutt for minutt, Sommeråpent
-10: Uti vår hage, Team Antonsen, Øystein og jeg, Hjerte til hjerte
+4: Hotel Cæsar, Norske Talenter, Kompani Lauritzen, Hvem kan slå Aamodt og Kjus/Hvem kan slå Aamodt Kjus, Lykkeland, Hellfjord, Dag
+5: Kongen befaler, Beforeigners, Ragnarok, Okkupert, Heimebane, Charterfeber, Paradise Hotel, Ex on the beach, Farmen kjendis, Kjendisløpet
+6: Vikingane/Norsemen, Rådebank, Førstegangstjenesten, Neste sommer, Valkyrien, Alt for Norge, Allsang på grensen, Den store klassefesten, Brille
+7: Brennpunkt, Debatten, Fleksnes, Nissene på låven, Borettslaget, Dagsrevyen, Kveldsnytt, Lørdagsrevyen, Landeplage, Hvem bor her, Hytteliv
+8: Mammon, Nobel, Kampen for tilværelsen, Brødrene Dal, Vestavind, Sånn er livet, Jul i Skomakergata, Ingen grenser
+9: Himmelblå, Monsen minutt for minutt, Hurtigruten minutt for minutt, Sommeråpent, Fleksnes Fataliteter, Unge lovende, Grenseland
+10: Uti vår hage, Team Antonsen, Øystein og jeg, Hjerte til hjerte, Twin, State of Happiness, Atlantic Crossing
 
 ? Nevn en kjent maler eller kunstner
 1: Edvard Munch/Munch, Leonardo da Vinci/da Vinci
 2: Pablo Picasso/Picasso, Vincent van Gogh/van Gogh
 3: Claude Monet/Monet, Michelangelo, Salvador Dalí/Dalí, Rembrandt
-4: Andy Warhol/Warhol, Frida Kahlo, Gustav Vigeland/Vigeland, Theodor Kittelsen/Kittelsen
-5: Adolph Tidemand/Tidemand, Hans Gude/Gude, Banksy, Johannes Vermeer/Vermeer, Raffael
+4: Andy Warhol/Warhol, Frida Kahlo, Gustav Vigeland/Vigeland, Theodor Kittelsen/Kittelsen, Kahlo
+5: Adolph Tidemand/Tidemand, Hans Gude/Gude, Banksy, Johannes Vermeer/Vermeer, Raffael, Botticelli
 6: Nikolai Astrup/Astrup, Harald Sohlberg/Sohlberg, J.C. Dahl/Johan Christian Dahl, Gustav Klimt, Henri Matisse
-7: Peder Balke, Odd Nerdrum, Paul Cézanne, Edgar Degas, René Magritte, Jackson Pollock
-8: Kitty Kielland, Christian Krohg, Frits Thaulow, Wassily Kandinsky, Piet Mondrian
-9: Oda Krohg, Erik Werenskiold, Bruno Liljefors, Caravaggio, Hieronymus Bosch
-10: Hannah Ryggen, Lars Hertervig, Anna-Eva Bergman, Jakob Weidemann, Inger Sitter
+7: Peder Balke, Odd Nerdrum, Paul Cézanne, Edgar Degas, René Magritte, Jackson Pollock, Renoir, Manet, Gauguin, Toulouse-Lautrec
+8: Kitty Kielland, Christian Krohg, Frits Thaulow, Wassily Kandinsky, Piet Mondrian, Turner, Constable, Hokusai, Goya, El Greco
+9: Oda Krohg, Erik Werenskiold, Bruno Liljefors, Caravaggio, Hieronymus Bosch, Rubens, Dürer, Titian, Velázquez
+10: Hannah Ryggen, Lars Hertervig, Anna-Eva Bergman, Jakob Weidemann, Inger Sitter, Gerhard Munthe, Ludvig Karsten, Henrik Sørensen, Per Krohg, Bjarne Ness
 
 ? Nevn en klassisk komponist
 1: Mozart, Beethoven
-2: Edvard Grieg/Grieg, Bach, Tsjajkovskij
-3: Vivaldi, Chopin, Strauss/Johann Strauss
-4: Haydn, Brahms, Wagner, Händel, Schubert
-5: Verdi, Puccini, Debussy, Rakhmaninov, Sibelius
-6: Ravel, Dvořák, Mahler, Liszt, Schumann, Mendelssohn
-7: Rossini, Bizet, Stravinskij, Prokofjev, Ole Bull
-8: Satie, Saint-Saëns, Elgar, Holst, Johan Svendsen, Carl Nielsen
-9: Rimskij-Korsakov, Sjostakovitsj, Monteverdi, Purcell, Johan Halvorsen
-10: Agathe Backer Grøndahl, Harald Sæverud, Fartein Valen, Arne Nordheim, Hildegard av Bingen
+2: Edvard Grieg/Grieg, Bach, Tsjajkovskij, Johann Sebastian Bach
+3: Vivaldi, Chopin, Strauss/Johann Strauss, Wolfgang Amadeus Mozart, Ludwig van Beethoven, Pjotr Tsjajkovskij
+4: Haydn, Brahms, Wagner, Händel, Schubert, Antonio Vivaldi, Frédéric Chopin
+5: Verdi, Puccini, Debussy, Rakhmaninov, Sibelius, Joseph Haydn, Johannes Brahms, Richard Wagner, Georg Friedrich Händel
+6: Ravel, Dvořák, Mahler, Liszt, Schumann, Mendelssohn, Giuseppe Verdi, Giacomo Puccini, Claude Debussy
+7: Rossini, Bizet, Stravinskij, Prokofjev, Ole Bull, Gioachino Rossini, Georges Bizet, Igor Stravinskij
+8: Satie, Saint-Saëns, Elgar, Holst, Johan Svendsen, Carl Nielsen, Erik Satie, Edward Elgar, Gustav Holst
+9: Rimskij-Korsakov, Sjostakovitsj, Monteverdi, Purcell, Johan Halvorsen, Hector Berlioz, Gabriel Fauré, Anton Bruckner, César Franck
+10: Agathe Backer Grøndahl, Harald Sæverud, Fartein Valen, Arne Nordheim, Hildegard av Bingen, Arvo Pärt, Philip Glass
 
 ? Nevn et dataspill eller videospill
 1: Minecraft, Fortnite
 2: Super Mario/Mario, Tetris, FIFA/EA FC
 3: Pokémon, Roblox, Zelda/The Legend of Zelda, Call of Duty
 4: Grand Theft Auto/GTA, Mario Kart, Sims/The Sims, Pac-Man, Among Us
-5: Angry Birds, Candy Crush, Sonic, World of Warcraft, League of Legends
-6: Animal Crossing, Counter-Strike, Overwatch, Rocket League, Halo
-7: Skyrim, The Witcher, Red Dead Redemption, Space Invaders, Donkey Kong
-8: Age of Empires, Civilization, Portal, Half-Life, Doom, Hollow Knight
-9: Stardew Valley, Terraria, Celeste, Kingdom Hearts, Hearthstone
-10: Anarchy Online, Age of Conan, Among the Sleep, Unravel, Lemmings
+5: Angry Birds, Candy Crush, Sonic, World of Warcraft, League of Legends, Sonic the Hedgehog, WoW, LoL
+6: Animal Crossing, Counter-Strike, Overwatch, Rocket League, Halo, CS
+7: Skyrim, The Witcher, Red Dead Redemption, Space Invaders, Donkey Kong, Elden Ring, Dark Souls, Mass Effect, Fallout
+8: Age of Empires, Civilization, Portal, Half-Life, Doom, Hollow Knight, Assassin's Creed, Battlefield, Far Cry, Uncharted
+9: Stardew Valley, Terraria, Celeste, Kingdom Hearts, Hearthstone, The Last of Us, God of War, Horizon
+10: Anarchy Online, Age of Conan, Among the Sleep, Unravel, Lemmings, Super Smash Bros, Splatoon, Kirby, Metroid, Fire Emblem
 
 ? Nevn en figur fra Harry Potter
 1: Harry Potter/Harry, Hermine Grang/Hermine/Hermione
 2: Ronny Wiltersen/Ronny/Ron, Humlesnurr/Dumbledore, Voldemort, Gygrid/Hagrid
-3: Slur/Snape, Draco Malfang/Draco Malfoy/Draco, Hedvig, Dobby
-4: Sirius Svaart/Sirius, McSnurp/McGonagall, Ginny, Nilus Langballe/Nilus/Neville
-5: Lupin, Luna Lunekjær/Luna, Fred og George/Fred/George, Dudley
-6: Bellatrix, Ormehale/Pettigrew, Dolorosa Uffert/Uffert/Umbridge, Lucius Malfang/Lucius
-7: Cedric Diggory/Cedric, Gulbrand Gyldenprakt/Gyldenprakt/Lockhart, Fleur Delacour/Fleur, Viktor Krum
-8: Narcissa, Moody/Mad-Eye, Molly Wiltersen/Molly, Arthur Wiltersen/Arthur, Tonks
-9: Kingsley, Cho Chang/Cho, Seamus, Dean Thomas, Percy
-10: Nikolas Flamel/Flamel, Grindelwald, Ollivander, Madam Pomfrit/Pomfrey, Aberforth
+3: Slur/Snape, Draco Malfang/Draco Malfoy/Draco, Hedvig, Dobby, Hedwig
+4: Sirius Svaart/Sirius, McSnurp/McGonagall, Ginny, Nilus Langballe/Nilus/Neville, Sirius Black
+5: Lupin, Luna Lunekjær/Luna, Fred og George/Fred/George, Dudley, Remus Lupin, Luna Lovegood, Fred Weasley, George Weasley
+6: Bellatrix, Ormehale/Pettigrew, Dolorosa Uffert/Uffert/Umbridge, Lucius Malfang/Lucius, Bellatrix Lestrange, Peter Pettigrew, Lucius Malfoy
+7: Cedric Diggory/Cedric, Gulbrand Gyldenprakt/Gyldenprakt/Lockhart, Fleur Delacour/Fleur, Viktor Krum, Quirrell, Krum
+8: Narcissa, Moody/Mad-Eye, Molly Wiltersen/Molly, Arthur Wiltersen/Arthur, Tonks, Mad-Eye Moody, Molly Weasley, Arthur Weasley, Nymphadora Tonks
+9: Kingsley, Cho Chang/Cho, Seamus, Dean Thomas, Percy, Hulkende Hulda/Moaning Myrtle, Nesten hodeløse Nick, Peeves, Filch
+10: Nikolas Flamel/Flamel, Grindelwald, Ollivander, Madam Pomfrit/Pomfrey, Aberforth, Kreacher, Winky, Griphook, Fawkes, Buckbeak, Nagini

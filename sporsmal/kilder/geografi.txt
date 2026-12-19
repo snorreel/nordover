@@ -10,7 +10,7 @@
 7: Sør-Sudan, Eritrea, Malawi, Niger, Tsjad, Burkina Faso, Sierra Leone, Liberia
 8: Gambia, Gabon, Benin, Togo, Guinea, Burundi, Mauritania, Lesotho
 9: Eswatini/Swaziland, Djibouti, Kapp Verde, Mauritius, Seychellene, Den sentralafrikanske republikk
-10: Ekvatorial-Guinea, Guinea-Bissau, Komorene, São Tomé og Príncipe, Vest-Sahara
+10: Ekvatorial-Guinea, Guinea-Bissau, Komorene, São Tomé og Príncipe, Vest-Sahara, Somaliland, Réunion, Mayotte, Kanariøyene
 
 ? Nevn et land i Asia
 1: Kina, Japan
@@ -20,14 +20,14 @@
 5: Malaysia, Singapore, Nepal, Sri Lanka, Bangladesh, Mongolia
 6: Kambodsja, Laos, Myanmar/Burma, Syria, Jordan, Libanon, Qatar, De forente arabiske emirater/Emiratene
 7: Kasakhstan, Usbekistan, Taiwan, Kuwait, Oman, Jemen, Bhutan
-8: Kirgisistan, Tadsjikistan, Turkmenistan, Bahrain, Maldivene, Brunei, Øst-Timor
+8: Kirgisistan, Tadsjikistan, Turkmenistan, Bahrain, Maldivene, Brunei, Øst-Timor, Syd-Korea
 9: Aserbajdsjan, Georgia, Armenia, Palestina, Kypros
 10: Macao, Hongkong, Tibet, Kurdistan
 
 ? Nevn et land i Sør-Amerika eller Mellom-Amerika
 1: Brasil, Argentina
-2: Mexico, Chile, Colombia, Peru
-3: Venezuela, Cuba, Ecuador, Bolivia
+2: Mexico, Chile, Colombia, Peru, Brasilien
+3: Venezuela, Cuba, Ecuador, Bolivia, Kuba
 4: Uruguay, Paraguay, Costa Rica, Jamaica, Panama
 5: Guatemala, Honduras, Nicaragua, El Salvador, Den dominikanske republikk
 6: Haiti, Puerto Rico, Belize, Bahamas, Guyana, Surinam
@@ -41,105 +41,105 @@
 2: Beijing/Peking, Canberra, Ottawa
 3: Kairo, New Delhi/Delhi, Bangkok, Buenos Aires, Mexico by/Mexico City
 4: Seoul, Brasília, Nairobi, Lima, Santiago, Moskva
-5: Teheran, Bagdad, Jerusalem, Hanoi, Manila, Jakarta, Havana, Bogotá
-6: Ankara, Riyadh, Kabul, Islamabad, Kathmandu, Pretoria, Wellington, Caracas
+5: Teheran, Bagdad, Jerusalem, Hanoi, Manila, Jakarta, Havana, Bogotá, Tel Aviv
+6: Ankara, Riyadh, Kabul, Islamabad, Kathmandu, Pretoria, Wellington, Caracas, Johannesburg
 7: Abu Dhabi, Doha, Damaskus, Beirut, Addis Abeba, Accra, Rabat, Montevideo, Quito
-8: Ulan Bator, Kuala Lumpur, Phnom Penh, Dhaka, Nuuk, Dakar, Tunis, Algier, La Paz
-9: Astana, Tasjkent, Bisjkek, Vientiane, Asunción, Kingston, Kigali, Kampala, Luanda
-10: Ouagadougou, Bujumbura, Nouakchott, Paramaribo, Thimphu, Dili, Malé, Port Moresby, Tegucigalpa
+8: Ulan Bator, Kuala Lumpur, Phnom Penh, Dhaka, Nuuk, Dakar, Tunis, Algier, La Paz, Taipei, Singapore
+9: Astana, Tasjkent, Bisjkek, Vientiane, Asunción, Kingston, Kigali, Kampala, Luanda, Muskat, Manama, Sana, Amman, Jerevan, Tbilisi, Baku
+10: Ouagadougou, Bujumbura, Nouakchott, Paramaribo, Thimphu, Dili, Malé, Port Moresby, Tegucigalpa, Antananarivo, Maputo, Harare, Lusaka, Windhoek, Gaborone, Mogadishu, Khartoum, Dodoma, Abuja, Yaoundé
 
 ? Nevn en elv
 1: Nilen, Glomma
 2: Amazonas, Donau, Themsen, Mississippi
 3: Rhinen, Seinen, Gangesfloden/Ganges, Altaelva, Numedalslågen
-4: Volga, Jangtse, Tana/Tanaelva, Drammenselva, Akerselva
-5: Gudbrandsdalslågen/Lågen, Otra, Namsen, Gaula, Orkla, Elben
-6: Eufrat, Tigris, Jordan, Mekong, Indus, Colorado, Hudson
-7: Loire, Tiber, Ebro, Oder, Wisła/Weichsel, Dnepr, Rhône
-8: Orinoco, Kongo, Niger, Zambezi, Yukon, Mackenzie, Ob, Jenisej, Lena
-9: Reisaelva, Vefsna, Stjørdalselva, Begna, Mandalselva, Lærdalselva, Suldalslågen
-10: Pasvikelva, Driva, Rauma, Etna, Lomma, Sjoa, Vorma, Bævra
+4: Volga, Jangtse, Tana/Tanaelva, Drammenselva, Akerselva, Nidelva
+5: Gudbrandsdalslågen/Lågen, Otra, Namsen, Gaula, Orkla, Elben, Simoa, Lysakerelva, Alna, Bjerkreimselva
+6: Eufrat, Tigris, Jordan, Mekong, Indus, Colorado, Hudson, Amazon, Rio Grande, Missouri, Ohio, St. Lawrence
+7: Loire, Tiber, Ebro, Oder, Wisła/Weichsel, Dnepr, Rhône, Shannon, Severn, Douro, Tajo/Tejo, Po, Moldau/Vltava
+8: Orinoco, Kongo, Niger, Zambezi, Yukon, Mackenzie, Ob, Jenisej, Lena, Irrawaddy, Brahmaputra, Huang He/Den gule elv, Amur, Murray
+9: Reisaelva, Vefsna, Stjørdalselva, Begna, Mandalselva, Lærdalselva, Suldalslågen, Neva, Don, Ural, Dvina, Kemijoki, Torneälven/Torne
+10: Pasvikelva, Driva, Rauma, Etna, Lomma, Sjoa, Vorma, Bævra, Målselva, Bardu, Neiden, Repparfjordelva, Lakselva
 
 ? Nevn et fjell i Norge
 1: Galdhøpiggen, Glittertind
-2: Preikestolen, Gaustatoppen, Snøhetta
-3: Trolltunga, Romsdalshornet, Kjerag, Store Skagastølstind/Storen
-4: Besseggen, Stetind, Lyderhorn, Fløyen, Ulriken
-5: Lifjell, Norefjell, Fanaråken, Skarsnuten, Tromsdalstinden, Reinebringen
-6: Hornelen, Kolsåstoppen, Rondslottet, Synshorn, Mannen, Trollveggen
-7: Hårteigen, Hallingskarvet, Romsdalseggen, Slogen, Folgefonna, Veslefjellet
-8: Store Austanbotntind, Hesthornet, Skåla, Okshornan, Segla, Lodalskåpa
-9: Sukkertoppen, Sylan/Storsylen, Torghatten, Uranostind, Falketind
-10: Smørstabbtinden, Store Vengetind, Store Ringstind, Jiehkkevárri, Oksskolten
+2: Preikestolen, Gaustatoppen, Snøhetta, Kolsåsen, Vettakollen
+3: Trolltunga, Romsdalshornet, Kjerag, Store Skagastølstind/Storen, Dalsnibba
+4: Besseggen, Stetind, Lyderhorn, Fløyen, Ulriken, Hoven, Stoltzekleiven, Sandviksfjellet, Rundemanen, Løvstakken
+5: Lifjell, Norefjell, Fanaråken, Skarsnuten, Tromsdalstinden, Reinebringen, Gausta, Blefjell, Skagsnebb, Trolltinden, Trolltindane
+6: Hornelen, Kolsåstoppen, Rondslottet, Synshorn, Mannen, Trollveggen, Glittertinden, Fannaråki, Kvitingskjølen, Tronfjell
+7: Hårteigen, Hallingskarvet, Romsdalseggen, Slogen, Folgefonna, Veslefjellet, Nordkapplatået, Store Lenangstind, Store Blåmann, Keipen, Ulvanosa
+8: Store Austanbotntind, Hesthornet, Skåla, Okshornan, Segla, Lodalskåpa, Melderskin, Skåla i Loen, Molden, Bispen, Kongen, Dronninga
+9: Sukkertoppen, Sylan/Storsylen, Torghatten, Uranostind, Falketind, Hurrungane, Jotunheimen, Rondane, Dovrefjell, Sylene
+10: Smørstabbtinden, Store Vengetind, Store Ringstind, Jiehkkevárri, Oksskolten, Okstind, Børgefjell, Saltfjellet, Kjølen, Sølen, Elgåhogna
 
 ? Nevn en innsjø i Norge
 1: Mjøsa
-2: Femunden, Randsfjorden, Tyrifjorden
-3: Hornindalsvatnet, Sognsvann, Øyeren, Gjende
-4: Snåsavatnet, Tinnsjøen, Bandak, Selbusjøen, Maridalsvannet
-5: Losby, Bygdin, Vinstre, Krøderen, Eikeren, Nisser
-6: Vansjø, Totak, Fyresvatn, Ringedalsvatnet, Tunhovdfjorden
-7: Ellenvatnet, Femsjøen, Akersvannet, Sperillen, Lomnessjøen
-8: Limingen, Altevatnet, Røssvatnet, Namsvatnet, Tunnsjøen
-9: Isteren, Aursunden, Rømsjøen, Byglandsfjorden, Hurdalssjøen
-10: Strynsvatnet, Lovatnet, Oppstrynsvatn, Skogseidvatnet, Vangsvatnet
+2: Femunden, Randsfjorden, Tyrifjorden, Femund, Tyrifjord
+3: Hornindalsvatnet, Sognsvann, Øyeren, Gjende, Vågåvatnet, Lesjaskogsvatnet, Sjodalsvatnet
+4: Snåsavatnet, Tinnsjøen, Bandak, Selbusjøen, Maridalsvannet, Savalen, Atnsjøen, Feforvatnet
+5: Losby, Bygdin, Vinstre, Krøderen, Eikeren, Nisser, Vrangsjøen
+6: Vansjø, Totak, Fyresvatn, Ringedalsvatnet, Tunhovdfjorden, Lyseren, Bogstadvannet, Østensjøvannet, Årungen
+7: Ellenvatnet, Femsjøen, Akersvannet, Sperillen, Lomnessjøen, Engeren, Galtsjøen, Storsjøen
+8: Limingen, Altevatnet, Røssvatnet, Namsvatnet, Tunnsjøen, Rotnessjøen, Vingersjøen, Varaldsjøen, Lundevatn
+9: Isteren, Aursunden, Rømsjøen, Byglandsfjorden, Hurdalssjøen, Sirdalsvatnet, Ørevatnet, Breiavatnet, Stokkavatnet
+10: Strynsvatnet, Lovatnet, Oppstrynsvatn, Skogseidvatnet, Vangsvatnet, Kviteseidvatn, Flåvatn, Seljordsvatn, Hjartsjø
 
 ? Nevn et verdenshav, hav eller sjø
 1: Atlanterhavet, Stillehavet
 2: Nordsjøen, Middelhavet, Indiahavet/Det indiske hav
 3: Østersjøen, Barentshavet, Norskehavet, Svartehavet
-4: Nordishavet/Polhavet, Sørishavet, Det røde hav, Karibiske hav
+4: Nordishavet/Polhavet, Sørishavet, Det røde hav, Karibiske hav, Kaspiskehavet, Bottenviken
 5: Skagerrak, Kattegat, Kaspihavet, Dødehavet
-6: Beringhavet, Adriaterhavet, Egeerhavet, Sørkinahavet, Gulfen
-7: Tasmanhavet, Japanhavet, Arabiahavet, Weddellhavet, Rosshavet
-8: Karahavet, Laptevhavet, Grønlandshavet, Irskesjøen, Sargassohavet
-9: Okhotskhavet, Gulehavet, Tyrrenhavet, Joniske hav, Ligurerhavet
-10: Arafurahavet, Celebeshavet, Sulusjøen, Hvitehavet, Aralsjøen
+6: Beringhavet, Adriaterhavet, Egeerhavet, Sørkinahavet, Gulfen, Bengalbukta, Persiabukta, Mexicogolfen
+7: Tasmanhavet, Japanhavet, Arabiahavet, Weddellhavet, Rosshavet, Biscayabukta, Den engelske kanal, Gibraltarstredet
+8: Karahavet, Laptevhavet, Grønlandshavet, Irskesjøen, Sargassohavet, Hudsonbukta, Labradorhavet, Baffinbukta
+9: Okhotskhavet, Gulehavet, Tyrrenhavet, Joniske hav, Ligurerhavet, Marmarahavet, Azovhavet, Kretahavet
+10: Arafurahavet, Celebeshavet, Sulusjøen, Hvitehavet, Aralsjøen, Bohavet, Bellingshausenhavet, Amundsenhavet
 
 ? Nevn et norsk landskap eller fylke
 1: Viken, Vestland, Nordland
-2: Troms, Finnmark, Innlandet, Trøndelag
-3: Rogaland, Agder, Telemark, Vestfold, Oslo
-4: Hordaland, Akershus, Østfold, Buskerud, Møre og Romsdal
-5: Hedmark, Oppland, Sogn og Fjordane, Aust-Agder, Vest-Agder
-6: Gudbrandsdalen, Hallingdal, Valdres, Setesdal, Østerdalen
-7: Romerike, Hardanger, Sunnmøre, Nordmøre, Ryfylke, Jæren
-8: Lofoten, Vesterålen, Helgeland, Salten, Namdalen, Toten
-9: Hadeland, Ringerike, Numedal, Sunnhordland, Nordfjord, Fosen
-10: Solør, Odalen, Follo, Lister, Dalane, Inntrøndelag
+2: Troms, Finnmark, Innlandet, Trøndelag, Østlandet, Vestlandet, Nord-Norge, Sørlandet, Midt-Norge
+3: Rogaland, Agder, Telemark, Vestfold, Oslo, Trøndelag fylke, Nordland fylke
+4: Hordaland, Akershus, Østfold, Buskerud, Møre og Romsdal, Finnmarksvidda, Hardangervidda
+5: Hedmark, Oppland, Sogn og Fjordane, Aust-Agder, Vest-Agder, Sør-Trøndelag, Nord-Trøndelag, Møre, Romsdal
+6: Gudbrandsdalen, Hallingdal, Valdres, Setesdal, Østerdalen, Hedmarken, Glåmdalen
+7: Romerike, Hardanger, Sunnmøre, Nordmøre, Ryfylke, Jæren, Sogn, Fjordane, Voss
+8: Lofoten, Vesterålen, Helgeland, Salten, Namdalen, Toten, Mandalen, Grenland, Kongsbergregionen
+9: Hadeland, Ringerike, Numedal, Sunnhordland, Nordfjord, Fosen, Sunndal, Surnadal, Orkdal, Oppdal
+10: Solør, Odalen, Follo, Lister, Dalane, Inntrøndelag, Vestfold og Telemark, Troms og Finnmark, Akershus og Østfold, Agder fylke
 
 ? Nevn en kjent bygning eller et byggverk i verden
 1: Eiffeltårnet, Pyramidene
-2: Den kinesiske mur, Big Ben, Frihetsgudinnen
-3: Taj Mahal, Colosseum, Det skjeve tårnet i Pisa, Empire State Building
-4: Operahuset i Sydney/Sydney-operaen, Burj Khalifa, Kreml, Det hvite hus
+2: Den kinesiske mur, Big Ben, Frihetsgudinnen, Den kinesiske muren, Kinamuren
+3: Taj Mahal, Colosseum, Det skjeve tårnet i Pisa, Empire State Building, Pyramidene i Giza, Cheopspyramiden, Kremlin
+4: Operahuset i Sydney/Sydney-operaen, Burj Khalifa, Kreml, Det hvite hus, Westminster, London Eye
 5: Sagrada Família, Akropolis, Notre-Dame, Machu Picchu, Golden Gate
-6: Peterskirken, Brandenburger Tor, Louvre, Tower Bridge, Buckingham Palace
-7: Angkor Wat, Petra, Alhambra, Neuschwanstein, Triumfbuen
-8: Hagia Sofia, Petronas Towers, Atomium, Stonehenge, Sfinksen
-9: Chichén Itzá, Forbidden City/Den forbudte by, Burj al Arab, Pantheon, Christ the Redeemer/Kristusstatuen
-10: Borobudur, Guggenheim Bilbao, Shwedagon, Potala, Mont-Saint-Michel
+6: Peterskirken, Brandenburger Tor, Louvre, Tower Bridge, Buckingham Palace, Vatikanet, Sixtinske kapell, Versailles, Schönbrunn
+7: Angkor Wat, Petra, Alhambra, Neuschwanstein, Triumfbuen, CN Tower, Space Needle, Willis Tower, One World Trade Center
+8: Hagia Sofia, Petronas Towers, Atomium, Stonehenge, Sfinksen, Tokyo Tower, Skytree, Taipei 101, Shanghai Tower
+9: Chichén Itzá, Forbidden City/Den forbudte by, Burj al Arab, Pantheon, Christ the Redeemer/Kristusstatuen, Kölnerdomen, Milanodomen, Westminster Abbey, St. Paul's
+10: Borobudur, Guggenheim Bilbao, Shwedagon, Potala, Mont-Saint-Michel, Hollywoodskiltet, Mount Rushmore, Moai/Påskeøya-statuene, Terrakottahæren
 
 ? Nevn en norsk turistattraksjon eller et landemerke
 1: Holmenkollen, Operaen/Operahuset
-2: Preikestolen, Geirangerfjorden, Nordkapp
-3: Bryggen, Vigelandsparken, Akershus festning, Slottet
-4: Trolltunga, Atlanterhavsvegen, Trollstigen, Lofoten
-5: Fløibanen, Kongsten, Nidarosdomen, Vøringsfossen, Stalheim
-6: Borgund stavkirke, Urnes stavkirke, Munchmuseet/MUNCH, Kon-Tiki-museet, Frammuseet
-7: Kjeragbolten, Steinsdalsfossen, Lysebotn, Flåmsbana, Briksdalsbreen
-8: Hurtigruten, Stavanger domkirke, Røros, Polarsirkelsenteret, Ishavskatedralen
-9: Saltstraumen, Hamningberg, Torghatten, Svartisen, Rondane
-10: Hovedøya, Gamle Hvaler kirke, Utstein kloster, Kystriksvegen, Tjøme
+2: Preikestolen, Geirangerfjorden, Nordkapp, Holmenkollbakken, Bergen, Lofotveggen
+3: Bryggen, Vigelandsparken, Akershus festning, Slottet, Fløyen, Ulriken
+4: Trolltunga, Atlanterhavsvegen, Trollstigen, Lofoten, Kongsten fort, Oscarsborg, Fredriksten festning
+5: Fløibanen, Kongsten, Nidarosdomen, Vøringsfossen, Stalheim, Nærøyfjorden, Sognefjorden, Hardangerfjorden
+6: Borgund stavkirke, Urnes stavkirke, Munchmuseet/MUNCH, Kon-Tiki-museet, Frammuseet, Nordkapphallen, Polarsirkelen, Lofotr vikingmuseum
+7: Kjeragbolten, Steinsdalsfossen, Lysebotn, Flåmsbana, Briksdalsbreen, Hunderfossen, Kongeparken, Tusenfryd, Dyreparken
+8: Hurtigruten, Stavanger domkirke, Røros, Polarsirkelsenteret, Ishavskatedralen, Vikingskipshuset, Norsk Folkemuseum, Holmenkollen skimuseum
+9: Saltstraumen, Hamningberg, Torghatten, Svartisen, Rondane, Gamle Stavanger, Gamlebyen i Fredrikstad, Kongsberg sølvgruver
+10: Hovedøya, Gamle Hvaler kirke, Utstein kloster, Kystriksvegen, Tjøme, Bryggen i Bergen, Hanseatisk museum, Fisketorget, Akvariet i Bergen
 
 ? Nevn noe man kan se langs kysten
 1: Båter, Fyrtårn
-2: Måker, Sjø/hav, Strand
-3: Øyer, Holmer, Brygger, Sjøbuer/naust
-4: Fiskebåter, Svaberg, Seiler/seilbåt, Bølger
-5: Tang/tare, Skjell, Sel, Ferge, Hurtigruten
-6: Krabber, Brennmaneter/maneter, Skjær, Fiskere, Badegjester
-7: Strandkrabbe, Ærfugl, Teist, Oter, Moloer
-8: Sjøstjerner, Blåskjell, Rur, Tjeld, Strandsnegl
-9: Fiskeoppdrett/oppdrettsanlegg, Sjømerke, Varde, Strandvaskere
-10: Grisetang, Spekkhogger, Niser, Havørn, Lundefugl
+2: Måker, Sjø/hav, Strand, Båter i havna, Strender, Sand
+3: Øyer, Holmer, Brygger, Sjøbuer/naust, Steiner, Klipper
+4: Fiskebåter, Svaberg, Seiler/seilbåt, Bølger, Rorbuer, Fiskevær
+5: Tang/tare, Skjell, Sel, Ferge, Hurtigruten, Hytter, Brygge, Bølgebryter
+6: Krabber, Brennmaneter/maneter, Skjær, Fiskere, Badegjester, Blæretang
+7: Strandkrabbe, Ærfugl, Teist, Oter, Moloer, Sjøfugler, Skarv
+8: Sjøstjerner, Blåskjell, Rur, Tjeld, Strandsnegl, Hval, Nise, Delfin, Spekkhoggere
+9: Fiskeoppdrett/oppdrettsanlegg, Sjømerke, Varde, Strandvaskere, Skipsvrak, Vrakgods, Drivved
+10: Grisetang, Spekkhogger, Niser, Havørn, Lundefugl, Fyrlykt, Fyrstasjon, Sjøkart

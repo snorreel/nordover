@@ -2,120 +2,120 @@
 
 ? Nevn noe man kan ha på brødskiva
 1: Brunost, Leverpostei
-2: Syltetøy, Ost/gulost, Skinke
-3: Makrell i tomat, Kaviar, Salami, Egg
-4: Nugatti, Peanøttsmør, Agurk, Tomat, Banan
-5: Servelat, Fiskepudding, Hvitost, Rekesalat, Sardiner
-6: Prim, Smøreost, Honning, Avokado, Kokt skinke, Røkelaks
-7: Sylte, Rullepølse, Fårepølse, Majones, Sirup
-8: Italiensk salat, Sild, Kalkunpålegg, Paprikapostei, Lammerull
-9: Spekeskinke, Hummus, Pesto, Erteskudd, Karbonade
-10: Gomme, Pultost, Mysmør, Grøtost, Krabbesmør
+2: Syltetøy, Ost/gulost, Skinke, Jarlsberg
+3: Makrell i tomat, Kaviar, Salami, Egg, Bringebærsyltetøy, Blåbærsyltetøy
+4: Nugatti, Peanøttsmør, Agurk, Tomat, Banan, Sjokoladepålegg
+5: Servelat, Fiskepudding, Hvitost, Rekesalat, Sardiner, Kokt egg, Stekt egg, Eggerøre
+6: Prim, Smøreost, Honning, Avokado, Kokt skinke, Røkelaks, Tunfisk, Tunfisksalat, Krabbe, Reker
+7: Sylte, Rullepølse, Fårepølse, Majones, Sirup, Laks, Røkt laks, Gravlaks
+8: Italiensk salat, Sild, Kalkunpålegg, Paprikapostei, Lammerull, Morrpølse, Spekepølse
+9: Spekeskinke, Hummus, Pesto, Erteskudd, Karbonade, Kyllingpålegg
+10: Gomme, Pultost, Mysmør, Grøtost, Krabbesmør, Ketchup, Sennep, Remulade
 
 ? Nevn en norsk middagsrett
 1: Fårikål, Kjøttkaker
-2: Taco, Fiskekaker, Pølser
-3: Fiskeboller, Kjøttdeig/spagetti, Lapskaus, Raspeballer/komle/kumle
-4: Pinnekjøtt, Ribbe, Kylling, Laks, Torsk
-5: Pannekaker, Karbonader, Plukkfisk, Ertesuppe, Lutefisk
-6: Sodd, Kålruletter, Fiskegrateng, Kjøttboller, Klippfisk
-7: Persetorsk, Rakfisk, Lammelår, Elgstek, Kokt torsk
-8: Smalahove, Sjømannsbiff, Reinsdyrstek, Finnbiff, Mølje
-9: Sei med løk, Lungemos, Persesild, Fiskesuppe fra Bergen/bergensk fiskesuppe, Kams
+2: Taco, Fiskekaker, Pølser, Fiskepinner, Pølser med lompe
+3: Fiskeboller, Kjøttdeig/spagetti, Lapskaus, Raspeballer/komle/kumle, Spaghetti, Lasagne
+4: Pinnekjøtt, Ribbe, Kylling, Laks, Torsk, Karbonadekaker
+5: Pannekaker, Karbonader, Plukkfisk, Ertesuppe, Lutefisk, Fiskesuppe
+6: Sodd, Kålruletter, Fiskegrateng, Kjøttboller, Klippfisk, Raspeball, Potetball
+7: Persetorsk, Rakfisk, Lammelår, Elgstek, Kokt torsk, Brun lapskaus, Lys lapskaus
+8: Smalahove, Sjømannsbiff, Reinsdyrstek, Finnbiff, Mølje, Kyllinggryte, Pølsegryte, Kjøttgryte
+9: Sei med løk, Lungemos, Persesild, Fiskesuppe fra Bergen/bergensk fiskesuppe, Kams, Stekt torsk, Stekt sei, Stekt makrell
 10: Kumle med duppe, Brennsnut, Forloren skilpadde, Betasuppe
 
 ? Nevn en rett fra et annet land
 1: Pizza, Taco
-2: Sushi, Pasta, Hamburger
-3: Kebab, Lasagne, Paella, Burrito
-4: Curry, Pad thai, Nudler, Spring rolls/vårruller
-5: Ramen, Falafel, Gyros, Tapas, Risotto
-6: Moussaka, Gulasj, Fish and chips, Hummus, Ceviche
-7: Tikka masala, Dim sum, Pho, Biryani, Enchiladas, Tortilla
-8: Bibimbap, Pierogi, Borsjtsj, Couscous, Tagine, Schnitzel
-9: Feijoada, Jollof-ris/jollof, Shakshuka, Poutine, Haggis, Bao
-10: Injera, Bobotie, Laksa, Rendang, Khachapuri, Pupusa
+2: Sushi, Pasta, Hamburger, Spagetti bolognese, Spaghetti carbonara
+3: Kebab, Lasagne, Paella, Burrito, Kinamat, Indisk mat
+4: Curry, Pad thai, Nudler, Spring rolls/vårruller, Wok, Stekt ris, Sweet and sour
+5: Ramen, Falafel, Gyros, Tapas, Risotto, Quesadilla, Nachos, Fajitas
+6: Moussaka, Gulasj, Fish and chips, Hummus, Ceviche, Hot dog, Mac and cheese
+7: Tikka masala, Dim sum, Pho, Biryani, Enchiladas, Tortilla, Bratwurst, Currywurst, Pretzel
+8: Bibimbap, Pierogi, Borsjtsj, Couscous, Tagine, Schnitzel, Croque monsieur, Crêpes, Ratatouille, Quiche
+9: Feijoada, Jollof-ris/jollof, Shakshuka, Poutine, Haggis, Bao, Souvlaki, Tzatziki
+10: Injera, Bobotie, Laksa, Rendang, Khachapuri, Pupusa, Kimchi, Bulgogi, Gyoza, Tempura, Yakitori
 
 ? Nevn noe man kan drikke
 1: Vann, Melk
 2: Kaffe, Te, Brus
-3: Juice, Saft, Øl, Vin
-4: Kakao, Smoothie, Cola, Eplemost, Energidrikk
-5: Sprudlevann/farris, Iste, Kefir, Milkshake, Akevitt
-6: Brennevin, Sider, Cognac, Whisky, Vodka, Gløgg
-7: Kulturmelk, Kombucha, Yoghurtdrikk, Lassi, Champagne
-8: Sake, Rom, Tequila, Mjød, Kvass, Sangria
-9: Buttermilk/kjernemelk, Mate, Bubble tea, Horchata, Grappa
-10: Kumis, Pisco, Kaktusvann, Aloe vera-juice, Bjørkesevje
+3: Juice, Saft, Øl, Vin, Appelsinjuice, Eplejuice, Solbærsaft
+4: Kakao, Smoothie, Cola, Eplemost, Energidrikk, Fanta, Sprite, Pepsi, Solo
+5: Sprudlevann/farris, Iste, Kefir, Milkshake, Akevitt, Red Bull, Monster, Battery
+6: Brennevin, Sider, Cognac, Whisky, Vodka, Gløgg, Sjokolademelk, Iskaffe
+7: Kulturmelk, Kombucha, Yoghurtdrikk, Lassi, Champagne, Rødvin, Hvitvin, Rosévin
+8: Sake, Rom, Tequila, Mjød, Kvass, Sangria, Gin
+9: Buttermilk/kjernemelk, Mate, Bubble tea, Horchata, Grappa, Kokosvann, Mandelmelk, Havremelk, Soyamelk
+10: Kumis, Pisco, Kaktusvann, Aloe vera-juice, Bjørkesevje, Bringebærsaft, Rabarbrasaft, Hyllebærsaft, Ripssaft
 
 ? Nevn en type brød eller bakverk
 1: Loff, Grovbrød
-2: Rundstykke, Kanelbolle, Croissant
-3: Baguette, Skolebolle, Wienerbrød, Muffins
-4: Rugbrød, Ciabatta, Knekkebrød, Pita, Horn
-5: Lefse, Flatbrød, Bagel, Focaccia, Naan
-6: Kneippbrød, Vørterbrød, Polarbrød, Tortilla, Brioche
-7: Surdeigsbrød, Lompe, Grissini, Donut/smultring
-8: Pumpernickel, Chapati, Krumkake, Kringle, Pretzel/kringla
-9: Challah, Panettone, Sconer, Tebrød, Havrelefse
-10: Injera, Cornbread, Lavash, Bao-bolle, Pandesal
+2: Rundstykke, Kanelbolle, Croissant, Brødskive
+3: Baguette, Skolebolle, Wienerbrød, Muffins, Boller, Kanelboller, Rosinboller
+4: Rugbrød, Ciabatta, Knekkebrød, Pita, Horn, Pannekaker, Vafler
+5: Lefse, Flatbrød, Bagel, Focaccia, Naan, Formbrød
+6: Kneippbrød, Vørterbrød, Polarbrød, Tortilla, Brioche, Bagett, Pitabrød
+7: Surdeigsbrød, Lompe, Grissini, Donut/smultring, Kransekake, Kake
+8: Pumpernickel, Chapati, Krumkake, Kringle, Pretzel/kringla, Potetlefse, Tynnlefse
+9: Challah, Panettone, Sconer, Tebrød, Havrelefse, Speltbrød, Havrebrød
+10: Injera, Cornbread, Lavash, Pandesal, Fransk brød, Fullkornsbrød, Grovt rundstykke, Lyst rundstykke
 
 ? Nevn en pastatype
 1: Spagetti/spaghetti, Makaroni
 2: Penne, Lasagne, Fusilli/skruer
 3: Tagliatelle, Tortellini, Ravioli
-4: Farfalle/sløyfer, Linguine, Fettuccine, Rigatoni
-5: Cannelloni, Gnocchi, Pappardelle, Orzo
-6: Conchiglie/skjell, Vermicelli, Capellini/englehår, Ziti
-7: Bucatini, Orecchiette, Cavatappi, Tortiglioni
-8: Gemelli, Ditalini, Paccheri, Strozzapreti
-9: Trofie, Mafalde, Radiatori, Campanelle
-10: Casarecce, Lumaconi, Agnolotti, Fregola, Pici
+4: Farfalle/sløyfer, Linguine, Fettuccine, Rigatoni, Lasagneplater
+5: Cannelloni, Gnocchi, Pappardelle, Orzo, Nudler, Eggnudler, Risnudler, Bokstavpasta, Fullkornspasta, Spagettini
+6: Conchiglie/skjell, Vermicelli, Capellini/englehår, Ziti, Fylt pasta, Tortelloni, Sedani, Mostaccioli, Rigatini
+7: Bucatini, Orecchiette, Cavatappi, Tortiglioni, Pastina, Stelline, Anelli, Risoni
+8: Gemelli, Ditalini, Paccheri, Strozzapreti, Spirali, Rotini, Penne rigate, Garganelli, Cappelletti, Tortelli, Mezzelune
+9: Trofie, Mafalde, Radiatori, Campanelle, Mezze maniche, Calamarata, Lumache, Conchiglioni, Bigoli, Busiate, Cavatelli, Malloreddus
+10: Casarecce, Lumaconi, Agnolotti, Fregola, Pici, Udon, Soba, Glassnudler, Spätzle, Linsepasta, Kikertpasta
 
 ? Nevn en issmak
 1: Sjokolade, Vanilje
-2: Jordbær, Karamell, Pistasj
-3: Kokos, Mango, Lakris, Bringebær
-4: Cookies/cookie dough, Mint/peppermynte, Nøtt/hasselnøtt, Kaffe, Salt karamell
-5: Banan, Sitron, Blåbær, Tutti frutti, Stracciatella
-6: Rom og rosin/rum raisin, Yoghurt, Bubblegum/tyggegummi, Toffee, Pære
-7: Pasjonsfrukt, Lime, Bringebær og lakris, Kirsebær, Mandel
-8: Lavendel, Matcha/grønn te, Ingefær, Rabarbra, Melon
-9: Brunost, Kanel, Multer, Honning, Rosmarin
-10: Sort sesam, Basilikum, Olivenolje, Wasabi, Bacon
+2: Jordbær, Karamell, Pistasj, Vaniljeis, Jordbæris
+3: Kokos, Mango, Lakris, Bringebær, Mangosorbet, Lakrisis
+4: Cookies/cookie dough, Mint/peppermynte, Nøtt/hasselnøtt, Kaffe, Salt karamell, Cookie
+5: Banan, Sitron, Blåbær, Tutti frutti, Stracciatella, Bringebærsorbet, Sitronsorbet, Limesorbet
+6: Rom og rosin/rum raisin, Yoghurt, Bubblegum/tyggegummi, Toffee, Pære, Rocky road
+7: Pasjonsfrukt, Lime, Bringebær og lakris, Kirsebær, Mandel, Oreo, Daim, Snickers, Twix
+8: Lavendel, Matcha/grønn te, Ingefær, Rabarbra, Melon, Peanøttsmør, Nugatti
+9: Brunost, Kanel, Multer, Honning, Rosmarin, Eggelikør, Champagnesorbet, Fersken
+10: Sort sesam, Basilikum, Olivenolje, Wasabi, Bacon, Ost, Rødbeter, Gresskar, Søtpotet
 
 ? Nevn noe som er søtt
 1: Sukker, Godteri/godt
-2: Sjokolade, Kake, Honning
-3: Is/iskrem, Brus, Syltetøy, Sirup
-4: Frukt, Banan, Saft, Karameller, Marsipan
-5: Bolle, Smultring, Sukkerspinn, Druer, Rosiner
-6: Melis, Kondensert melk, Mango, Dadler, Fudge
+2: Sjokolade, Kake, Honning, Smågodt
+3: Is/iskrem, Brus, Syltetøy, Sirup, Kjeks, Boller, Vafler
+4: Frukt, Banan, Saft, Karameller, Marsipan, Juice
+5: Bolle, Smultring, Sukkerspinn, Druer, Rosiner, Bananer, Jordbær, Epler
+6: Melis, Kondensert melk, Mango, Dadler, Fudge, Sukkertøy, Seigmenn
 7: Lønnesirup, Agave, Melon, Kandiserte frukter, Søtpotet
-8: Stevia, Søtlakris, Baklava, Halva, Turkish delight
-9: Søtsuppe, Rabarbra med sukker, Karamellpudding, Gummibjørner
-10: Sukkerbete, Sukkerrør, Mjød, Søtmelk
+8: Stevia, Søtlakris, Baklava, Halva, Turkish delight, Pepperkaker, Julekaker, Kransekake
+9: Søtsuppe, Rabarbra med sukker, Karamellpudding, Gummibjørner, Søtpoteter, Gulrøtter, Mais
+10: Sukkerbete, Sukkerrør, Mjød, Søtmelk, Kondensmelk, Dulce de leche, Karamellsaus
 
 ? Nevn noe som er surt
 1: Sitron, Lime
-2: Eddik, Rabarbra, Sure godterier/surt godteri
-3: Grønne epler/eple, Grapefrukt, Yoghurt, Surmelk
-4: Rips, Tyttebær, Tranebær, Pickles/sylteagurk
-5: Surkål, Kimchi, Kefir, Rømme, Tamarind
-6: Stikkelsbær, Krekling, Multe, Ingefær-shot, Surdeig
-7: Kombucha, Kiwi, Appelsin, Ananas, Sure strips
-8: Sitronsyre, Engsyre, Pomelo, Granateple
-9: Sumac, Kapers, Surkirsebær, Tamarillo
-10: Yuzu, Kumquat, Kalamansi, Askorbinsyre
+2: Eddik, Rabarbra, Sure godterier/surt godteri, Sitronsaft, Limejuice
+3: Grønne epler/eple, Grapefrukt, Yoghurt, Surmelk, Sure godteri, Sure seigmenn
+4: Rips, Tyttebær, Tranebær, Pickles/sylteagurk, Ripsgelé, Tyttebærsyltetøy
+5: Surkål, Kimchi, Kefir, Rømme, Tamarind, Rødbeter, Tranebærjuice, Sure drops, Sure skumgodterier
+6: Stikkelsbær, Krekling, Multe, Ingefærshot, Surdeig, Kulturmelk, Skyr
+7: Kombucha, Kiwi, Appelsin, Ananas, Sure strips, Balsamico, Hvitvinseddik, Sitrongress, Syre, Syrlig godteri
+8: Sitronsyre, Engsyre, Pomelo, Granateple, Sur agurk, Sylteagurker, Syltet løk
+9: Sumac, Kapers, Surkirsebær, Tamarillo, Sur fløte, Harsk smør, Gammel melk
+10: Yuzu, Kumquat, Kalamansi, Askorbinsyre, Sursild, Surstrømming, Stjernefrukt, Physalis, Surkirsebærsaft
 
 ? Nevn noe man kan grille
 1: Pølser, Hamburgere/burger
-2: Kjøtt, Kylling, Biff, Spareribs
-3: Laks, Maiskolber/mais, Grønnsaker, Grillspyd
-4: Svinekotelett, Lammekoteletter, Reker, Poteter
-5: Halloumi, Sopp, Paprika, Bananer, Squash
-6: Ananas, Aubergine, Kongereker, Ørret, Makrell
-7: Brød/pinnebrød, Marshmallows, Fersken, Hvalbiff, Kalkun
+2: Kjøtt, Kylling, Biff, Spareribs, Grillpølser, Burgere, Kjøttdeig
+3: Laks, Maiskolber/mais, Grønnsaker, Grillspyd, Kyllingfilet, Kyllinglår
+4: Svinekotelett, Lammekoteletter, Reker, Poteter, Svinenakke, Svinekoteletter
+5: Halloumi, Sopp, Paprika, Bananer, Squash, Laksefilet, Torsk, Kveite, Reker på spyd
+6: Ananas, Aubergine, Kongereker, Ørret, Makrell, Maiskolbe, Løk
+7: Brød/pinnebrød, Marshmallows, Fersken, Hvalbiff, Kalkun, Ananasskiver
 8: Indrefilet, Entrecôte, Hamburgerrygg/bacon, Skalldyr, Kebab
-9: Hel fisk, Hummer, Lam på spyd, Rødløk, Avokado
-10: Vannmelon, Romaine/romanosalat, Tofu, Pizza, Østers
+9: Hel fisk, Hummer, Lam på spyd, Rødløk, Avokado, Ytrefilet, Flankstek
+10: Vannmelon, Romaine/romanosalat, Tofu, Pizza, Østers, Kalvekjøtt, Lammeskank, Hel kylling

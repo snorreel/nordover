@@ -6,104 +6,104 @@
 3: Jakob Ingebrigtsen/Ingebrigtsen, Therese Johaug/Johaug, Martin Ødegaard/Ødegaard, Johannes Høsflot Klæbo/Klæbo, Kjetil André Aamodt/Aamodt
 4: Aksel Lund Svindal/Svindal, Lasse Kjus/Kjus, Bjørn Dæhlie/Dæhlie, Ada Hegerberg/Hegerberg, Casper Ruud/Ruud
 5: Grete Waitz/Waitz, Sonja Henie/Henie, Johann Olav Koss/Koss, Ole Gunnar Solskjær/Solskjær, Henrik Kristoffersen/Kristoffersen
-6: Viktor Hovland/Hovland, Tiril Eckhoff, Johannes Thingnes Bø, Tarjei Bø, Ingrid Kristiansen, John Arne Riise/Riise
-7: Vegard Ulvang/Ulvang, Thomas Alsgaard/Alsgaard, Kari Traa, Hjalmar Andersen/Hjallis, Stein Eriksen
-8: Tore André Flo/Flo, Andreas Thorkildsen/Thorkildsen, Thor Hushovd/Hushovd, Gro Hammerseng, Heidi Løke
-9: Oscar Mathisen, Birger Ruud, Sondre Norheim, Thorleif Haug, Bjørg Eva Jensen
-10: Laila Schou Nilsen, Knut Johannesen/Kuppern, Fred Anton Maier, Jacob Tullin Thams, Ivar Ballangrud
+6: Viktor Hovland/Hovland, Tiril Eckhoff, Johannes Thingnes Bø, Tarjei Bø, Ingrid Kristiansen, John Arne Riise/Riise, Eckhoff, Kjetil Jansrud, Aleksander Aamodt Kilde, Ragnhild Mowinckel
+7: Vegard Ulvang/Ulvang, Thomas Alsgaard/Alsgaard, Kari Traa, Hjalmar Andersen/Hjallis, Stein Eriksen, Hege Riise, Kristin Størmer Steira, Frode Estil, Odd-Bjørn Hjelmeset
+8: Tore André Flo/Flo, Andreas Thorkildsen/Thorkildsen, Thor Hushovd/Hushovd, Gro Hammerseng, Heidi Løke, Mona-Lisa Pursiainen, Trine Hattestad, Vebjørn Rodal
+9: Oscar Mathisen, Birger Ruud, Sondre Norheim, Thorleif Haug, Bjørg Eva Jensen, Mats Zuccarello, Patrick Thoresen, Espen Knutsen, Anders Jacobsen, Daniel-André Tande, Robert Johansson, Maren Lundby
+10: Laila Schou Nilsen, Knut Johannesen/Kuppern, Fred Anton Maier, Jacob Tullin Thams, Ivar Ballangrud, Sander Sagosen, Kristian Thorstvedt, Ingrid Engen, Caroline Graham Hansen, Kristoffer Ajer, Sander Berge, Alexander Sørloth, Mohamed Elyounoussi
 
 ? Nevn en olympisk sommeridrett
 1: Friidrett, Svømming
-2: Fotball, Håndball, Sykling
-3: Turn, Bryting, Boksing, Basketball, Tennis
-4: Volleyball, Roing, Seiling, Bueskyting, Skyting
-5: Judo, Taekwondo, Fekting, Vektløfting, Kano/padling
+2: Fotball, Håndball, Sykling, Løping
+3: Turn, Bryting, Boksing, Basketball, Tennis, Sykkel
+4: Volleyball, Roing, Seiling, Bueskyting, Skyting, Basket
+5: Judo, Taekwondo, Fekting, Vektløfting, Kano/padling, Kajakk
 6: Stup, Ridning/dressur, Golf, Triatlon, Badminton, Bordtennis
-7: Sandvolleyball, Moderne femkamp, Rytmisk gymnastikk, Vannpolo, Hockey/landhockey
-8: Klatring/sportsklatring, Surfing, Skateboard, Breaking/breakdance, BMX
-9: Kunstsvømming, Trampoline, Rugby/sju-mannsrugby, Terrengsykling, Banesykling
-10: Karate, Baseball, Softball, Kitesurfing, Lacrosse
+7: Sandvolleyball, Moderne femkamp, Rytmisk gymnastikk, Vannpolo, Hockey/landhockey, Spydkast, Kulestøt, Diskos, Slegge
+8: Klatring/sportsklatring, Surfing, Skateboard, Breaking/breakdance, BMX, Høydehopp, Lengdehopp, Stavsprang, Tresteg
+9: Kunstsvømming, Trampoline, Rugby/sju-mannsrugby, Terrengsykling, Banesykling, Maraton, Hekkeløp, Stafett, Sprint
+10: Karate, Baseball, Softball, Kitesurfing, Lacrosse, Tikamp, Sjukamp, Kappgang
 
 ? Nevn en norsk fotballklubb
 1: Rosenborg/RBK, Brann
-2: Vålerenga/VIF, Molde, Lillestrøm/LSK, Glimt/Bodø Glimt/BodøGlimt
-3: Viking, Strømsgodset/Godset, Odd, Tromsø/TIL, Lyn
-4: Sarpsborg 08/Sarpsborg, Haugesund/FKH, Aalesund/AaFK, Stabæk, Start
-5: Fredrikstad/FFK, Sandefjord, HamKam/Ham-Kam, Kristiansund/KBK
-6: Mjøndalen, Sogndal, Bryne, Moss, Skeid, Ranheim
-7: Raufoss, Kongsvinger, Hødd, Jerv, Strømmen, Åsane
-8: Sandnes Ulf, Ull/Kisa, Florø, Grorud, Egersund, Levanger
-9: Alta, Senja, Byåsen, Nest-Sotra, Asker, Lørenskog
-10: Mo, Fyllingsdalen, Hønefoss, Pors, Larvik Turn, Mercantile
+2: Vålerenga/VIF, Molde, Lillestrøm/LSK, Glimt/Bodø Glimt/BodøGlimt, Rosenborg BK, Brann Bergen
+3: Viking, Strømsgodset/Godset, Odd, Tromsø/TIL, Lyn, Vålerenga IF, Molde FK
+4: Sarpsborg 08/Sarpsborg, Haugesund/FKH, Aalesund/AaFK, Stabæk, Start, Viking FK, Odd Grenland, Tromsø IL
+5: Fredrikstad/FFK, Sandefjord, HamKam/Ham-Kam, Kristiansund/KBK, Lillestrøm SK, Start Kristiansand
+6: Mjøndalen, Sogndal, Bryne, Moss, Skeid, Ranheim, Stabæk Fotball, KFUM Oslo, KFUM
+7: Raufoss, Kongsvinger, Hødd, Jerv, Strømmen, Åsane, Fredrikstad FK, Sandefjord Fotball, Strømsgodset IF
+8: Sandnes Ulf, Ull/Kisa, Florø, Grorud, Egersund, Levanger, Kongsvinger IL, Moss FK
+9: Alta, Senja, Byåsen, Nest-Sotra, Asker, Lørenskog, Notodden, Arendal, Kjelsås
+10: Mo, Fyllingsdalen, Hønefoss, Pors, Larvik Turn, Mercantile, Brumunddal, Gjøvik-Lyn, Elverum, Tynset
 
 ? Nevn en norsk konge eller dronning, nå eller før
 1: Harald/Kong Harald, Olav/Kong Olav
-2: Haakon/Kong Haakon, Sonja/Dronning Sonja, Harald Hårfagre
-3: Olav Tryggvason, Olav den hellige/Olav Haraldsson/Hellig-Olav, Maud/Dronning Maud
-4: Haakon VII/Haakon 7, Olav V/Olav 5, Harald V/Harald 5, Magnus Lagabøte
-5: Sverre Sigurdsson/Kong Sverre, Haakon Haakonsson, Harald Hardråde, Margrete/Dronning Margrete
+2: Haakon/Kong Haakon, Sonja/Dronning Sonja, Harald Hårfagre, Kong Harald V
+3: Olav Tryggvason, Olav den hellige/Olav Haraldsson/Hellig-Olav, Maud/Dronning Maud, Olav Tryggvasson
+4: Haakon VII/Haakon 7, Olav V/Olav 5, Harald V/Harald 5, Magnus Lagabøte, Kong Haakon VII, Kong Olav V
+5: Sverre Sigurdsson/Kong Sverre, Haakon Haakonsson, Harald Hardråde, Margrete/Dronning Margrete, Magnus den gode, Harald Gråfell
 6: Eirik Blodøks, Haakon den gode, Magnus Berrføtt, Sigurd Jorsalfare, Olav Kyrre
-7: Christian IV/Christian 4, Oscar II/Oscar 2, Karl Johan, Haakon V Magnusson
-8: Inge Krokrygg, Magnus Erlingsson, Øystein Magnusson, Christian Frederik, Eirik Magnusson
+7: Christian IV/Christian 4, Oscar II/Oscar 2, Karl Johan, Haakon V Magnusson, Kong Christian, Karl XIV Johan
+8: Inge Krokrygg, Magnus Erlingsson, Øystein Magnusson, Christian Frederik, Eirik Magnusson, Kong Oscar, Oscar I, Karl XV
 9: Haakon Sverresson, Guttorm Sigurdsson, Inge Bårdsson, Magnus Eriksson, Olav Haakonsson
 10: Harald Gille, Sigurd Munn, Øystein Haraldsson, Magnus den blinde, Håkon Herdebrei
 
 ? Nevn en oppfinnelse som har forandret verden
 1: Hjulet, Telefon/mobiltelefon
-2: Internett, Datamaskin/PC, Lyspære
-3: Bil, Fly, Elektrisitet, Boktrykkerkunsten/trykkpressen
-4: TV, Radio, Kompass, Dampmaskin, Penicillin
-5: Klokke, Kamera, Kjøleskap, Vaksine, Kruttet
-6: Tog, Glass, Papir, Skrift, Brillene/briller
-7: Mikroskop, Teleskop, Røntgen, Telegraf, Satellitt
-8: Transistor, GPS, Batteri, Plast, Mikrobølgeovn
-9: Ostehøvel, Binders, Aerosolboks/sprayboks, Sikkerhetsnål, Glidelås
-10: Abakus, Hjerte-lunge-maskin, Pacemaker, Lynavleder, Hermetikkboks
+2: Internett, Datamaskin/PC, Lyspære, Mobil, Smarttelefon
+3: Bil, Fly, Elektrisitet, Boktrykkerkunsten/trykkpressen, Strøm, Elbil, Motor
+4: TV, Radio, Kompass, Dampmaskin, Penicillin, Fjernsyn
+5: Klokke, Kamera, Kjøleskap, Vaksine, Kruttet, Atombombe, Atomkraft, Solcelle
+6: Tog, Glass, Papir, Skrift, Brillene/briller, Skrivemaskin, Kulepenn, Blyant
+7: Mikroskop, Teleskop, Røntgen, Telegraf, Satellitt, Tannbørste, Toalett
+8: Transistor, GPS, Batteri, Plast, Mikrobølgeovn, Hjul og aksel, Plog, Vindmølle
+9: Ostehøvel, Binders, Aerosolboks/sprayboks, Sikkerhetsnål, Glidelås, Kunstig intelligens, Roboter, Raketter
+10: Abakus, Hjerte-lunge-maskin, Pacemaker, Lynavleder, Hermetikkboks, Barberhøvel, Sykkel, Ski, Paraply
 
 ? Nevn noe man kan finne i verdensrommet
 1: Stjerner, Planeter
 2: Månen, Sola, Jorda
-3: Mars, Satellitter, Romstasjonen/ISS, Meteorer/stjerneskudd
-4: Sorte hull/svart hull, Kometer, Asteroider, Jupiter, Saturn
+3: Mars, Satellitter, Romstasjonen/ISS, Meteorer/stjerneskudd, Romstasjoner
+4: Sorte hull/svart hull, Kometer, Asteroider, Jupiter, Saturn, Meteoritter
 5: Galakser, Melkeveien, Romskip, Astronauter, Venus
-6: Merkur, Uranus, Neptun, Pluto, Romsøppel
-7: Stjernetåker/tåke, Supernova, Asteroidebeltet, Hubble-teleskopet/Hubble
-8: Kvasar, Pulsar, Mørk materie, Romsonde, Romteleskop
-9: Exoplaneter, Oortskyen, Kuiperbeltet, Ganymedes, Titan
-10: Europa, Io, Kallisto, Ceres, Andromedagalaksen
+6: Merkur, Uranus, Neptun, Pluto, Romsøppel, Raketter, Romferger, Mørk energi, Antimaterie
+7: Stjernetåker/tåke, Supernova, Asteroidebeltet, Hubble-teleskopet/Hubble, Stjernetåke, Nebula, James Webb
+8: Kvasar, Pulsar, Mørk materie, Romsonde, Romteleskop, Voyager, Romvesener, Ufo
+9: Exoplaneter, Oortskyen, Kuiperbeltet, Ganymedes, Titan, Kosmisk stråling, Gass, Støv, Vakuum, Gasskjempe, Dvergplanet, Hvit dverg, Rød kjempe
+10: Europa, Io, Kallisto, Ceres, Andromedagalaksen, Saturns ringer, Jupiters flekk, Den store røde flekken, Magnetar, Nøytronstjerne, Ormehull, Lyskjegle
 
 ? Nevn en kroppsdel
 1: Hånd, Fot
-2: Hode, Arm, Bein
-3: Nese, Øre, Øye, Munn, Mage
-4: Hjerte, Kne, Albue, Finger, Tå
-5: Lunger, Hals, Skulder, Rygg, Lever
-6: Navle, Hæl, Ankel, Håndledd, Lår
-7: Nyrer, Tarmer, Milt, Bukspyttkjertel, Hjerne
-8: Øyenbryn, Øreflipp, Leggen, Kragebein, Ribbein
-9: Mandler, Blindtarm, Galleblære, Strupehode, Drøvel
-10: Skulderblad, Haleben, Akilles/akillessene, Mellomgulv, Tinning
+2: Hode, Arm, Bein, Øyne, Ører, Tenner
+3: Nese, Øre, Øye, Munn, Mage, Hår, Lepper, Tunge, Hake
+4: Hjerte, Kne, Albue, Finger, Tå, Kinn, Panne, Nakke, Bryst
+5: Lunger, Hals, Skulder, Rygg, Lever, Skjelett, Muskler, Hud
+6: Navle, Hæl, Ankel, Håndledd, Lår, Tommel, Pekefinger, Lillefinger, Stortå
+7: Nyrer, Tarmer, Milt, Bukspyttkjertel, Hjerne, Lårbein, Skinnbein, Kneskål, Ryggrad
+8: Øyenbryn, Øreflipp, Leggen, Kragebein, Ribbein, Spiserør, Luftrør, Magesekk
+9: Mandler, Blindtarm, Galleblære, Strupehode, Drøvel, Hjertet, Lungene, Leveren, Nyrene
+10: Skulderblad, Haleben, Akilles/akillessene, Mellomgulv, Tinning, Øyevipper, Negler, Fotsåle, Håndflate
 
 ? Nevn en vinterolympisk øvelse eller idrett
 1: Langrenn, Alpint
-2: Skihopp, Skiskyting, Skøyter/hurtigløp på skøyter
-3: Ishockey, Kunstløp, Kombinert, Slalåm, Utfor
-4: Snowboard, Curling, Freestyle, Storslalåm, Super-G
-5: Bob, Aking, Skeleton, Kortbane/short track, Lagkonkurranse i hopp
+2: Skihopp, Skiskyting, Skøyter/hurtigløp på skøyter, Skøyteløp, Hurtigløp, Hopp
+3: Ishockey, Kunstløp, Kombinert, Slalåm, Utfor, Kunstløp på skøyter
+4: Snowboard, Curling, Freestyle, Storslalåm, Super-G, Snøbrett
+5: Bob, Aking, Skeleton, Kortbane/short track, Lagkonkurranse i hopp, Bobsleigh, Akebrett
 6: Halfpipe, Slopestyle, Hopp i stor bakke, Skicross, Sprint i langrenn
-7: Puckelpist, Big air, Fellesstart, Stafett, Jaktstart
-8: Parallellslalåm, Snowboardcross, Lagsprint, Monobob, Skiathlon
-9: Aerials, Masstart på skøyter, Lagtempo på skøyter, Kombinert lag
-10: Skimo/randonee/skifjellsport, Militærpatrulje, Skikjøring, Kjelkehockey, Hundekjøring
+7: Puckelpist, Big air, Fellesstart, Stafett, Jaktstart, Femmila, Tremila, 30 km, 50 km
+8: Parallellslalåm, Snowboardcross, Lagsprint, Monobob, Skiathlon, Normalbakke, Stor bakke, Skiflyging
+9: Aerials, Masstart på skøyter, Lagtempo på skøyter, Kombinert lag, Lagkonkurranse, Mixed stafett, Sprint-stafett
+10: Skimo/randonee/skifjellsport, Militærpatrulje, Skikjøring, Kjelkehockey, Hundekjøring, Parallell storslalåm
 
 ? Nevn en kjent vitenskapsperson
 1: Albert Einstein/Einstein, Isaac Newton/Newton
 2: Charles Darwin/Darwin, Marie Curie/Curie, Galileo Galilei/Galileo
-3: Nikola Tesla/Tesla, Stephen Hawking/Hawking, Thomas Edison/Edison
-4: Kopernikus, Pythagoras, Arkimedes, Aristoteles, Alfred Nobel/Nobel
-5: Kristian Birkeland/Birkeland, Niels Bohr/Bohr, Louis Pasteur/Pasteur, Mendel/Gregor Mendel
-6: Ada Lovelace, Alan Turing, Johannes Kepler/Kepler, Tycho Brahe, Euklid
-7: Niels Henrik Abel/Abel, Gerhard Armauer Hansen/Armauer Hansen, Carl von Linné/Linné, Anders Celsius/Celsius, Michael Faraday/Faraday
-8: Max Planck, Werner Heisenberg, Erwin Schrödinger, Dmitrij Mendelejev/Mendelejev, Rosalind Franklin
-9: May-Britt Moser, Edvard Moser, Sophus Lie, Ivar Giæver, Lars Onsager
-10: Odd Hassel, Ragnar Frisch, Trygve Haavelmo, Vilhelm Bjerknes, Ellen Gleditsch
+3: Nikola Tesla/Tesla, Stephen Hawking/Hawking, Thomas Edison/Edison, Galilei
+4: Kopernikus, Pythagoras, Arkimedes, Aristoteles, Alfred Nobel/Nobel, Sigmund Freud, Leonardo da Vinci
+5: Kristian Birkeland/Birkeland, Niels Bohr/Bohr, Louis Pasteur/Pasteur, Mendel/Gregor Mendel, Carl Sagan, Jane Goodall, David Attenborough
+6: Ada Lovelace, Alan Turing, Johannes Kepler/Kepler, Tycho Brahe, Euklid, Robert Hooke, Robert Boyle, Antoine Lavoisier, Edwin Hubble
+7: Niels Henrik Abel/Abel, Gerhard Armauer Hansen/Armauer Hansen, Carl von Linné/Linné, Anders Celsius/Celsius, Michael Faraday/Faraday, Lovelace, Turing, Brahe, Alexander Fleming, Edward Jenner, Florence Nightingale
+8: Max Planck, Werner Heisenberg, Erwin Schrödinger, Dmitrij Mendelejev/Mendelejev, Rosalind Franklin, James Clerk Maxwell, Ernest Rutherford, Paul Dirac
+9: May-Britt Moser, Edvard Moser, Sophus Lie, Ivar Giæver, Lars Onsager, Planck, Heisenberg, Schrödinger, Kristine Bonnevie, Hans Christian Ørsted, Ole Rømer
+10: Odd Hassel, Ragnar Frisch, Trygve Haavelmo, Vilhelm Bjerknes, Ellen Gleditsch, Fermi, Feynman, Oppenheimer, Watson og Crick/Watson/Crick, Emmy Noether, Lise Meitner, Hypatia, Leonhard Euler, Carl Friedrich Gauss

@@ -6,214 +6,178 @@
 1: Julenisse/julenissen, Juletre/juletreet
 2: Julekule/julekuler, Julegave/julegaver, Julaften/juleaften
 3: Julesang/julesanger, Julekort, Julemat, Julebord
-4: Juleferie, Julestjerne, Julepynt, Julekake/julekaker, Julekalender
-5: Julegrøt, Juleøl, Julebrus, Juleevangeliet, Julemarked, Julelys, Julestrømpe
-6: Julestemning, Julehjerte/julehjerter, Juledekorasjon, Juleglede, Julefilm, Julemusikk, Juleshopping, Julestress
-7: Julenek, Julekurv, Juleribbe, Juledag, Juleforberedelser, Julebukk, Juletrefest, Juleverksted, Julehandel
-8: Julemesse, Juleoratorium, Juleblomst, Julerose, Juleknask, Julebakst, Julevask, Juleengel, Juleselskap, Julenatt
-9: Julefred, Juleherre, Julegris, Julehefte/juleheftet, Juleølsmaking, Julesokk, Juleløype, Julepost, Juletrebelysning, Julegeit
-10: Julebukking, Julekveldsvise, Julelefse, Julestria, Julekaos, Juleaksjon, Julepapir, Julelunsj, Juleutstilling
+4: Juleferie, Julestjerne, Julepynt, Julekake/julekaker, Julekalender, Juletrefot
+5: Julegrøt, Juleøl, Julebrus, Juleevangeliet, Julemarked, Julelys, Julestrømpe, Juleblad, Juletrepynt, Julefeiring
+6: Julestemning, Julehjerte/julehjerter, Juledekorasjon, Juleglede, Julefilm, Julemusikk, Juleshopping, Julestress, Julesalme, Juleshow, Juletradisjon, Julegodt, Julehilsen
+7: Julenek, Julekurv, Juleribbe, Juledag, Juleforberedelser, Julebukk, Juletrefest, Juleverksted, Julehandel, Juleeventyr, Julekonsert, Julekonfekt, Juletallerken, Juleduk, Julegardin
+8: Julemesse, Juleoratorium, Juleblomst, Julerose, Juleknask, Julebakst, Julevask, Juleengel, Juleselskap, Julenatt, Julebrev, Julekrybbe, Juletrehogst, Juleoppskrift, Juleavslutning, Juleannonse, Julesalg, Julehøytid
+9: Julefred, Juleherre, Julegris, Julehefte/juleheftet, Juleølsmaking, Julesokk, Juleløype, Julepost, Juletrebelysning, Julegeit, Juleforestilling, Julegudstjeneste, Julelotteri, Julekrans
+10: Julebukking, Julekveldsvise, Julelefse, Julestria, Julekaos, Juleaksjon, Julepapir, Julelunsj, Juleutstilling, Julepølse, Julesylte, Juleskinke, Julemeny, Julebakeri
 
 ? Nevn et ord som begynner med «snø-» [jul]
 1: Snømann/snømannen, Snøball/snøballer
 2: Snøfnugg/snøflak, Snøkrystall, Snøskuter/snøscooter
 3: Snøengel/snøengler, Snøfreser, Snøskred, Snøhule, Snøstorm
 4: Snøbrøyting, Snøkaos, Snøfall, Snødekke, Snøvær, Snøkrabbe
-5: Snøskuffe/snøspade, Snøfonn, Snølykt, Snøbrett, Snøplog, Snøkanon
+5: Snøskuffe/snøspade, Snøfonn, Snølykt, Snøbrett, Snøplog, Snøkanon, Snøforhold, Snødybde, Snøvarsel
 6: Snøhvit, Snømåking, Snølag, Snøfritt, Snøkule, Snøbyge, Snøskavl
-7: Snøsko/truger, Snøkjetting/kjetting, Snøsmelting, Snørike, Snøbre, Snøslott, Snøugle
-8: Snørydding, Snøspurv, Snøhare, Snømus, Snøgrense, Snøkjerra, Snøskjerm, Snøtunnel
+7: Snøsko/truger, Snøkjetting/kjetting, Snøsmelting, Snørike, Snøbre, Snøslott, Snøugle, Snøtung, Snøvidde
+8: Snørydding, Snøspurv, Snøhare, Snømus, Snøgrense, Snøkjerra, Snøskjerm, Snøtunnel, Snøbrøyter, Snøskuterløype
 9: Snøleopard, Snøklokke/snøklokker, Snøsikker, Snøhetta, Snøbriller, Snøbart
-10: Snøbær, Snøløs, Snøtrykk, Snøgås, Snøbinding, Snøkokk
+10: Snøbær, Snøløs, Snøtrykk, Snøgås, Snøbinding, Snøkokk, Snøgrop, Snøbunke, Snøbyger
 
 ? Nevn et ord som begynner med «is-» [jul]
 1: Iskrem, Isbjørn
 2: Isbit/isbiter, Ishockey, Isbre
-3: Istapp/istapper, Isfiske, Isvann, Isskrape
+3: Istapp/istapper, Isfiske, Isvann, Isskrape, Isbjørnen
 4: Isdans, Ishall, Isbilen, Isflak, Iskald
-5: Isolasjon, Island, Isbryter, Isfjell, Islykt
-6: Ispinne, Isbading, Isvaffel, Isrose/isroser, Isslag, Isøks
-7: Isbane, Isskulptur, Isterning, Ishotell, Isødet
-8: Isbjørnunge, Ispigg, Isfritt, Isklump, Isdekke
-9: Isfront, Isgang, Isrand, Ishavet/Nordishavet, Isklatring
-10: Isak, Ismaskin, Islending, Isotop, Isglatt, Iskaffe
-
-? Nevn et ord som slutter på «-nisse» [jul]
-1: Julenisse
-2: Fjøsnisse, Rampenisse
-3: Sjokoladenisse, Gårdsnisse, Pepperkakenisse
-4: Låvenisse, Skolenisse, Butikknisse
-5: Marsipannisse, Hemmelig nisse, Kakenisse
-6: Skogsnisse, Fjellnisse, Sjønisse, Kjellernisse
-7: Stabbursnisse, Tomtenisse, Kirkenisse, Barnehagenisse
-8: Bordnisse, Vindusnisse, Kontornisse, Papirnisse, Strikkenisse
-9: Båtnisse, Fyrnisse, Kvernnisse, Gullnisse
-10: Fiskenisse, Havnisse, Brønnisse/brønnnisse
-
-? Nevn et ord som rimer på «snø» [jul]
-1: Sjø, Ø
-2: Frø, Dø, Kø
-3: Strø, Tø, Tromsø
-4: Bodø, Trø, Bø
-5: Innsjø, Malmø, Fjellsjø
-6: Solsikkefrø, Billettkø, Bilkø
-7: Gresskarfrø, Havsjø, Glø
-8: Samsø, Fanø, Gjø
-9: Rømø, Læsø, Bergsjø
-10: Ærø, Femsjø
+5: Isolasjon, Island, Isbryter, Isfjell, Islykt, Iskube
+6: Ispinne, Isbading, Isvaffel, Isrose/isroser, Isslag, Isøks, Islagt, Ispose
+7: Isbane, Isskulptur, Isterning, Ishotell, Isødet, Isfjorden, Iskremvaffel
+8: Isbjørnunge, Ispigg, Isfritt, Isklump, Isdekke, Isbjørnvakt, Isføre, Isbelagt
+9: Isfront, Isgang, Isrand, Ishavet/Nordishavet, Isklatring, Isdronningen, Istid
+10: Isak, Ismaskin, Islending, Isotop, Isglatt, Iskaffe, Isolert, Isopor, Israel, Isobar, Iskrystall
 
 ? Nevn noe man kan finne i en adventskalender [jul]
 1: Sjokolade, Godteri/godterier
 2: Leker/leke, Små gaver/gave, Klistremerker
-3: Lego, Viskelær, Hårstrikk, Smykker/smykke
-4: Sokker/sokk, Nøkkelring, Blyant, Penn, Leppepomade/leppebalsam
-5: Lapper med oppgaver/oppgave, Tegnesaker, Fargestifter/fargeblyanter, Puslespill, Badebomber
-6: Neglelakk, Kortstokk, Te/teposer, Kaffe, Ballong/ballonger, Hoppeball/sprettball
-7: Pepperkake, Marsipan, Lommelykt, Spikkekniv, Kosedyr, Viskelærmus
-8: Hårspenner, Ansiktsmaske, Lykkekaker, Kjeks, Skrapelodd/lotto
-9: Fiskespill, Fingerdokke, Magneter, Lim, Origami-papir
-10: Gåte/gåter, Dikt, Bilde/bilder, Kupong, Øl, Ost, Ingenting
+3: Lego, Viskelær, Hårstrikk, Smykker/smykke, Smågodt, Seigmenn, Lekebiler/lekebil, Figurer/figur
+4: Sokker/sokk, Nøkkelring, Blyant, Penn, Leppepomade/leppebalsam, Hårpynt, Pins, Sminke, Lipgloss, Strikk
+5: Lapper med oppgaver/oppgave, Tegnesaker, Fargestifter/fargeblyanter, Puslespill, Badebomber, Nøtter, Kaker, Sjokoladekuler, Marsipangris, Twist
+6: Neglelakk, Kortstokk, Te/teposer, Kaffe, Ballong/ballonger, Hoppeball/sprettball, Kort, Bøker/bok, Fotballkort, Pokémonkort, Legofigur
+7: Pepperkake, Marsipan, Lommelykt, Spikkekniv, Kosedyr, Viskelærmus, Spikkeved, Tusj, Penal, Hodelykt
+8: Hårspenner, Ansiktsmaske, Lykkekaker, Kjeks, Skrapelodd/lotto, Ost i skiver, Kalenderlapp, Brev fra nissen, Julekule, Julepynt
+9: Fiskespill, Fingerdokke, Magneter, Lim, Origamipapir, Ørepynt, Ring, Armbånd, Halskjede, Øredobber
+10: Gåte/gåter, Dikt, Bilde/bilder, Kupong, Øl, Ost, Ingenting, Kinobillett, Pengeseddel/penger, Sokker med nisser, Gavekort
 
 ? Nevn noe man gjør på julaften [jul]
 1: Åpner gaver/pakker, Spiser julemiddag/spiser middag
-2: Går i kirken/kirken, Synger julesanger, Går rundt juletreet
-3: Ser Tre nøtter til Askepott, Pynter seg, Spiser risengrynsgrøt/grøt
-4: Ringer inn julen/kirkeklokker, Ser Donald Duck/Disneys juleshow, Venter på nissen, Pynter treet
-5: Spiser ribbe, Spiser pinnekjøtt, Leser juleevangeliet, Besøker familie
-6: Gir nissen grøt, Tenner lys, Drikker gløgg, Går tur, Ser på TV, Spiser mandel/finner mandelen
-7: Besøker kirkegården, Tar bilder, Leser julekort, Spiller spill, Drikker akevitt
-8: Hører Kirkeklokkene på radio, Spiser karamellpudding, Lager riskrem, Bader, Rydder papir
-9: Sover middag, Steker medisterkaker, Kler på seg bunad, Ringer til slekt, Ser på stjernene
-10: Fôrer fuglene/julenek, Skyter opp raketter, Krangler, Synger salmer, Tar på seg nisselue, Strikker
+2: Går i kirken/kirken, Synger julesanger, Går rundt juletreet, Spiser julemat, Feirer jul
+3: Ser Tre nøtter til Askepott, Pynter seg, Spiser risengrynsgrøt/grøt, Ser på TV-programmer, Ser Reisen til julestjernen, Lytter til julemusikk
+4: Ringer inn julen/kirkeklokker, Ser Donald Duck/Disneys juleshow, Venter på nissen, Pynter treet, Synger rundt treet, Spiser julegrøt, Pakker opp gaver
+5: Spiser ribbe, Spiser pinnekjøtt, Leser juleevangeliet, Besøker familie, Leser julehefter, Ringer familien, Spiser marsipangris, Henter juletreet
+6: Gir nissen grøt, Tenner lys, Drikker gløgg, Går tur, Ser på TV, Spiser mandel/finner mandelen, Drikker julebrus, Spiser julegodt, Spiser riskrem, Klemmer familien, Takker for gaver
+7: Besøker kirkegården, Tar bilder, Leser julekort, Spiller spill, Drikker akevitt, Spiller kort, Legger puslespill, Ser julefilm, Tar julebilde, Går på kirkegården
+8: Hører Kirkeklokkene på radio, Spiser karamellpudding, Lager riskrem, Bader, Rydder papir, Lager pinnekjøtt, Steker ribbe, Koker poteter, Dekker bordet, Pynter bordet
+9: Sover middag, Steker medisterkaker, Kler på seg bunad, Ringer til slekt, Ser på stjernene, Venter på kvelden, Teller gaver, Leser kort, Leser julebrev
+10: Fôrer fuglene/julenek, Skyter opp raketter, Krangler, Synger salmer, Tar på seg nisselue, Strikker, Skriver ønskeliste, Spiser lutefisk, Spiser kalkun, Lytter til radio
 
 ? Nevn noe som hører med til et julebord [jul]
 1: Ribbe, Pinnekjøtt
-2: Akevitt, Pølser, Juleøl
-3: Lutefisk, Taler/tale, Dans, Medisterkaker
-4: Sild, Rakfisk, Pyntede bord, Musikk, Fest
-5: Nisseluer, Kollegaer, Riskrem, Lefse, Rødkål, Surkål
-6: Hotell, Allsang, Underholdning, Dresskode/pentøy, Taxi, Kalkun
-7: Karamellpudding, Bacalao, Ost, Kaffe og konjakk, DJ, Premieutdeling
-8: Quiz, Bordkort, Sjøkreps, Laks, Nachspiel/nachspiel, Hodepine
-9: Smalahove, Konfekt, Lokale kakefat, Bandet, Fotoboks, Sangtekster
-10: Skandaler, Hemmelig venn, Kokkekniv, Pinnekjøttdamp, Tidlig kveld, Morsomme hatter
+2: Akevitt, Pølser, Juleøl, Øl, Vin
+3: Lutefisk, Taler/tale, Dans, Medisterkaker, Mat, Kolleger, Pynt, Lys
+4: Sild, Rakfisk, Pyntede bord, Musikk, Fest, Snaps, Drikke, Bord med duker, Glass
+5: Nisseluer, Kollegaer, Riskrem, Lefse, Rødkål, Surkål, Kransekake, Julepudding, Dessert, Kaffe, Konjakk
+6: Hotell, Allsang, Underholdning, Dresskode/pentøy, Taxi, Kalkun, Nissemenn, Julemusikk, Julekort, Kjole, Dress, Slips
+7: Karamellpudding, Bacalao, Ost, Kaffe og konjakk, DJ, Premieutdeling, Sang, Leker, Konkurranser, Gaver, Utkledning
+8: Quiz, Bordkort, Sjøkreps, Laks, Nachspiel/nachspiel, Hodepine, Ribbe og pinnekjøtt, Smørbrød, Kald mat, Spekemat, Sylte
+9: Smalahove, Konfekt, Lokale kakefat, Bandet, Fotoboks, Sangtekster, Lefse med smør, Medisterpølse, Sursild, Røkelaks, Gravlaks
+10: Skandaler, Hemmelig venn, Kokkekniv, Pinnekjøttdamp, Tidlig kveld, Morsomme hatter, Kalkunfilet, Andebryst, Lammestek, Vilt, Elgstek, Reinsdyrstek
 
 ? Nevn noe man gjør i romjula [jul]
 1: Slapper av, Spiser rester
-2: Går på ski, Ser film/filmer, Besøker familie
-3: Bytter gaver, Spiller spill, Sover lenge, Går tur
-4: Handler på salg/romjulssalg, Leser bøker, Legger puslespill, Spiser julekaker
-5: Går på julebesøk, Akker, Drikker gløgg, Ser på TV, Trener
-6: Rydder, Planlegger nyttår, Går juletrefest, Går på kino, Spiser godteri
-7: Bader i badstu, Går på skøyter, Fisker, Drar på hytta, Lager snømann
-8: Skriver takkekort, Kaster julepapir, Fyller på fuglebrett, Jobber, Strikker
-9: Går julebukk, Steker vafler, Sorterer gaver, Planlegger forsetter, Drar på fjellet
-10: Pakker ned julepynt, Tar julebad, Slipper raketter, Feirer bursdag, Kjeder seg
+2: Går på ski, Ser film/filmer, Besøker familie, Spiser, Sover
+3: Bytter gaver, Spiller spill, Sover lenge, Går tur, Går på besøk, Leker med gaver, Ser på julefilmer
+4: Handler på salg/romjulssalg, Leser bøker, Legger puslespill, Spiser julekaker, Går på tur i skogen, Bygger med lego
+5: Går på julebesøk, Akker, Drikker gløgg, Ser på TV, Trener, Ser sport, Ser skihopp, Ser hoppuka, Spiller dataspill
+6: Rydder, Planlegger nyttår, Går juletrefest, Går på kino, Spiser godteri, Bytter gaver i butikken, Handler, Sorterer julekort
+7: Bader i badstu, Går på skøyter, Fisker, Drar på hytta, Lager snømann, Fyrer i peisen, Tenner lys, Spiller kort, Spiller sjakk, Ser på stjernene
+8: Skriver takkekort, Kaster julepapir, Fyller på fuglebrett, Jobber, Strikker, Går på julebord, Går på fest, Går på nyttårsfest
+9: Går julebukk, Steker vafler, Sorterer gaver, Planlegger forsetter, Drar på fjellet, Går i teateret, Går på konsert, Spiller musikk, Synger
+10: Pakker ned julepynt, Tar julebad, Slipper raketter, Feirer bursdag, Kjeder seg, Ringer slekt, Skriver dagbok, Sorterer bilder, Rydder garasjen
 
 ? Nevn noe som er grønt i jula [jul]
 1: Juletre/juletreet
-2: Grantre/gran, Mistelten/misteltein
-3: Kristtorn, Krans/julekrans, Grønnkål
+2: Grantre/gran, Mistelten/misteltein, Juletrær
+3: Kristtorn, Krans/julekrans, Grønnkål, Granskog, Grønnsaker
 4: Grinchen/Grinch, Alver/alvedrakt, Erter, Rosenkål
-5: Kongler, Granbar/bar, Marsipan, Seigmenn, Pastiller
-6: Kålrot-blader, Eføy, Mintsjokolade/mint, Kiwi, Grønne julekuler, Wienerbrød-melis
-7: Nordlys, Grønne lys, Gavebånd, Dekoservietter, Vinflasker
-8: Peppermyntedrops, Pistasj, Dill, Persille, Romjulsstemning
-9: Grønn konfekt, Grønn gelé, Agurkskiver, Grønt glitter, Amaryllisblader
-10: Smaragd, Grønnkålssuppe, Algekrem, Grønne gaveposer, Lind
+5: Kongler, Granbar/bar, Marsipan, Seigmenn, Pastiller, Gavepapir, Gaver i grønt, Grønne bånd
+6: Eføy, Mintsjokolade/mint, Kiwi, Grønne julekuler, Grønne bjeller, Grønne nisseluer, Alveluer
+7: Nordlys, Grønne lys, Gavebånd, Dekoservietter, Vinflasker, Lime, Grønne epler, Grønne druer, Agurk
+8: Peppermyntedrops, Pistasj, Dill, Persille, Romjulsstemning, Grønne paljetter, Grønne servietter
+9: Grønn konfekt, Grønn gelé, Agurkskiver, Grønt glitter, Amaryllisblader, Spinat, Brokkoli, Grønne bønner, Asparges
+10: Smaragd, Grønnkålssuppe, Algekrem, Grønne gaveposer, Lind, Pistasjnøtter, Myntelikør
 
 ? Nevn noe som har bjeller [jul]
 1: Slede/sleden, Nisselue
 2: Reinsdyr, Kirke/kirkeklokker, Sykkel
-3: Ku/kuer, Juletre, Dørklokke
-4: Sau/sauer, Hest/hester, Narrelue/narr, Katt/kattehalsbånd
-5: Leke/babyleke, Tamburin, Julekrans, Brannbil, Skolen/skoleklokke
-6: Trikk, Geit, Vekkerklokke, Bjellesau, Kirketårn, Hund
-7: Hotellresepsjon, Butikkdør, Bandbjeller, Fotlenke/ankel, Ringeklokke på bord
-8: Messe, Klokkespill, Isbil, Fiskestang, Buddhist-tempel
-9: Morrisdansere, Kalv, Fjellgeit, Glockenspiel, Kamel
-10: Jester, Trehjulssykkel, Dørhank, Tibetansk skål, Gamle telefoner
+3: Ku/kuer, Juletre, Dørklokke, Julenissens slede, Nissen
+4: Sau/sauer, Hest/hester, Narrelue/narr, Katt/kattehalsbånd, Hestekjerre/hestevogn, Ringeklokke
+5: Leke/babyleke, Tamburin, Julekrans, Brannbil, Skolen/skoleklokke, Alv/alver
+6: Trikk, Geit, Vekkerklokke, Bjellesau, Kirketårn, Hund, Klokketårn, Juletrepynt, Kirkeklokke
+7: Hotellresepsjon, Butikkdør, Bandbjeller, Fotlenke/ankel, Ringeklokke på bord, Leketøy, Rangle, Katteleke
+8: Messe, Klokkespill, Isbil, Fiskestang, Sykkelringeklokke, Hundesele, Kragen til katten
+9: Morrisdansere, Kalv, Fjellgeit, Glockenspiel, Kamel, Reinsdyrsele, Julegaver, Gaveinnpakning
+10: Jester, Trehjulssykkel, Dørhank, Tibetansk skål, Gamle telefoner, Bjellesko, Folkedrakter, Bjellekrans
 
 ? Nevn et ord for snø eller vintervær [jul]
 1: Snøstorm, Slaps
-2: Sludd, Puddersnø/pudder, Kramsnø
-3: Frost, Hagl, Is, Snøfall
-4: Rim, Skare, Kulde, Sprengkulde, Holke
-5: Isslag, Underkjølt regn, Fokk, Snøfokk, Tåke
-6: Rimfrost, Nysnø, Våtsnø, Grå snø, Kuldegrader, Minusgrader
-7: Kav, Føyk, Hålke, Skavl, Isvind, Vindkjøling
-8: Snørokk, Tine, Mildvær, Polarlavtrykk, Iskrystaller, Snøsåpe
-9: Sørpe, Kornsnø, Fonn, Isføre, Skaresnø, Sukkersnø
-10: Gubbefrost, Tåkefrost, Grauper, Kakeføre, Klabbføre, Silkeføre
+2: Sludd, Puddersnø/pudder, Kramsnø, Snø, Snøvær
+3: Frost, Hagl, Is, Snøfall, Kald vind, Snøbyger
+4: Rim, Skare, Kulde, Sprengkulde, Holke, Glatt føre, Glattis
+5: Isslag, Underkjølt regn, Fokk, Snøfokk, Tåke, Kram, Fokksnø, Blåis
+6: Rimfrost, Nysnø, Våtsnø, Grå snø, Kuldegrader, Minusgrader, Nordavind, Vinterstorm, Uvær, Kaldfront
+7: Kav, Føyk, Hålke, Skavl, Isvind, Vindkjøling, Snøkaos, Snøskred, Snøras
+8: Snørokk, Tine, Mildvær, Polarlavtrykk, Iskrystaller, Snøsåpe, Islag, Tynn is, Ishinne
+9: Sørpe, Kornsnø, Fonn, Isføre, Skaresnø, Sukkersnø, Kaldluft, Vintersol, Inversjon, Polarnatt
+10: Gubbefrost, Tåkefrost, Grauper, Kakeføre, Klabbføre, Silkeføre, Fjellvær, Kuldeknekk, Kuldeperiode, Hundekulde, Gradestokken
 
 ? Nevn noe man kan lage pepperkaker formet som [jul]
 1: Hjerte/hjerter, Gris/griser
 2: Pepperkakemann/mann, Stjerne/stjerner, Pepperkakehus/hus
-3: Juletre, Nisse, Hest, Reinsdyr
-4: Kirke, Engel, Sokk/julestrømpe, Snømann
-5: Elg, Bjørn, Katt, Fugl, Hund, Måne
-6: Bil, Ku, Fisk, Sopp, Sleden/slede, Vott
-7: Bokstaver/bokstav, Tall, Tog, Kringle, Dinosaur
-8: Tannhjul, Klokke, Fly, Skip/båt, Sau, Kanin
-9: Lykt, Øks, Ugle, Pinnsvin, Paraply
-10: Nordlys, Fyrtårn, Stavkirke, Troll, Vikingskip, Kart over Norge
+3: Juletre, Nisse, Hest, Reinsdyr, Bjelle, Hjerte med hull, Kule, Gave/pakke
+4: Kirke, Engel, Sokk/julestrømpe, Snømann, Lue/nisselue
+5: Elg, Bjørn, Katt, Fugl, Hund, Måne, Snøfnugg, Krone
+6: Bil, Ku, Fisk, Sopp, Sleden/slede, Vott, Ulv, Rev, Gås, And
+7: Bokstaver/bokstav, Tall, Tog, Kringle, Dinosaur, Gutt, Jente, Prinsesse, Konge, Dame
+8: Tannhjul, Klokke, Fly, Skip/båt, Sau, Kanin, Månen, Sol, Planet, Rakett
+9: Lykt, Øks, Ugle, Pinnsvin, Paraply, Lysestake, Kirkeklokke
+10: Nordlys, Fyrtårn, Stavkirke, Troll, Vikingskip, Kart over Norge, Gitar, Ski, Skøyte, Sykkel
 
 ? Nevn noe man kan kjøpe på et julemarked [jul]
 1: Gløgg, Julepynt
-2: Brente mandler/mandler, Pepperkaker, Juletre
-3: Vafler, Lys, Strikkevarer/votter/sokker, Smykker
-4: Honning, Såpe, Pølser, Keramikk, Spekepølse
-5: Julekort, Lefse, Sukkerspinn, Ost, Nisser/nissefigurer
-6: Kranser, Treleker, Ull, Lapskaus, Kakao, Karameller
-7: Kurver, Saft, Tovede ting, Lysestaker, Fudge, Marsipan
-8: Lammeskinn/saueskinn, Glasskunst, Treskåler, Krydder, Syltetøy
-9: Spikkekniver, Reinsdyrskinn, Elgpølse, Brodert duk, Bivoks
-10: Hjemmelaget gelé, Sølvsmykker, Fyrstikkesker, Luer i ull, Smultringer
+2: Brente mandler/mandler, Pepperkaker, Juletre, Julekuler, Julenisse/nisse
+3: Vafler, Lys, Strikkevarer/votter/sokker, Smykker, Sjokolade
+4: Honning, Såpe, Pølser, Keramikk, Spekepølse, Engler, Stjerner, Julestjerne
+5: Julekort, Lefse, Sukkerspinn, Ost, Nisser/nissefigurer, Bilder, Kunst, Tegninger, Postkort
+6: Kranser, Treleker, Ull, Lapskaus, Kakao, Karameller, Luer, Skjerf, Strikk
+7: Kurver, Saft, Tovede ting, Lysestaker, Fudge, Marsipan, Pepperkakehjerter, Lebkuchen, Kringle
+8: Lammeskinn/saueskinn, Glasskunst, Treskåler, Krydder, Syltetøy, Glasskuler, Treskulpturer, Lyslykter, Lanterner
+9: Spikkekniver, Reinsdyrskinn, Elgpølse, Brodert duk, Bivoks, Pinnebrød, Grillpølse, Kebab, Lapper
+10: Hjemmelaget gelé, Sølvsmykker, Fyrstikkesker, Luer i ull, Smultringer, Rakfisk, Reinsdyrpølse, Røkt laks, Juleøl, Julebrus
 
 ? Nevn noe som inneholder kanel [jul]
 1: Kanelbolle/kanelboller, Risengrynsgrøt/grøt
-2: Gløgg, Pepperkaker
-3: Eplekake, Kanelsnurr/kanelsnurrer, Kaffe
-4: Sirupssnipper, Julete, Krydderkake, Chai
-5: Skillingsboller, Eplepai, Smultringer, Fattigmann
-6: Wienerbrød, Churros, Lussekatter, Krumkaker
-7: Muslipp, Havregryn, Krydderte nøtter, Te, Karri
-8: Mole, Garam masala, Kanelsukker, Varm sjokolade
-9: Pho, Moussaka, Tagine, Ras el hanout, Baklava
-10: Tyggegummi, Kanelvann, Fireball, Kanelte, Bacon
-
-? Nevn en kjent nisse, alv eller juleskikkelse fra andre land [jul]
-1: Santa Claus/Santa, Sinterklaas/Sankt Nikolaus/Nikolaus
-2: Krampus, Ded Moroz/Väterchen Frost/Frost
-3: Befana/La Befana, Joulupukki, Tomte/tomten
-4: Christkind/Christkindl, Père Noël, Babbo Natale, Father Christmas
-5: Zwarte Piet/Svarte Peter, Snegurotsjka/Snøjomfruen, De hellige tre konger/Vismennene
-6: Jólasveinar/de islandske julesveinene, Julekatten/Jólakötturinn, Knecht Ruprecht
-7: Olentzero, Tió de Nadal/Caga Tió, Grýla, Papá Noel
-8: Mikulás, Moş Crăciun, Hoteiosho, Belsnickel
-9: Le Père Fouettard, Kolyada, Sinterklaas sin hest Amerigo/Amerigo
-10: Mari Lwyd, Hans Trapp, Perchta, Ziemassvētku vecītis, Dun Che Lao Ren
+2: Gløgg, Pepperkaker, Julegrøt
+3: Eplekake, Kanelsnurr/kanelsnurrer, Kaffe, Pepperkakedeig, Krydderkaker
+4: Sirupssnipper, Julete, Krydderkake, Chai, Eplemos, Smuldrepai, Crumble
+5: Skillingsboller, Eplepai, Smultringer, Fattigmann, Gløggkrydder, Muffins, Kaker
+6: Wienerbrød, Churros, Lussekatter, Krumkaker, Kanelis, Frokostblanding, Müsli
+7: Muslipp, Havregryn, Krydderte nøtter, Te, Karri, Speculaas, Lebkuchen, Snickerdoodles, Cinnamon rolls
+8: Mole, Garam masala, Kanelsukker, Varm sjokolade, Kaffe med kanel, Kanelkaffe, Latte
+9: Pho, Moussaka, Tagine, Ras el hanout, Baklava, Butter chicken, Tikka masala, Biryani
+10: Tyggegummi, Kanelvann, Fireball, Kanelte, Bacon, Kanelpinner, Kanelolje, Røkelse, Potpurri, Duftlys
 
 ? Nevn noe man kan flette, klippe eller brette til jul [jul]
 1: Julekurver/julekurv, Stjerner/stjerne
 2: Englelenker/papirlenker/lenker, Snøfnugg/snøkrystaller
-3: Girlander, Hjerter, Julekort, Englene/engel
-4: Nisser, Papirstjerner, Kremmerhus, Juletrepynt
-5: Fröbelstjerne, Origami, Halmstjerne/halmpynt, Bokmerker
-6: Servietter, Glanspapir-ting, Lykter, Sløyfer, Kranser
-7: Julenek, Gavelapper/gavemerker, Papirkuler, Juleduk
-8: Halmbukk/julebukk, Granbarkrans, Papirtrær, Rosetter
-9: Vindusbilder, Silhuetter, Papirreinsdyr, Hekleting
-10: Pepperkakemaler, Lyslenker, Bordkort, Origamitraner
+3: Girlander, Hjerter, Julekort, Englene/engel, Kurver, Julehjerter
+4: Nisser, Papirstjerner, Kremmerhus, Juletrepynt, Papirsnøfnugg, Papirengler
+5: Fröbelstjerne, Origami, Halmstjerne/halmpynt, Bokmerker, Hjerter av glanspapir, Papirkurver, Pepperkakehus av papp
+6: Servietter, Lykter, Sløyfer, Kranser, Julestrømper, Juletrær av papir, Gavebånd, Papirfly, Origamistjerner
+7: Julenek, Gavelapper/gavemerker, Papirkuler, Juleduk, Halmnisser, Halmhjerter, Halmkors, Kranser av bar, Kranser av mose
+8: Halmbukk/julebukk, Granbarkrans, Papirtrær, Rosetter, Papirnisser, Papirlykter, Kort med utklipp, Vindusstjerne
+9: Vindusbilder, Silhuetter, Papirreinsdyr, Hekleting, Hjertekurver, Flettede hjerter, Flettede kurver, Juletrepynt av filt, Kongledyr
+10: Pepperkakemaler, Lyslenker, Bordkort, Origamitraner, Papirblomster, Vifter, Lyskroner, Lysholder av papir, Gaveesker, Bokstjerne
 
 ? Nevn et motiv på et julekort [jul]
 1: Nisse/nissen, Juletre
-2: Snø, Stjerne, Engel
-3: Reinsdyr, Snømann, Kirke, Julekrybbe/krybbe
-4: Gaver/pakker, Hus i snø, Lys, Dompap/fugl
-5: Rødstrupe, Julekuler, Hjerte, Familiebilde, Kongler
-6: Sleden, Barn som aker, Stall, Hest, Gran i skog, Katt
-7: De tre vise menn, Nordlys, Kristtorn, Mistelten, Hund med nisselue
-8: Rev i snø, Måne, Bjeller, Teppe og peis, Lykt
-9: Hare, Gårdstun, Stavkirke, Gammeldags postkort, Julenek
-10: Isbjørn, Elg, Pingvin, Fyrtårn, Kart over Nordpolen
+2: Snø, Stjerne, Engel, Julenissen, Juletreet, Snøfnugg
+3: Reinsdyr, Snømann, Kirke, Julekrybbe/krybbe, Englene, Stjernen, Betlehem
+4: Gaver/pakker, Hus i snø, Lys, Dompap/fugl, Jesusbarnet, Maria og Josef, Krybben
+5: Rødstrupe, Julekuler, Hjerte, Familiebilde, Kongler, Nissemor, Nisser, Snølandskap
+6: Sleden, Barn som aker, Stall, Hest, Gran i skog, Katt, Lys i vinduet, Hjerter
+7: De tre vise menn, Nordlys, Kristtorn, Mistelten, Hund med nisselue, Ekorn, Fugler, Meis, Kjøttmeis
+8: Rev i snø, Måne, Bjeller, Teppe og peis, Lykt, Hus med snø på taket, Låve, Gård
+9: Hare, Gårdstun, Stavkirke, Gammeldags postkort, Julenek, Barn i snøen, Skiløpere, Aking
+10: Isbjørn, Elg, Pingvin, Fyrtårn, Kart over Nordpolen, Juletrær i skog, Fjell, Nordlys over fjell, Fjord
