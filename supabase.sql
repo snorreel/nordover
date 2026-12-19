@@ -77,3 +77,6 @@ create policy "alle kan lese"      on public.dueller for select to anon using (t
 create policy "alle kan legge til" on public.dueller for insert to anon with check (true);
 create policy "alle kan oppdatere" on public.dueller for update to anon using (true) with check (true);
 create policy "alle kan fjerne"    on public.dueller for delete to anon using (true);
+
+-- Last skjemaet på nytt i API-et, så nye kolonner virker med en gang
+notify pgrst, 'reload schema';

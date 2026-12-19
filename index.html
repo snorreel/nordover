@@ -28,6 +28,7 @@ textarea{resize:vertical;line-height:1.4}
 
 .kort::before{content:"";position:absolute;inset:-11px 0 auto;height:15px;background:radial-gradient(ellipse 17px 12px at 50% 100%,#fff 97%,#0000) center bottom/26px 15px round no-repeat}
 #logo{position:relative;display:flex;font-size:clamp(3.6rem,17vw,7rem);font-weight:900;line-height:1;letter-spacing:-.03em;color:#fff;margin-bottom:.42em;-webkit-text-stroke:.14em var(--blekk);paint-order:stroke fill}
+@media(max-width:700px){#logo{margin-top:.3em}}
 #logo span{transform:translateY(calc(var(--i)*.055em)) rotate(calc(var(--i)*1deg))}
 #logo .lue{position:absolute;left:-.2em;top:-.36em;width:.82em;transform:rotate(-14deg);-webkit-text-stroke:0;z-index:1}
 .ingress{background:var(--blekk);color:#fff;border-radius:18px;padding:.6em 1.1em;text-align:center;font-weight:600;max-width:27rem;text-wrap:balance}
@@ -60,6 +61,14 @@ textarea{resize:vertical;line-height:1.4}
 @keyframes rampe{0%{transform:translate(60%,50%) rotate(40deg) scale(.4);opacity:0}12%{transform:rotate(-8deg) scale(1.08);opacity:1}18%,84%{transform:none;opacity:1}100%{transform:translate(50%,70%) rotate(30deg) scale(.5);opacity:0}}
 .svarkort .hoved{margin-top:.4rem}
 
+/* Kartet over reisen */
+.kart{margin:0;width:100%;display:grid;gap:.3rem}
+.kart svg{display:block;width:min(100%,calc(22vh*2.44));margin-inline:auto;height:auto;border-radius:16px;background:linear-gradient(#cfe4f3,#a9cfe9)}
+.kart figcaption{font-weight:700;color:var(--svak);font-size:.95rem;text-align:center}
+.kart .st{fill:#fff;stroke:var(--blekk);stroke-width:2}.kart .st.forbi{fill:var(--gul)}
+.kart text{font:800 12px var(--f);fill:var(--blekk);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;opacity:0}
+.kart text.her,.kart text.neste,.kart text.pol{opacity:1}.kart text.neste,.kart text.pol{font-weight:700;fill:var(--svak)}
+#slutt .kart text{font-size:11px}#slutt .kart figcaption{display:none}
 #slutt{display:grid;gap:.9rem;margin-block:auto}
 #slutt .stort{font-size:clamp(2.3rem,9vw,3.6rem);font-weight:900;line-height:1}
 #slutt .svar{list-style:none;margin:0;padding:0}
@@ -212,6 +221,8 @@ const KONFIG = {
     ettDyr: "Ett nytt reinsdyr",
     ingenDyr: "Ingen nye reinsdyr",
     framme: "Dere er framme ved {sted}!",
+    kartNeste: "{antall} reinsdyr til {sted}",
+    kartEtt: "Ett reinsdyr til {sted}",
     videre: "Videre",
     tilSlutt: "Se hvor langt dere kom",
     sluttTittel: "Så langt nord kom dere",
@@ -2024,7 +2035,7 @@ function himmel(gy,t,s,p){
   const g=c.createLinearGradient(0,0,0,gy),n=mjuk(0,8,p);g.addColorStop(0,"#0b1643");g.addColorStop(.5,n>.5?"#1d3a7e":"#2c4590");g.addColorStop(.85,`rgb(${166-110*n|0},${127-10*n|0},${174-10*n|0})`);g.addColorStop(1,`rgb(${255-130*n|0},${192-10*n|0},${154+40*n|0})`);c.fillStyle=g;c.fillRect(0,0,W,H);
   for(let i=0;i<80;i++){const Y=hash(i+9)*gy*.85;O(((hash(i)*W-p*20*s)%W+W)%W,Y,(.8+hash(i+70)*1.4)*Math.max(.8,s),`rgba(255,255,255,${.35+.6*(.5+.5*Math.sin(t*1.5+i*3))})`)}
   for(let k=0;k<3;k++){const h=gy-(260+k*95)*s-n*40*s;for(let x=0;x<W;x+=6){const X=x+p*60*s,yy=h+Math.sin(X*.005/s+t*.25+k*2)*46*s+Math.sin(X*.013/s-t*.2+k)*16*s,l=(120+50*Math.sin(X*.021/s+t*.6+k*3)+n*90)*s,a=(.13+.27*n)*(.55+.45*Math.sin(X*.008/s+t*.3+k*1.5)),q=c.createLinearGradient(0,yy-l,0,yy);q.addColorStop(0,"rgba(150,90,255,0)");q.addColorStop(.55,`rgba(90,220,200,${a*.7})`);q.addColorStop(.84,`rgba(130,255,190,${a})`);q.addColorStop(1,"rgba(130,255,190,0)");c.fillStyle=q;c.fillRect(x,yy-l,6,l)}}
-  const mx=W*.84,my=Math.min(gy-330*s,H*.3);O(mx,my,50*s,"#fff6d022");O(mx,my,34*s,"#fff3cf");O(mx-9*s,my-8*s,6*s,"#ead9a8");O(mx+10*s,my+8*s,8*s,"#ead9a8")}
+  const smal=W<700&&H>W,mx=W*(smal?.8:.84),my=smal?Math.max(H*.36,($(".ingress")?.getBoundingClientRect().bottom||0)+52*Math.max(s,.7)):Math.min(gy-330*s,H*.3);O(mx,my,50*s,"#fff6d022");O(mx,my,34*s,"#fff3cf");O(mx-9*s,my-8*s,6*s,"#ead9a8");O(mx+10*s,my+8*s,8*s,"#ead9a8")}
 function aas(gy,s,x0,par,h,f,sk,tre=0){ // en fjellrekke som ruller med egen fart
   const o=x0*par,d=70*s;c.beginPath();c.moveTo(0,H);const a=Math.floor(o/d)-1,b=Math.ceil((o+W)/d)+1,yy=i=>gy-h*s*(.25+.75*hash(i*3+sk)*(i%2?1:.55));for(let i=a;i<=b;i++)c.lineTo(i*d-o,yy(i));c.lineTo(W,H);c.fillStyle=f;c.fill();
   if(tre>0)for(let i=a*3;i<=b*3;i++){if(hash(i+sk*7)>tre)continue;const X=i*d/3-o,j=Math.floor(i/3),u=(i/3)-j,Y=yy(j)*(1-u)+yy(j+1)*u;GRAN2(X,Y+6*s,s*(.34+.2*hash(i+4)))}}
@@ -2130,6 +2141,28 @@ function videre(){if(!S.ferdig||S.duell&&!duellKan())return;S.nr++;S.ferdig=fals
   vis();app.scrollTop=0;$("#svar")?.focus()}
 const knapper='<button class="rund" data-a="meny" aria-label="Meny">⋯</button>';
 const steg=()=>`<ol id="steg" aria-label="Spørsmål ${Math.min(S.nr+1,S.ids.length)} av ${S.ids.length}">${S.ids.map((_,i)=>{const r=S.res[i];return`<li class="${r?r.rein?"ok":"bom":i===S.nr?"na":""}">${r?r.rein:""}</li>`}).join("")}</ol>`;
+// Kartet: en snirklete rute fra Drøbak til Nordpolen. Sleden flytter seg fra «fra» til «til» reinsdyr
+const KVEI="M26 134C64 136 74 108 112 110S160 124 192 100S236 66 272 76S326 72 344 34";
+function kart(fra,til){const her=stoppet(til),nest=REIS[REIS.indexOf(her)+1],ig=nest?nest.rein-til:0,F=FARGE[spiller()?.farge]||FARGE[0];
+  return`<figure class="kart" data-fra="${fra}" data-til="${til}"><svg viewBox="0 0 380 156" role="img" aria-label="Kart: dere er ved ${esc(her.navn)}${nest?`, neste stopp er ${esc(nest.navn)}`:""}">
+  <g fill="none" stroke-linecap="round" opacity=".55" stroke="#fff" stroke-width="1.6"><path d="M40 40q6-4 12 0t12 0M300 128q6-4 12 0t12 0M150 34q6-4 12 0t12 0"/></g>
+  <g font-weight="900" text-anchor="middle"><path d="M22 34l8-20 8 20-8-5z" fill="var(--blekk)"/><text x="30" y="48" style="opacity:1;font-size:11px">N</text></g>
+  <path d="${KVEI}" fill="none" stroke="#9fbfd6" stroke-width="34" stroke-linecap="round"/><path d="${KVEI}" fill="none" stroke="#f4f9fc" stroke-width="30" stroke-linecap="round"/>
+  <path d="${KVEI}" fill="none" stroke="#8ba0b1" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+  <path class="spor" d="${KVEI}" pathLength="100" fill="none" stroke="var(--oransje)" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100"/>
+  <g class="stopp">${REIS.map((r,i)=>`<circle class="st" r="${i===REIS.length-1?0:5}"/><text class="${r===her?"her":r===nest?"neste":""}${i===REIS.length-1?" pol":""}" text-anchor="middle">${esc(r.navn)}</text>`).join("")}</g>
+  <g transform="translate(344 34)"><path d="M0 0V-26" stroke="var(--blekk)" stroke-width="4" stroke-linecap="round"/><path d="M0 0V-26" stroke="#fff" stroke-width="2.4" stroke-dasharray="3 3"/><path d="M0-34l2.4 5 5.4.6-4 3.7 1 5.3-4.8-2.6-4.8 2.6 1-5.3-4-3.7 5.4-.6z" fill="var(--gul)" stroke="var(--blekk)" stroke-width="1.5" stroke-linejoin="round"/></g>
+  <g class="slede"><circle r="12" fill="${F[0]}" stroke="#fff" stroke-width="3"/><svg x="-8" y="-8" width="16" height="16" style="color:#fff"><use href="#rein"/></svg></g></svg>
+  <figcaption>${nest?ig>1?T("kartNeste",{antall:ig,sted:nest.navn}):T("kartEtt",{sted:nest.navn}):T("sluttPol")}</figcaption></figure>`}
+function kartGo(){const k=$("#app .kart");if(!k)return;const v=k.querySelector(".spor"),L=v.getTotalLength(),n=REIS.length-1,pt=f=>v.getPointAtLength(L*Math.min(1,Math.max(0,f))),
+  fra=plass(+k.dataset.fra)/n,til=plass(+k.dataset.til)/n,st=k.querySelectorAll(".st"),tx=k.querySelectorAll(".stopp text"),sl=k.querySelector(".slede");
+  REIS.forEach((r,i)=>{const p=pt(i/n);st[i].setAttribute("cx",p.x);st[i].setAttribute("cy",p.y);st[i].classList.toggle("forbi",+k.dataset.til>=r.rein);
+    const t=tx[i];if(i===n){t.setAttribute("x",p.x-14);t.setAttribute("y",p.y-12);t.setAttribute("text-anchor","end");return}
+    t.setAttribute("x",Math.min(330,Math.max(44,p.x)));t.setAttribute("y",t.classList.contains("her")?(p.y+31<=152?p.y+31:p.y-21):p.y-14)});
+  const h=k.querySelector("text.her"),ne=k.querySelector("text.neste");if(h&&ne&&+h.getAttribute("y")<+ne.getAttribute("y")+20&&Math.abs(h.getAttribute("x")-ne.getAttribute("x"))<90)ne.setAttribute("y",+ne.getAttribute("y")+40);
+  const sett=f=>{const p=pt(f);sl.setAttribute("transform",`translate(${p.x} ${p.y})`);v.setAttribute("stroke-dasharray",`${f*100} 100`)};
+  if(rolig.matches||fra===til)return sett(til);sett(fra);const t0=performance.now()+350,d=1400;
+  const steg=t=>{if(!sl.isConnected)return;const x=Math.min(1,Math.max(0,(t-t0)/d)),e=x<.5?2*x*x:1-(-2*x+2)**2/2;sett(fra+(til-fra)*e);if(x<1)requestAnimationFrame(steg)};requestAnimationFrame(steg)}
 const VIS={
 start(){const s=stat(),d=s.runde===rundeNr();
   app.innerHTML=`<div class="topp">${knapper}<button class="rund" data-a="hjelp" aria-label="${T("hjelpTittel")}">?</button></div>
@@ -2138,17 +2171,17 @@ start(){const s=stat(),d=s.runde===rundeNr();
   <div class="bunn"><button class="hoved" data-a="start">${d?T("startNytt"):T("start")}</button><div class="to2"><button data-a="lag">${spiller()?av(spiller())+`<span>${esc(spiller().navn)}</span>`:"Velg spiller"}</button><button data-a="toppliste">${T("toppliste")}</button></div>${duellKilde()?'<button class="duellknapp" data-a="duell">Spill mot en venn</button>':""}<p class="lapp">${d?`${T("dagens",{rein:s.dagens})}${s.rad>1?` · ${s.rad} dager på rad`:""}<br>`:""}${T("nyeSporsmal",{kl:nesteKl()})}</p></div>`},
 spill(){const q=spm(),r=S.ferdig?S.res.at(-1):null;
   app.innerHTML=`<div class="topp">${knapper}${steg()}<output id="spann" aria-label="Reinsdyr i spannet"><span id="antall">${flokk.length||1}</span>${RI}</output></div>`+(r?
-  `<section class="kort svarkort" aria-live="polite"><p>${esc(r.tekst)}</p><h2>${r.navn?esc(r.navn):T(r.grunn)}</h2>${r.rettet?`<p class="note">${T("mente",{svar:r.navn})}</p>`:""}${r.n<0?"":`<span class="merke n${r.n+1}">${esc(I.nivaer[r.n].navn)}</span>`}<p class="pluss" style="font-size:1.6rem">${r.rein>1?T("nyeDyr",{antall:r.rein}):r.rein?T("ettDyr"):T("ingenDyr")}</p>${r.rein?`<div class="dyr" aria-hidden="true">${Array.from({length:r.rein},(_,i)=>RI.replace('class="ri"',`class="ri" style="--i:${i}"`)).join("")}</div>`:""}${r.framme?`<p><b>${T("framme",{sted:r.framme})}</b></p>`:""}<button class="hoved" id="videre" data-a="videre">${S.nr+1<S.ids.length?T("videre"):T("tilSlutt")}</button></section>`:
+  `<section class="kort svarkort" aria-live="polite"><p>${esc(r.tekst)}</p><h2>${r.navn?esc(r.navn):T(r.grunn)}</h2>${r.rettet?`<p class="note">${T("mente",{svar:r.navn})}</p>`:""}${r.n<0?"":`<span class="merke n${r.n+1}">${esc(I.nivaer[r.n].navn)}</span>`}<p class="pluss" style="font-size:1.6rem">${r.rein>1?T("nyeDyr",{antall:r.rein}):r.rein?T("ettDyr"):T("ingenDyr")}</p>${r.rein?`<div class="dyr" aria-hidden="true">${Array.from({length:r.rein},(_,i)=>RI.replace('class="ri"',`class="ri" style="--i:${i}"`)).join("")}</div>`:""}${r.framme?`<p><b>${T("framme",{sted:r.framme})}</b></p>`:""}${kart(sum()-r.rein,sum())}<button class="hoved" id="videre" data-a="videre">${S.nr+1<S.ids.length?T("videre"):T("tilSlutt")}</button></section>`:
   `<section class="kort"><h2 class="spm">${esc(q.tekst)}</h2><div id="luft" role="timer" aria-label="Tid igjen">${"<i></i>".repeat(Math.min(30,I.regler.sekunder))}</div>
    <form id="skjema" autocomplete="off"><input id="svar" aria-label="${T("felt")}" placeholder="${T("felt")}" value="${esc(S.svar)}" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="80"><button class="hoved">${T("svar")}</button></form>
    <div class="under"><p id="melding" role="status">${melding}</p><button data-a="hopp">${T("hoppOver")}</button></div></section>`);if(!r)luft()},
 slutt(){if(S.duell)return duellSlutt();const m=sum(),her=stoppet(m),nest=REIS[REIS.indexOf(her)+1];
   app.innerHTML=`<div class="topp">${knapper}<output id="spann" aria-label="Reinsdyr i spannet"><span id="antall">${m+1}</span>${RI}</output></div>
-  <section class="kort" id="slutt"><div><h2>${T("sluttTittel")}${spiller()?", "+esc(spiller().navn):""}</h2><p class="stort">${esc(her.navn)}</p><p>${nest?T(m?"sluttTekst":"sluttEn",{antall:m+1,neste:nest.navn}):T("sluttPol")}</p></div>
+  <section class="kort" id="slutt"><div><h2>${T("sluttTittel")}${spiller()?", "+esc(spiller().navn):""}</h2><p class="stort">${esc(her.navn)}</p><p>${nest?T(m?"sluttTekst":"sluttEn",{antall:m+1,neste:nest.navn}):T("sluttPol")}</p></div>${kart(0,m)}
   <ol class="svar">${S.res.map(r=>`<li><span>${esc(r.tekst)}</span><b>${r.navn?esc(r.navn):T("ingenSvar")}</b><span class="m" style="color:inherit">${r.rein?"+"+r.rein:0} ${RI}</span></li>`).join("")}</ol>
   <div class="rad"><button class="hoved" data-a="start">${T("startNytt")}</button><button data-a="nesteSp">${T("nesteSpiller")}</button><button data-a="kopierRes">${T("kopier")}</button></div>
   <div><div class="topp" style="margin-bottom:.5rem"><h2>${T("toppliste")} i dag</h2><button data-a="toppliste">Se hele</button></div><div id="mini">${liste("dag",5)}</div></div></section>`}};
-app.className="";const vis=()=>{app.className=S.skjerm;VIS[S.skjerm]();if(S.duell&&S.skjerm==="spill")duellPynt();kb=$("#app .kort")?.getBoundingClientRect().bottom||0};
+app.className="";const vis=()=>{app.className=S.skjerm;VIS[S.skjerm]();kartGo();if(S.duell&&S.skjerm==="spill")duellPynt();kb=$("#app .kort")?.getBoundingClientRect().bottom||0};
 function luft(){const l=$("#luft");if(!l)return;const n=l.children.length,igjen=Math.ceil(Math.max(0,S.igjen)/(S.duell?.sek||I.regler.sekunder)*n);[...l.children].forEach((b,i)=>b.classList.toggle("ute",i>=igjen));l.classList.toggle("snart",S.igjen<=5)}
 let sist=performance.now();
 setInterval(()=>{const n=performance.now(),d=(n-sist)/1000;sist=n;if(S.skjerm!=="spill"||S.ferdig)return;
