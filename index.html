@@ -28,6 +28,7 @@ textarea{resize:vertical;line-height:1.4}
 
 .kort::before{content:"";position:absolute;inset:-11px 0 auto;height:15px;background:radial-gradient(ellipse 17px 12px at 50% 100%,#fff 97%,#0000) center bottom/26px 15px round no-repeat}
 #logo{position:relative;display:flex;font-size:clamp(3.6rem,17vw,7rem);font-weight:900;line-height:1;letter-spacing:-.03em;color:#fff;margin-bottom:.42em;-webkit-text-stroke:.14em var(--blekk);paint-order:stroke fill}
+@media(max-width:700px){#logo{margin-top:.3em}}
 #logo span{transform:translateY(calc(var(--i)*.055em)) rotate(calc(var(--i)*1deg))}
 #logo .lue{position:absolute;left:-.2em;top:-.36em;width:.82em;transform:rotate(-14deg);-webkit-text-stroke:0;z-index:1}
 .ingress{background:var(--blekk);color:#fff;border-radius:18px;padding:.6em 1.1em;text-align:center;font-weight:600;max-width:27rem;text-wrap:balance}
@@ -2021,7 +2022,7 @@ function himmel(gy,t,s,p){
   const g=c.createLinearGradient(0,0,0,gy),n=mjuk(0,8,p);g.addColorStop(0,"#0b1643");g.addColorStop(.5,n>.5?"#1d3a7e":"#2c4590");g.addColorStop(.85,`rgb(${166-110*n|0},${127-10*n|0},${174-10*n|0})`);g.addColorStop(1,`rgb(${255-130*n|0},${192-10*n|0},${154+40*n|0})`);c.fillStyle=g;c.fillRect(0,0,W,H);
   for(let i=0;i<80;i++){const Y=hash(i+9)*gy*.85;O(((hash(i)*W-p*20*s)%W+W)%W,Y,(.8+hash(i+70)*1.4)*Math.max(.8,s),`rgba(255,255,255,${.35+.6*(.5+.5*Math.sin(t*1.5+i*3))})`)}
   for(let k=0;k<3;k++){const h=gy-(260+k*95)*s-n*40*s;for(let x=0;x<W;x+=6){const X=x+p*60*s,yy=h+Math.sin(X*.005/s+t*.25+k*2)*46*s+Math.sin(X*.013/s-t*.2+k)*16*s,l=(120+50*Math.sin(X*.021/s+t*.6+k*3)+n*90)*s,a=(.13+.27*n)*(.55+.45*Math.sin(X*.008/s+t*.3+k*1.5)),q=c.createLinearGradient(0,yy-l,0,yy);q.addColorStop(0,"rgba(150,90,255,0)");q.addColorStop(.55,`rgba(90,220,200,${a*.7})`);q.addColorStop(.84,`rgba(130,255,190,${a})`);q.addColorStop(1,"rgba(130,255,190,0)");c.fillStyle=q;c.fillRect(x,yy-l,6,l)}}
-  const mx=W*.84,my=Math.min(gy-330*s,H*.3);O(mx,my,50*s,"#fff6d022");O(mx,my,34*s,"#fff3cf");O(mx-9*s,my-8*s,6*s,"#ead9a8");O(mx+10*s,my+8*s,8*s,"#ead9a8")}
+  const smal=W<700&&H>W,mx=W*(smal?.8:.84),my=smal?Math.max(H*.36,($(".ingress")?.getBoundingClientRect().bottom||0)+52*Math.max(s,.7)):Math.min(gy-330*s,H*.3);O(mx,my,50*s,"#fff6d022");O(mx,my,34*s,"#fff3cf");O(mx-9*s,my-8*s,6*s,"#ead9a8");O(mx+10*s,my+8*s,8*s,"#ead9a8")}
 function aas(gy,s,x0,par,h,f,sk,tre=0){ // en fjellrekke som ruller med egen fart
   const o=x0*par,d=70*s;c.beginPath();c.moveTo(0,H);const a=Math.floor(o/d)-1,b=Math.ceil((o+W)/d)+1,yy=i=>gy-h*s*(.25+.75*hash(i*3+sk)*(i%2?1:.55));for(let i=a;i<=b;i++)c.lineTo(i*d-o,yy(i));c.lineTo(W,H);c.fillStyle=f;c.fill();
   if(tre>0)for(let i=a*3;i<=b*3;i++){if(hash(i+sk*7)>tre)continue;const X=i*d/3-o,j=Math.floor(i/3),u=(i/3)-j,Y=yy(j)*(1-u)+yy(j+1)*u;GRAN2(X,Y+6*s,s*(.34+.2*hash(i+4)))}}
