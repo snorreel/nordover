@@ -88,6 +88,7 @@ dialog{border:0;padding:0;background:#fff;color:var(--blekk);border-radius:22px}
 .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex:none;font-size:1.05rem}
 .valg{display:flex;gap:8px}.valg>button:first-child{flex:1;display:flex;align-items:center;gap:12px;border-radius:14px;text-align:left;padding:.4em .8em;overflow-wrap:anywhere}.valg .meg{outline:3px solid var(--oransje);outline-offset:-3px}
 .valg .fjern{width:46px;padding:0;background:none;font-size:1.1rem}
+.valg>div{flex:1;display:flex;align-items:center;gap:12px;border-radius:14px;padding:.4em .8em;background:#e6eef4;font-weight:700;overflow-wrap:anywhere}#lag .rad .fjern{background:none;color:var(--svak);text-decoration:underline;padding-inline:.2em}
 #nyspiller{display:grid;gap:10px;border-top:2px solid var(--linje);padding-top:.9rem}#nyspiller label{display:grid;gap:4px;font-weight:700}
 .farger{display:flex;gap:6px;flex-wrap:wrap;border:0;padding:0;margin:0}.farger legend{font-weight:700;padding:0 0 4px}.farger input{appearance:none;width:44px;min-height:44px;border-radius:50%;border:4px solid #fff;padding:0;background:var(--c);cursor:pointer;box-shadow:0 0 0 2px #8ba0b1}.farger input:checked{box-shadow:0 0 0 4px var(--blekk)}
 .tabell{list-style:none;margin:0;padding:0;display:grid;gap:5px}.tabell li{display:grid;grid-template-columns:1.8em 38px minmax(0,1fr) auto;gap:10px;align-items:center;padding:.4rem .8rem;border-radius:14px;background:#eef3f7;font-weight:700}.tabell li.meg{background:#ffe3e0}.tabell li.p1{background:var(--gul)}.tabell li span:nth-child(3){overflow-wrap:anywhere;line-height:1.2}.tabell li b{font-variant-numeric:tabular-nums;font-size:1.1rem}.tabell li>:first-child{text-align:center;font-weight:900;font-size:1.15rem}
@@ -232,7 +233,8 @@ const KONFIG = {
     kopier: "Kopier resultatet",
     toppliste: "Toppliste",
     hvem: "Hvem skal kjøre sleden?",
-    nesteSpiller: "Neste spiller",
+    egenSpiller: "Spilleren deres",
+    enSpiller: "Hver person kan bare lage én spiller.",
     tomListe: "Ingen har kjørt ennå. Bli den første!"
   },
 
@@ -2112,11 +2114,17 @@ function liste(k,maks=100){const r=Object.entries(SP).map(([id,p])=>({id,p,v:ver
   const ut=r.slice(0,maks),jeg=r.find(x=>x.id===meg);if(jeg&&!ut.includes(jeg))ut.push(jeg);return`<ol class="tabell">${ut.map(x=>`<li class="${x.plass===1?"p1":""} ${x.id===meg?"meg":""}"><span>${x.plass}</span>${av(x.p)}<span>${esc(x.p.navn)}${x.p.sist>=dagNr()-1&&x.p.rad>1?`<br><small>${x.p.rad} dager på rad</small>`:""}</span><b>${x.v} ${RI}</b></li>`).join("")}</ol>`}
 function tegnTopp(){$("#topp").innerHTML=`<div><div class="topp"><h2>${T("toppliste")}</h2><button class="rund" data-a="lukk" aria-label="Lukk" style="background:#e6eef4">✕</button></div><div class="bryter">${[["dag","Denne runden"],["best","Rekord"],["sum","Totalt"]].map(([k,n])=>`<button data-a="tl" data-v="${k}" aria-pressed="${tl===k}">${n}</button>`).join("")}</div>${liste(tl)}<p class="note">${{dag:`Reinsdyr i spannet på rundens tur, der alle får de samme spørsmålene. ${T("nyeSporsmal",{kl:nesteKl()})}.`,best:"Det største spannet hver spiller har hatt.",sum:"Alle reinsdyrene hver spiller har samlet."}[tl]} ${deling==="delt"?"Lista deles med alle som har tilgang til siden.":deling==="lese"?"Dere ser den delte lista, men resultatene deres lagres bare her. Be eieren av siden om redigeringstilgang.":"Lista ligger bare på denne enheten."}</p></div>`}
 let startEtter=false;
-function tegnLag(){const l=Object.entries(SP).sort((a,b)=>a[1].navn.localeCompare(b[1].navn,"nb")),brukt=l.map(x=>x[1].farge),ledig=Math.max(0,FARGE.findIndex((_,i)=>!brukt.includes(i)));
-  $("#lag").innerHTML=`<div><div class="topp"><h2>${T("hvem")}</h2><button class="rund" data-a="lukk" aria-label="Lukk" style="background:#e6eef4">✕</button></div>${l.map(([id,p])=>`<div class="valg"><button data-a="velgSp" data-v="${esc(id)}" class="${id===meg?"meg":""}">${av(p)}<span>${esc(p.navn)}<br><small class="note">${p.runde===rundeNr()?`${p.dagens} reinsdyr denne runden`:"Har ikke kjørt denne runden"}</small></span></button><button class="fjern" data-a="slettSp" data-v="${esc(id)}" aria-label="Fjern ${esc(p.navn)}">✕</button></div>`).join("")}
-  <form id="nyspiller" autocomplete="off"><label>Ny spiller eller nytt lag<input id="spnavn" maxlength="24" placeholder="Navn"></label><fieldset class="farger"><legend>Farge på sleden</legend>${FARGE.map((f,i)=>`<input type="radio" name="farge" value="${i}" style="--c:${f[0]}" aria-label="${f[3]}" ${i===ledig?"checked":""}>`).join("")}</fieldset><button class="hoved">Legg til</button></form></div>`}
-function visLag(s){startEtter=s===true?"start":s||false;tegnLag();$("#lag").showModal();if(!Object.keys(SP).length)$("#spnavn").focus()}
-function velgSp(id){if(!SP[id])return;meg=id;lagreSp();lukk();if(startEtter)return startEtter==="duell"?visDuell():start();if(S.skjerm!=="spill"){S={...S,skjerm:"start",ids:[],res:[],nr:0,ferdig:false};reis(0,1600)}vis()}
+// Hver person (enhet) har én spiller. Finnes den, kan navn og farge endres. Ellers lages en ny
+function tegnLag(){const p=spiller(),brukt=Object.values(SP).map(x=>x.farge),f=p?p.farge:Math.max(0,FARGE.findIndex((_,i)=>!brukt.includes(i)));
+  $("#lag").innerHTML=`<div><div class="topp"><h2>${p?T("egenSpiller"):T("hvem")}</h2><button class="rund" data-a="lukk" aria-label="Lukk" style="background:#e6eef4">✕</button></div>
+  ${p?`<div class="valg"><div class="meg">${av(p)}<span>${esc(p.navn)}<br><small class="note">${p.runde===rundeNr()?`${p.dagens} reinsdyr denne runden`:"Har ikke kjørt denne runden"}</small></span></div></div>`:""}
+  <form id="nyspiller" autocomplete="off"><label>${p?"Navn":"Navnet deres"}<input id="spnavn" maxlength="24" placeholder="Navn" value="${p?esc(p.navn):""}"></label><fieldset class="farger"><legend>Farge på sleden</legend>${FARGE.map((x,i)=>`<input type="radio" name="farge" value="${i}" style="--c:${x[0]}" aria-label="${x[3]}" ${i===f?"checked":""}>`).join("")}</fieldset><p id="lagfeil" class="feil" role="alert"></p><button class="hoved">${p?"Lagre":"Lag spiller"}</button></form>
+  <p class="note">${T("enSpiller")}${p?' Vil dere begynne på nytt, kan dere slette spilleren. Da forsvinner den fra topplista.':""}</p>${p?`<div class="rad"><button class="fjern" data-a="slettSp" data-v="${esc(meg)}">Slett spilleren</button></div>`:""}</div>`}
+function visLag(s){startEtter=s===true?"start":s||false;tegnLag();$("#lag").showModal();if(!spiller())$("#spnavn").focus()}
+function lagreLag(navn,farge){const ny=!spiller(),n=navn.toLocaleLowerCase("nb");
+  if(Object.entries(SP).some(([id,x])=>id!==meg&&x.navn.toLocaleLowerCase("nb")===n)){$("#lagfeil").textContent="Det navnet er tatt. Velg et annet.";return $("#spnavn").focus()}
+  if(ny){meg="p"+Math.random().toString(36).slice(2,12);SP[meg]=rensSp({ver:3,navn,farge})}else{SP[meg].navn=navn;SP[meg].farge=farge}
+  endret(meg);lukk();if(ny&&startEtter)return startEtter==="duell"?visDuell():start();if(S.skjerm!=="spill")vis()}
 function start(){if(!spiller())return visLag(true);if(!les("hjelpSett")&&!hjelpSett)return visHjelp(true);
   const runde=rundeNr(),dagens=stat().runde!==runde,ids=dagens?rundensIds(runde):nyeIds();if(!ids.length)return toast("Legg til minst ett spørsmål under «Rediger»");
   skriv("brukt",(les("brukt")||[]).filter(i=>!ids.includes(i)).concat(ids));
@@ -2168,7 +2176,7 @@ start(){const s=stat(),d=s.runde===rundeNr();
   app.innerHTML=`<div class="topp">${knapper}<button class="rund" data-a="hjelp" aria-label="${T("hjelpTittel")}">?</button></div>
   <h1 id="logo" aria-label="${T("tittel")}">${[...I.tekster.tittel].map((b,i)=>`<span aria-hidden="true" style="--i:${i}">${b===" "?"&nbsp;":esc(b)}</span>`).join("")}<svg class="lue" viewBox="-30 -46 72 56" aria-hidden="true"><g stroke="#0a2540" stroke-width="3" stroke-linejoin="round"><path fill="#d3222f" d="M-21 0C-18 -26 -6 -40 10 -42C24 -42 34 -30 36 -14L26 -12C22 -20 20 -22 17 -21L21 0Z"/><circle cx="31" cy="-10" r="8" fill="#fff"/><path fill="#fff" d="M-24 -6H24C30 -6 30 7 24 7H-24C-30 7 -30 -6 -24 -6Z"/></g></svg></h1>
   <p class="ingress"><b>${T("ingressPerle")}</b><br>${T("ingress")}</p>
-  <div class="bunn"><button class="hoved" data-a="start">${d?T("startNytt"):T("start")}</button><div class="to2"><button data-a="lag">${spiller()?av(spiller())+`<span>${esc(spiller().navn)}</span>`:"Velg spiller"}</button><button data-a="toppliste">${T("toppliste")}</button></div>${duellKilde()?'<button class="duellknapp" data-a="duell">Spill mot en venn</button>':""}<p class="lapp">${d?`${T("dagens",{rein:s.dagens})}${s.rad>1?` · ${s.rad} dager på rad`:""}<br>`:""}${T("nyeSporsmal",{kl:nesteKl()})}</p></div>`},
+  <div class="bunn"><button class="hoved" data-a="start">${d?T("startNytt"):T("start")}</button><div class="to2"><button data-a="lag">${spiller()?av(spiller())+`<span>${esc(spiller().navn)}</span>`:"Lag spiller"}</button><button data-a="toppliste">${T("toppliste")}</button></div>${duellKilde()?'<button class="duellknapp" data-a="duell">Spill mot en venn</button>':""}<p class="lapp">${d?`${T("dagens",{rein:s.dagens})}${s.rad>1?` · ${s.rad} dager på rad`:""}<br>`:""}${T("nyeSporsmal",{kl:nesteKl()})}</p></div>`},
 spill(){const q=spm(),r=S.ferdig?S.res.at(-1):null;
   app.innerHTML=`<div class="topp">${knapper}${steg()}<output id="spann" aria-label="Reinsdyr i spannet"><span id="antall">${flokk.length||1}</span>${RI}</output></div>`+(r?
   `<section class="kort svarkort" aria-live="polite"><p>${esc(r.tekst)}</p><h2>${r.navn?esc(r.navn):T(r.grunn)}</h2>${r.rettet?`<p class="note">${T("mente",{svar:r.navn})}</p>`:""}${r.n<0?"":`<span class="merke n${r.n+1}">${esc(I.nivaer[r.n].navn)}</span>`}<p class="pluss" style="font-size:1.6rem">${r.rein>1?T("nyeDyr",{antall:r.rein}):r.rein?T("ettDyr"):T("ingenDyr")}</p>${r.rein?`<div class="dyr" aria-hidden="true">${Array.from({length:r.rein},(_,i)=>RI.replace('class="ri"',`class="ri" style="--i:${i}"`)).join("")}</div>`:""}${r.framme?`<p><b>${T("framme",{sted:r.framme})}</b></p>`:""}${kart(sum()-r.rein,sum())}<button class="hoved" id="videre" data-a="videre">${S.nr+1<S.ids.length?T("videre"):T("tilSlutt")}</button></section>`:
@@ -2179,7 +2187,7 @@ slutt(){if(S.duell)return duellSlutt();const m=sum(),her=stoppet(m),nest=REIS[RE
   app.innerHTML=`<div class="topp">${knapper}<output id="spann" aria-label="Reinsdyr i spannet"><span id="antall">${m+1}</span>${RI}</output></div>
   <section class="kort" id="slutt"><div><h2>${T("sluttTittel")}${spiller()?", "+esc(spiller().navn):""}</h2><p class="stort">${esc(her.navn)}</p><p>${nest?T(m?"sluttTekst":"sluttEn",{antall:m+1,neste:nest.navn}):T("sluttPol")}</p></div>${kart(0,m)}
   <ol class="svar">${S.res.map(r=>`<li><span>${esc(r.tekst)}</span><b>${r.navn?esc(r.navn):T("ingenSvar")}</b><span class="m" style="color:inherit">${r.rein?"+"+r.rein:0} ${RI}</span></li>`).join("")}</ol>
-  <div class="rad"><button class="hoved" data-a="start">${T("startNytt")}</button><button data-a="nesteSp">${T("nesteSpiller")}</button><button data-a="kopierRes">${T("kopier")}</button></div>
+  <div class="rad"><button class="hoved" data-a="start">${T("startNytt")}</button><button data-a="kopierRes">${T("kopier")}</button></div>
   <div><div class="topp" style="margin-bottom:.5rem"><h2>${T("toppliste")} i dag</h2><button data-a="toppliste">Se hele</button></div><div id="mini">${liste("dag",5)}</div></div></section>`}};
 app.className="";const vis=()=>{app.className=S.skjerm;VIS[S.skjerm]();kartGo();if(S.duell&&S.skjerm==="spill")duellPynt();kb=$("#app .kort")?.getBoundingClientRect().bottom||0};
 function luft(){const l=$("#luft");if(!l)return;const n=l.children.length,igjen=Math.ceil(Math.max(0,S.igjen)/(S.duell?.sek||I.regler.sekunder)*n);[...l.children].forEach((b,i)=>b.classList.toggle("ute",i>=igjen));l.classList.toggle("snart",S.igjen<=5)}
@@ -2191,7 +2199,7 @@ setInterval(()=>{const n=performance.now(),d=(n-sist)/1000;sist=n;if(S.skjerm!==
 function visHjelp(spill){const ex=I.tekster.hjelpSvar.split(",").map(x=>x.split("=")).map(([a,n])=>[a.trim(),Math.min(12,Math.max(1,+n||1))]);
   $("#hjelp").innerHTML=`<div><h2>${T("hjelpTittel")}</h2><p>${T("hjelp1",{antall:I.regler.antall,sekunder:I.regler.sekunder})}</p><p>${T("hjelp2")}</p><h3>${T("hjelpEksempel")}</h3><ol class="trapp">${ex.map(([a,n])=>`<li><span>${esc(a)}</span><span role="img" aria-label="${n} reinsdyr">${RI.replace(' role="img" aria-label="reinsdyr"',"").repeat(n)}</span></li>`).join("")}</ol><p>${T("hjelp3")}</p><button class="hoved" data-a="${spill?"skjonnerStart":"lukk"}">${T("skjonner")}</button></div>`;$("#hjelp").showModal()}
 function visMeny(){const s=stat();$("#meny").innerHTML=`<div><div class="topp"><h2>Meny</h2><button class="rund" data-a="lukk" aria-label="Lukk" style="background:#e6eef4">✕</button></div><div class="tall"><div><b>${s.sist>=dagNr()-1?s.rad:0}</b>dager på rad</div><div><b>${s.antall}</b>turer</div><div><b>${s.best}</b>største spann</div></div>
-  <button data-a="menyTopp">${T("toppliste")}</button>${S.skjerm==="spill"?"":`<button data-a="menyLag">Spillere</button>`}<button data-a="menyHjelp">${T("hjelpTittel")}</button>${S.duell&&S.skjerm==="spill"?"":'<button data-a="rediger">Rediger spørsmål og regler</button>'}${S.skjerm==="start"?"":'<button data-a="tilStart">Til forsiden</button>'}</div>`;$("#meny").showModal()}
+  <button data-a="menyTopp">${T("toppliste")}</button>${S.skjerm==="spill"?"":`<button data-a="menyLag">${T("egenSpiller")}</button>`}<button data-a="menyHjelp">${T("hjelpTittel")}</button>${S.duell&&S.skjerm==="spill"?"":'<button data-a="rediger">Rediger spørsmål og regler</button>'}${S.skjerm==="start"?"":'<button data-a="tilStart">Til forsiden</button>'}</div>`;$("#meny").showModal()}
 
 /* ═════════════════════════ DUELL ═════════════════════════
    To spillere mot hverandre. Den ene lager en duell og får en kode, den andre skriver inn koden.
@@ -2258,7 +2266,7 @@ function visDuell(feil=""){if(!spiller())return visLag("duell");const d=$("#duel
    `<p>Én lager en duell og får en kode. Den andre skriver inn koden. Dere får de samme spørsmålene, og spannet med flest reinsdyr vinner.</p>
    <button class="hoved" data-a="lagDuell">Lag en duell</button>
    <form id="blimed" autocomplete="off"><label>Har dere fått en kode?<input id="kodefelt" maxlength="4" placeholder="ABCD" autocapitalize="characters" spellcheck="false" enterkeyhint="go"></label><button>Bli med</button></form>
-   <p class="note">Dere spiller som ${esc(spiller().navn)}. <button class="lenke" data-a="duellLag">Bytt spiller</button></p>`}
+   <p class="note">Dere spiller som ${esc(spiller().navn)}. <button class="lenke" data-a="duellLag">Endre spilleren</button></p>`}
    <p id="dmelding" class="feil" role="alert">${esc(feil)}</p></div>`;if(!d.open)d.showModal();if(!venter)$("#kodefelt")?.focus()}
 function lukkDuell(){const d=$("#duell");if(d.open){d.dataset.stille="1";d.close();d.dataset.stille=""}}
 async function lagDuell(){const k=duellKilde();if(!k)return visDuell("Duell trenger nett. Prøv igjen om litt.");const ids=nyeIds();if(!ids.length)return visDuell("Legg til minst ett spørsmål under «Rediger»");
@@ -2300,8 +2308,8 @@ red.addEventListener("close",()=>{ // spørsmål kan være slettet mens spillet 
 async function kopierTekst(t,felt){try{await navigator.clipboard.writeText(t);toast("Kopiert")}catch{if(felt){felt.select();toast("Teksten er merket. Kopier den selv.")}else toast("Fikk ikke kopiert her")}}
 const lukk=()=>document.querySelectorAll("#hjelp[open],#meny[open],#lag[open],#topp[open]").forEach(d=>d.close());
 const H_={start,videre,duell(){slippDuell();visDuell()},lagDuell,lukkDuell(){$("#duell").close()},duellLag(){lukkDuell();visLag("duell")},kopierKode(){if(D)kopierTekst(D.kode)},hopp(){ferdig("",-1,"hoppet")},mente(v){const a=svarliste(spm()).find(s=>s.navn===v);if(a&&!S.ferdig)ferdig(a.navn,a.n,"",true)},
- lag(){visLag(false)},menyLag(){lukk();visLag(false)},nesteSp(){visLag(true)},velgSp,toppliste(){tegnTopp();$("#topp").showModal()},menyTopp(){lukk();tegnTopp();$("#topp").showModal()},tl(v){tl=v;tegnTopp()},
- slettSp(id){const p=SP[id];if(!p)return;if($("#lag").dataset.sikker!==id){$("#lag").dataset.sikker=id;const b=[...document.querySelectorAll(".fjern")].find(x=>x.dataset.v===id);b.textContent="Fjern?";b.style.width="auto";b.style.color="#a31522";return}
+ lag(){visLag(false)},menyLag(){lukk();visLag(false)},toppliste(){tegnTopp();$("#topp").showModal()},menyTopp(){lukk();tegnTopp();$("#topp").showModal()},tl(v){tl=v;tegnTopp()},
+ slettSp(id){const p=SP[id];if(!p||id!==meg)return;if($("#lag").dataset.sikker!==id){$("#lag").dataset.sikker=id;const b=$("#lag .fjern");b.textContent="Ja, slett spilleren";b.style.color="#a31522";return}
   $("#lag").dataset.sikker="";delete SP[id];if(meg===id)meg=null;lagreSp();if(db)db.doc("spillere/"+id).delete().catch(()=>{deling="lese"});tegnLag();if(S.skjerm!=="spill")vis()},hjelp(){visHjelp()},meny:visMeny,lukk,skjonnerStart(){hjelpSett=true;skriv("hjelpSett",true);lukk();start()},menyHjelp(){lukk();visHjelp()},
  tilStart(){lukk();slippDuell();S={...S,skjerm:"start",ids:[],res:[],nr:0,ferdig:false,duell:null};reis(0,1600);vis()},
  rediger(){lukk();S.svar=$("#svar")?.value||"";red.showModal();visRed()},lukkRed(){red.close()},fane(v){fane=v;visRed();red.scrollTop=0},
@@ -2312,7 +2320,7 @@ const H_={start,videre,duell(){slippDuell();visDuell()},lagDuell,lukkDuell(){$("
  hent(){let d;try{d=JSON.parse($("#innt").value)}catch{}if(!d||!Array.isArray(d.sporsmal))return toast("Teksten kunne ikke leses. Kopier hele på nytt.");const f=I;I=rens(d);lagre();visRed();toast("Innholdet er hentet inn",()=>{I=f})},
  nullstill(){const f=I;I=rens({});aapen=null;lagre();visRed();toast("Alt er tilbakestilt",()=>{I=f})}};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)H_[b.dataset.a](b.dataset.v)});
-document.addEventListener("submit",e=>{if(e.target.id==="skjema"){e.preventDefault();svar()}else if(e.target.id==="blimed"){e.preventDefault();bliMed($("#kodefelt").value)}else if(e.target.id==="nyspiller"){e.preventDefault();const n=$("#spnavn").value.trim();if(!n)return $("#spnavn").focus();const id="p"+Math.random().toString(36).slice(2,12);SP[id]=rensSp({ver:3,navn:n,farge:+e.target.farge.value});endret(id);velgSp(id)}});
+document.addEventListener("submit",e=>{if(e.target.id==="skjema"){e.preventDefault();svar()}else if(e.target.id==="blimed"){e.preventDefault();bliMed($("#kodefelt").value)}else if(e.target.id==="nyspiller"){e.preventDefault();const n=$("#spnavn").value.trim().slice(0,24);if(!n)return $("#spnavn").focus();lagreLag(n,+e.target.farge.value)}});
 inn.addEventListener("click",e=>{const s=e.target.closest("summary");if(!s)return;e.preventDefault();const id=s.parentNode.dataset.id;aapen=aapen===id?null:id;visRed();inn.querySelector("details[open]")?.scrollIntoView({block:"nearest"})});
 inn.addEventListener("input",e=>{const el=e.target,d=el.dataset,v=el.type==="checkbox"?el.checked:el.value,q=finn(aapen);
   if(d.jul)q.jul=v;else if(d.t)I.tekster[d.t]=v;else if(d.r){if(el.type==="number"){if(!(+v>=+el.min&&+v<=+el.max))return;I.regler[d.r]=Math.round(+v)}else I.regler[d.r]=v}
