@@ -163,8 +163,8 @@ const KONFIG = {
   // Bruk prosjektets URL og den offentlige nøkkelen (publishable/anon), ALDRI secret/service_role.
   // Står feltene tomme, lagres topplista bare på enheten. På claude.ai brukes sidens egen database.
   supabase: {
-    url: "",                 // f.eks. "https://abcdefgh.supabase.co"
-    nokkel: ""
+    url: "https://jqsvaqrkwqqsrgnsgdjl.supabase.co",
+    nokkel: "sb_publishable_dioigJDTfj--alrL4r4YZA_QgHw1sr7"
   },
 
   // ── TEKSTER ── {…} byttes ut med riktig verdi
@@ -2074,7 +2074,7 @@ const sendes={};async function send(id){if(!db||!SP[id]||sendes[id])return;sende
 const endret=id=>{SP[id].usynk=true;lagreSp();send(id)};
 const oppdater=()=>{if($("#topp").open)tegnTopp();if($("#lag").open){const n=$("#spnavn")?.value,f=$("#nyspiller")?.farge?.value;tegnLag();if(n)$("#spnavn").value=n;if(f)$("#nyspiller").farge.value=f}const m=$("#mini");if(m)m.innerHTML=liste("dag",5);if(S.skjerm==="start"&&!document.querySelector("dialog[open]"))vis()};
 /* Supabase: samme grensesnitt som claude.ai-databasen, over vanlige nettkall. Lista hentes på nytt hvert 15. sekund */
-function supabase(){const k=KONFIG.supabase;if(!k?.url||!k?.nokkel)return null;const u=k.url.trim().replace(/\/+$/,"")+"/rest/v1/spillere",h={apikey:k.nokkel,Authorization:"Bearer "+k.nokkel,"Content-Type":"application/json"},ok=r=>{if(!r.ok)throw Error(r.status);return r},idAv=p=>p.split("/")[1];
+function supabase(){const k=KONFIG.supabase;if(!k?.url||!k?.nokkel)return null;const u=k.url.trim().replace(/\/+$/,"")+"/rest/v1/spillere",h={apikey:k.nokkel,"Content-Type":"application/json",...(k.nokkel.startsWith("eyJ")?{Authorization:"Bearer "+k.nokkel}:{})},ok=r=>{if(!r.ok)throw Error(r.status);return r},idAv=p=>p.split("/")[1];
   return{doc:p=>({set:d=>fetch(u,{method:"POST",headers:{...h,Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:idAv(p),...d})}).then(ok),delete:()=>fetch(u+"?id=eq."+encodeURIComponent(idAv(p)),{method:"DELETE",headers:h}).then(ok)}),
    collection:()=>({onSnapshot(cb){const hent=()=>{if(!document.hidden)fetch(u+"?select=*",{headers:h}).then(ok).then(r=>r.json()).then(l=>cb({docs:l.map(({id,...d})=>({id,data:()=>d})),metadata:{fromCache:false}})).catch(()=>{})};hent();setInterval(hent,15000);document.addEventListener("visibilitychange",hent)}})}}
 async function koble(){try{db=await window.claude?.use?.("db")}catch{}db??=supabase();if(!db)return;deling="delt";
