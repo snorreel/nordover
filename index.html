@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>Nordover!</title>
+<meta name="claude:search" content="Norsk ordspill til jul for familie og venner. Spillerne får fem åpne «Nevn en …»-spørsmål, og jo sjeldnere svaret er, jo flere reinsdyr får julenissen foran sleden. Spannet drar fra Drøbak mot Nordpolen forbi norske landemerker under nordlyset, og en rampenisse erter når svaret er feil. Har spillerprofiler, toppliste, dagens tur og redigering. Julequiz, daglig ordspill, trivia.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--blekk:#0a2540;--svak:#4d6377;--kort:#fff;--oransje:#d3222f;--gul:#ffd25a;--linje:#d9e4ec;
+--f:ui-rounded,"SF Pro Rounded",Nunito,"Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{height:100%;font-size:clamp(16px,min(1.2vw,2.1vh),32px)}
+body{margin:0;height:100%;background:#14305e;color:var(--blekk);font:1rem/1.45 var(--f);overflow:hidden}
+canvas#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+#app{position:fixed;inset:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:12px 16px 20px;gap:12px}
+h1,h2,h3,p{margin:0}h2{font-size:1.55rem;line-height:1.12;font-weight:800;text-wrap:balance}h3{font-size:1.05rem}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:.5em 1.2em;border:0;border-radius:99px;background:#e6eef4;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(.95)}
+.hoved{background:var(--oransje);color:#fff;font-size:1.2rem;font-weight:800;padding:.6em 1.8em;box-shadow:0 4px 0 #8f1220}
+.hoved:active{transform:translateY(3px);box-shadow:0 1px 0 #8f1220}
+:focus-visible{outline:3px solid var(--gul);outline-offset:2px;box-shadow:0 0 0 2px var(--blekk)}
+input,textarea{width:100%;min-height:44px;padding:.45em .8em;border:2px solid #8ba0b1;border-radius:12px;background:#fff}
+textarea{resize:vertical;line-height:1.4}
+.topp{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rund{width:46px;height:46px;padding:0;background:#fff;display:grid;place-items:center;font-size:1.3rem;font-weight:800;flex:none}
+.kort{position:relative;margin-top:8px;background:var(--kort);border-radius:8px 8px 22px 22px;padding:1.1rem 1.2rem 1.2rem;width:100%;max-width:36rem;box-shadow:0 8px 0 #04183322}
+
+.kort::before{content:"";position:absolute;inset:-11px 0 auto;height:15px;background:radial-gradient(ellipse 17px 12px at 50% 100%,#fff 97%,#0000) center bottom/26px 15px round no-repeat}
+#logo{position:relative;display:flex;font-size:clamp(3.6rem,17vw,7rem);font-weight:900;line-height:1;letter-spacing:-.03em;color:#fff;margin-bottom:.42em;-webkit-text-stroke:.14em var(--blekk);paint-order:stroke fill}
+#logo span{transform:translateY(calc(var(--i)*.055em)) rotate(calc(var(--i)*1deg))}
+#logo .lue{position:absolute;left:-.2em;top:-.36em;width:.82em;transform:rotate(-14deg);-webkit-text-stroke:0;z-index:1}
+.ingress{background:var(--blekk);color:#fff;border-radius:18px;padding:.6em 1.1em;text-align:center;font-weight:600;max-width:27rem;text-wrap:balance}
+.ingress b{color:var(--gul)}
+.bunn{margin-top:auto;display:grid;gap:12px;justify-items:center;width:100%}
+.bunn .hoved{width:min(100%,21rem);font-size:1.3rem}
+.lapp{background:var(--blekk);color:#fff;border-radius:99px;padding:.4em 1.1em;font-weight:600;font-size:.95rem;text-align:center}
+
+#spann{background:var(--blekk);color:#fff;border-radius:99px;padding:.3em .9em;font-weight:800;font-size:1.25rem;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:.35em}
+.ri{width:1.25em;height:1.25em;flex:none;vertical-align:-.25em;display:inline-block}
+#steg{display:flex;gap:5px;list-style:none;margin:0;padding:6px 8px;background:var(--blekk);border-radius:99px}
+#steg li{width:24px;height:24px;border-radius:50%;background:#3c5872;color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+#steg li.na{background:none;border:3px solid #fff}#steg li.ok{background:var(--gul);color:#3b2200}#steg li.bom{color:#b9c8d6}
+#luft{display:flex;justify-content:center;gap:0;height:24px;margin:.8rem 0 .7rem;border-top:2px solid #1f5a3c;padding-top:0}
+#luft i{flex:0 1 18px;height:17px;margin-top:-1px;background:var(--l);clip-path:path("M0 0");clip-path:polygon(38% 0,62% 0,62% 18%,82% 42%,84% 66%,50% 100%,16% 66%,18% 42%,38% 18%);transition:background .25s}
+#luft i:nth-child(4n+1){--l:#d3222f}#luft i:nth-child(4n+2){--l:#f0ae1c}#luft i:nth-child(4n+3){--l:#1f8a54}#luft i:nth-child(4n){--l:#2f7de0}
+#luft i.ute{background:#d5dde4}#luft.snart i:not(.ute){animation:blink .6s infinite alternate}@keyframes blink{to{opacity:.45}}
+#skjema{display:flex;gap:8px}#svar{flex:1;font-size:1.25rem;min-height:54px;border:3px solid var(--blekk);border-radius:99px;padding-inline:1em}
+#skjema .hoved{box-shadow:none;min-height:54px;padding-inline:1.3em}
+#skjema.rist{animation:rist .4s}@keyframes rist{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.under{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:.5rem;min-height:44px}.under p{font-weight:700}.under button{flex:none}
+.spm{text-align:center}
+.svarkort{display:grid;gap:.45rem;justify-items:center;text-align:center;animation:opp .35s}@keyframes opp{from{transform:translateY(16px) scale(.96);opacity:0}}
+.merke{border-radius:99px;padding:.2em 1em;font-weight:800;background:#ffe9b0}
+.pluss{font-size:2.6rem;line-height:1;font-weight:900}.dyr{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;color:#8a5530;font-size:1.5rem}.dyr .ri{animation:hopp .4s both;animation-delay:calc(var(--i)*70ms)}@keyframes hopp{from{transform:translateY(14px) scale(.3);opacity:0}}
+/* Rampenissen */
+#rampe{position:absolute;right:2px;top:calc(100% - 62px);width:clamp(120px,26vh,230px);pointer-events:none;z-index:3;animation:rampe 2.9s both}
+#rampe svg{display:block;width:100%;overflow:visible}#rampe .arm{transform-origin:78px 112px;animation:vink .28s 8 alternate}@keyframes vink{to{transform:rotate(-24deg)}}
+#rampe p{position:absolute;right:88%;top:34%;background:#fff;border:3px solid var(--blekk);border-radius:18px 18px 4px 18px;padding:.45em .8em;font-weight:800;width:max-content;max-width:min(52vw,15rem);line-height:1.2;text-align:center}
+@keyframes rampe{0%{transform:translate(60%,50%) rotate(40deg) scale(.4);opacity:0}12%{transform:rotate(-8deg) scale(1.08);opacity:1}18%,84%{transform:none;opacity:1}100%{transform:translate(50%,70%) rotate(30deg) scale(.5);opacity:0}}
+.svarkort .hoved{margin-top:.4rem}
+
+#slutt{display:grid;gap:.9rem;margin-block:auto}
+#slutt .stort{font-size:clamp(2.3rem,9vw,3.6rem);font-weight:900;line-height:1}
+#slutt .svar{list-style:none;margin:0;padding:0}
+#slutt .svar li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:.5rem 0;border-top:1.5px solid var(--linje)}
+#slutt .svar li span{color:var(--svak);font-size:.93rem}#slutt .svar li b{font-size:1.08rem;overflow-wrap:anywhere}#slutt .svar li .m{grid-area:1/2/3/3;align-self:center;font-weight:800;font-size:1.15rem;font-variant-numeric:tabular-nums}
+#slutt .svar li small{grid-column:1/-1;font-size:.9rem}
+.rad{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(min-width:1000px){#app.slutt{align-items:flex-end;padding-right:max(24px,6vw)}.slutt>.topp{width:calc(100% + max(24px,6vw) - 16px);margin-right:calc(16px - max(24px,6vw))}}
+
+dialog{border:0;padding:0;background:#fff;color:var(--blekk);border-radius:22px}dialog::backdrop{background:#041833b0}
+#hjelp,#meny{width:min(92vw,30rem);max-height:92vh;padding:1.2rem}
+#hjelp>div,#meny>div{display:grid;gap:.8rem}
+.trapp{display:grid;gap:5px;list-style:none;margin:0;padding:0}
+.trapp li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:.42em .9em;border-radius:12px;font-weight:700;background:#eef3f7}.trapp li span:last-child{display:flex;flex-wrap:wrap;justify-content:end;color:#8a5530;font-size:1.15rem}
+.tall{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;background:#e6eef4;border-radius:16px;padding:.8rem .4rem}.tall b{display:block;font-size:1.5rem;line-height:1.1}
+#lag,#topp{width:min(94vw,32rem);max-height:92vh;padding:1.2rem}#lag>div,#topp>div{display:grid;gap:.9rem}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex:none;font-size:1.05rem}
+.valg{display:flex;gap:8px}.valg>button:first-child{flex:1;display:flex;align-items:center;gap:12px;border-radius:14px;text-align:left;padding:.4em .8em;overflow-wrap:anywhere}.valg .meg{outline:3px solid var(--oransje);outline-offset:-3px}
+.valg .fjern{width:46px;padding:0;background:none;font-size:1.1rem}
+#nyspiller{display:grid;gap:10px;border-top:2px solid var(--linje);padding-top:.9rem}#nyspiller label{display:grid;gap:4px;font-weight:700}
+.farger{display:flex;gap:6px;flex-wrap:wrap;border:0;padding:0;margin:0}.farger legend{font-weight:700;padding:0 0 4px}.farger input{appearance:none;width:44px;min-height:44px;border-radius:50%;border:4px solid #fff;padding:0;background:var(--c);cursor:pointer;box-shadow:0 0 0 2px #8ba0b1}.farger input:checked{box-shadow:0 0 0 4px var(--blekk)}
+.tabell{list-style:none;margin:0;padding:0;display:grid;gap:5px}.tabell li{display:grid;grid-template-columns:1.8em 38px minmax(0,1fr) auto;gap:10px;align-items:center;padding:.4rem .8rem;border-radius:14px;background:#eef3f7;font-weight:700}.tabell li.meg{background:#ffe3e0}.tabell li.p1{background:var(--gul)}.tabell li span:nth-child(3){overflow-wrap:anywhere;line-height:1.2}.tabell li b{font-variant-numeric:tabular-nums;font-size:1.1rem}.tabell li>:first-child{text-align:center;font-weight:900;font-size:1.15rem}
+.bryter{display:flex;background:#e6eef4;border-radius:99px;padding:4px}.bryter button{flex:1;background:none;padding-inline:.4em}.bryter [aria-pressed=true]{background:var(--blekk);color:#fff}
+.bunn .to2{display:flex;gap:10px;width:min(100%,21rem)}.to2 button{flex:1;background:#fff;display:flex;align-items:center;justify-content:center;gap:8px;padding-inline:.7em;overflow:hidden}.to2 .av{width:28px;height:28px;font-size:.85rem;margin-left:-4px}.to2 span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#red{width:min(100%,56rem);height:100%;max-width:none;max-height:none;margin:0 auto;border-radius:0;font-size:1rem}
+#red header{position:sticky;top:0;z-index:2;background:#f3c9c6;padding:12px 16px 0;display:grid;gap:8px}
+.faner{display:flex;gap:4px;overflow-x:auto}.faner button{flex:none;background:none;border-radius:14px 14px 0 0}.faner [aria-selected=true]{background:#fff}
+#redinn{padding:18px 16px 90px;display:grid;gap:12px}#redinn label{display:grid;gap:4px;font-weight:700}
+#redinn label.hake{display:flex;align-items:center;gap:10px}.hake input{width:24px;min-height:24px}
+.note,#redinn small{color:var(--svak);font-size:.93rem;font-weight:400}
+details.p{border:2px solid var(--linje);border-radius:14px}details.p summary{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 14px;cursor:pointer;font-weight:700;min-height:48px}
+.kropp{padding:4px 14px 14px;display:grid;gap:12px}.to{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:12px}
+#toast{position:fixed;inset:auto auto 18px 50%;translate:-50% 0;background:var(--blekk);color:#fff;padding:8px 18px;border:0;border-radius:99px;margin:0;width:max-content;max-width:92vw;gap:14px;align-items:center}
+#toast:popover-open{display:flex}#toast button{color:var(--blekk)}
+@media(prefers-reduced-motion:reduce){*,#rampe,#rampe .arm{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="rein" viewBox="0 0 32 32"><path d="M12 15C8 12 8 8 6 2M8.5 9L2 8M20 15C24 12 24 8 26 2M23.5 9L30 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path fill="currentColor" d="M10 17L3 15C4 20 7 21 10 21ZM22 17L29 15C28 20 25 21 22 21ZM16 13C22 13 24 17 23 22C22 28 19.5 32 16 32C12.5 32 10 28 9 22C8 17 10 13 16 13Z"/><circle cx="16" cy="27.5" r="3.6" fill="#ff4a4a"/></symbol></svg>
+<main id="app"></main>
+<dialog id="hjelp" aria-label="Slik spiller dere"></dialog>
+<dialog id="meny" aria-label="Meny"></dialog>
+<dialog id="lag" aria-label="Spillere"></dialog>
+<dialog id="topp" aria-label="Toppliste"></dialog>
+<dialog id="red" aria-label="Redigering">
+<header><div class="topp"><h2>Rediger spillet</h2><button data-a="lukkRed">Ferdig</button></div>
+<div class="faner" role="tablist"><button role="tab" data-a="fane" data-v="sporsmal">Spørsmål</button><button role="tab" data-a="fane" data-v="regler">Regler</button><button role="tab" data-a="fane" data-v="tekster">Tekster</button><button role="tab" data-a="fane" data-v="lagre">Lagre og del</button></div></header>
+<div id="redinn"></div></dialog>
+<div id="toast" popover="manual" role="status"></div>
+
+<script>
+"use strict";
+{
+/* ╔══════════════════════════════════════════════════════════════════╗
+   ║  KONFIGURASJON – alt innhold i spillet ligger her.               ║
+   ║  Endre fritt, lagre filen og last siden på nytt. Alt kan også    ║
+   ║  endres med «Rediger» i spillets meny. Det lagres i nettleseren  ║
+   ║  og går foran det som står her.                                  ║
+   ╚══════════════════════════════════════════════════════════════════╝ */
+const KONFIG = {
+  // ── REGLER ──
+  regler: {
+    sekunder: 30,            // tid per spørsmål (minst 30)
+    antall: 5,               // spørsmål per tur
+    julesporsmal: 3,         // hvor mange av dem som handler om jul og vinter
+    godtaSkrivefeil: true    // små skrivefeil godtas
+  },
+
+  // ── RANGERING ── ti trinn, fra svaret alle kommer på til det nesten ingen tenker på
+  // rein = hvor mange reinsdyr svaret gir. Spillet røper aldri hva som er det beste svaret
+  nivaer: [
+    { navn: "Den var lett!",          rein: 1 },
+    { navn: "God start",              rein: 2 },
+    { navn: "Fint svar",              rein: 3 },
+    { navn: "Godt tenkt",             rein: 4 },
+    { navn: "Smart!",                 rein: 5 },
+    { navn: "Skarpt svar!",           rein: 6 },
+    { navn: "Den var sjelden!",       rein: 7 },
+    { navn: "Imponerende!",           rein: 8 },
+    { navn: "Nissen er målløs!",      rein: 9 },
+    { navn: "Nissen danser på taket!",rein: 10 }
+  ],
+
+  // ── REISEN ── stoppene på vei nordover. rein = hvor mange dyr spannet må ha for å nå fram
+  // bilde: drobak, lillehammer, trondheim, polarsirkelen, tromso, nordkapp, bjornoya, longyearbyen, nordpolen
+  reise: [
+    { navn: "Drøbak",         bredde: 59.7, rein: 0,  bilde: "drobak" },
+    { navn: "Lillehammer",    bredde: 61.1, rein: 4,  bilde: "lillehammer" },
+    { navn: "Trondheim",      bredde: 63.4, rein: 8,  bilde: "trondheim" },
+    { navn: "Polarsirkelen",  bredde: 66.6, rein: 12, bilde: "polarsirkelen" },
+    { navn: "Tromsø",         bredde: 69.6, rein: 17, bilde: "tromso" },
+    { navn: "Nordkapp",       bredde: 71.2, rein: 22, bilde: "nordkapp" },
+    { navn: "Bjørnøya",       bredde: 74.4, rein: 27, bilde: "bjornoya" },
+    { navn: "Longyearbyen",   bredde: 78.2, rein: 32, bilde: "longyearbyen" },
+    { navn: "Nordpolen",      bredde: 90,   rein: 38, bilde: "nordpolen" }
+  ],
+
+  // ── TEKSTER ── {…} byttes ut med riktig verdi
+  tekster: {
+    tittel: "Nordover!",
+    ingressPerle: "Nissen mangler reinsdyr.",
+    ingress: "Finn svar ingen andre kommer på, så får han flere dyr foran sleden.",
+    start: "Start dagens tur",
+    startNytt: "Ta en ny tur",
+    dagens: "Dagens tur: {rein} reinsdyr i spannet",
+    hjelpTittel: "Slik spiller dere",
+    hjelp1: "Dere får {antall} spørsmål og {sekunder} sekunder på hvert. Det første svaret vi godkjenner, teller.",
+    hjelp2: "Jo færre som ville kommet på svaret, jo flere reinsdyr får nissen. Jo flere reinsdyr, jo nærmere Nordpolen kommer dere. Små skrivefeil gjør ingenting.",
+    hjelp3: "Pass dere for rampenissen. Han dukker opp når svaret er feil!",
+    mente: "Vi skjønte at dere mente {svar}",
+    menteDere: "Mente dere {svar}?",
+    hjelpEksempel: "Nevn noe som er rødt i jula",
+    hjelpSvar: "Nisselue = 1, Rødkål = 3, Dompap = 6",
+    skjonner: "Skjønner!",
+    felt: "Skriv ett svar",
+    svar: "Svar",
+    hoppOver: "Hopp over",
+    ukjent: "Prøv et annet svar!",
+    rampenissen: "Hihi! Den gjelder ikke! | Feil, feil, feil! | Er det det beste dere har? | Nix! Prøv igjen! | Jeg gjemte det riktige svaret! | Tiden går, tiden går!",
+    rampeTid: "Haha! Jeg slukket lysene!",
+    tomt: "Skriv noe først.",
+    tidUte: "Lysene er slukket!",
+    hoppet: "Vi hopper videre",
+    ingenSvar: "Ingen svar",
+    nyeDyr: "{antall} nye reinsdyr",
+    ettDyr: "Ett nytt reinsdyr",
+    ingenDyr: "Ingen nye reinsdyr",
+    framme: "Dere er framme ved {sted}!",
+    videre: "Videre",
+    tilSlutt: "Se hvor langt dere kom",
+    sluttTittel: "Så langt nord kom dere",
+    sluttPol: "Dere nådde Nordpolen! Gavene er reddet.",
+    sluttTekst: "{antall} reinsdyr trekker sleden. Neste stopp er {neste}.",
+    sluttEn: "Rudolf trekker alene. Neste stopp er {neste}.",
+    kopier: "Kopier resultatet",
+    toppliste: "Toppliste",
+    hvem: "Hvem skal kjøre sleden?",
+    nesteSpiller: "Neste spiller",
+    tomListe: "Ingen har kjørt ennå. Bli den første!"
+  },
+
+  // ── SPØRSMÅL ──
+  // svar: ti lister, én per trinn i rangeringen over. Komma mellom svarene.
+  //       Skråstrek gir flere skrivemåter av samme svar: "kålrot/kålrabi"
+  // jul: true = julespørsmål. Hver tur får «julesporsmal» av dem (se REGLER)
+  sporsmal: [
+    { jul: true, tekst: "Nevn en julesang", svar: [
+      "Glade jul/Stille natt/Silent Night",
+      "Jingle Bells/Bjelleklang, Deilig er jorden, På låven sitter nissen, O jul med din glede, Så går vi rundt om en enebærbusk/Enebærbusk",
+      "Last Christmas, All I Want for Christmas Is You, Musevisa",
+      "Jeg er så glad hver julekveld, O helga natt/O Holy Night, White Christmas, Rudolf er rød på nesen/Rudolf/Rudolph the Red-Nosed Reindeer, Et barn er født i Betlehem, Du grønne glitrende tre/Du grønne glitrende tre goddag, Nordnorsk julesalme, We Wish You a Merry Christmas, Feliz Navidad",
+      "Romjulsdrøm, Santa Claus Is Coming to Town/Nissen kommer snart, Hjerte, Little Drummer Boy/Trommegutten, Rockin Around the Christmas Tree, Julekveld i skogen",
+      "Himmel på jord, Tenn lys, Let It Snow, Driving Home for Christmas, Do They Know It's Christmas, Santa Lucia/Luciasangen, Happy Xmas/War Is Over, Fairytale of New York, Snømannen Kalle/Frosty the Snowman, Julekveldsvisa/Julekveldsvise/Alf Prøysens julekveldsvise, Jingle Bell Rock, Nå tennes tusen julelys/Tusen julelys, En stjerne skinner i natt",
+      "Kimer i klokker/Kimer I klokker, Wonderful Christmastime, Santa Baby, Home for Christmas, Her kommer dine arme små, Det hev ei rose sprunge/Det hev ei rose sprunge, Mitt hjerte alltid vanker, Joy to the World, Winter Wonderland, Carol of the Bells, Det lyser i stille grender, Reisen til julestjernen/Julestjernen, Merry Christmas Everyone, Hallelujah, Nå har vi vaska gulvet",
+      "Julenissen kommer i kveld, Fra himlen høyt jeg kommer her, Tre nøtter til Askepott, Julestemning, Have Yourself a Merry Little Christmas, Gledelig jul, Vi er så glade nå er det jul, 12 Days of Christmas/Twelve Days of Christmas, Baby It's Cold Outside, Nisser og dverger",
+      "Hark the Herald Angels Sing, Deck the Halls, Adeste Fideles/O kom alle kristne, Den fyrste song, Vi tenner våre lykter, Step Into Christmas, Blue Christmas, The First Noel, Underneath the Tree, Christmas Lights, En krybbe var vuggen, Tomtegubbar, Ding Dong Merrily on High, Høyr kor kyrkjeklokka lokkar, Engler daler ned i skjul, Det kimer nå til julefest, Tante Pose, En stjerne er født, Sonjas sang til julestjernen",
+      "Folkefrelsar til oss kom, Eg veit i himmerik ei borg, Good King Wenceslas, Maria går blant tornekratt, God Rest Ye Merry Gentlemen, I Saw Three Ships"] },
+    { jul: true, tekst: "Nevn en julefilm eller juleserie", svar: [
+      "Alene hjemme/Home Alone, Grinchen/The Grinch/Grinch",
+      "Tre nøtter til Askepott, Reisen til julestjernen, Jul i Skomakergata/Skomakergata, Love Actually",
+      "Grevinnen og hovmesteren",
+      "Polarekspressen/The Polar Express, Die Hard, Elf, Blåfjell/Jul i Blåfjell, Månetoppen/Jul på Månetoppen, Snøfall, Julekongen, The Julekalender, Donald Duck/Fra alle oss til alle dere, Alene hjemme 2/Home Alone 2",
+      "National Lampoon's Christmas Vacation/Hjelp det er juleferie/Christmas Vacation",
+      "The Holiday, The Santa Clause, Solan og Ludvig/Jul i Flåklypa, Nissene på låven, Vazelina Hjulekalender/Hjulekalender, A Christmas Carol/Et juleeventyr/En julefortelling, Snekker Andersen og Julenissen/Snekker Andersen, Jul i Svingen, Klaus, Stjernestøv, Trolltider, Gremlins",
+      "Amalies jul, The Nightmare Before Christmas/Nightmare Before Christmas, Hjem til jul/Home for Christmas, Bad Santa, Pagten/Jul i Valhall, Olsenbandens jul/Olsenbandens første kupp, Miracle on 34th Street/Miraklet i New York, Last Christmas, The Christmas Chronicles, Jingle All the Way, Karsten og Petras vidunderlige jul/Karsten og Petra, Pyrus, Julenatt i Blåfjell, Børning 2",
+      "It's a Wonderful Life/Livet er vidunderlig, The Muppet Christmas Carol, Arthur Christmas/Arthurs julegaverush, Mikkel og gullkortet/Mikkel og guldkortet",
+      "White Christmas, Fred Claus, Four Christmases, Deck the Halls, Krampus, The Family Stone, Scrooged, Violent Night, The Princess Switch, Holidate, Jul i Kosekroken, Asbjørns julekalender, Serendipity, Edward Saksehånd, Absalons hemmelighet, Jakten på julestjernen, Spirited, Red One, Jack Frost, Dash and Lily, Jul med Prøysen, Fanny og Alexander, Linus i Svingen",
+      "Joulupukki/Rare Exports, Tokyo Godfathers, Jul i Gammelskogen, The Shop Around the Corner, Black Christmas, Holiday Inn, Anna and the Apocalypse"] },
+    { jul: true, tekst: "Nevn noe man pynter juletreet med", svar: [
+      "Kuler/julekule/julekuler/glasskuler, Stjerne/julestjerne",
+      "Lys/julelys/lyslenke/lysslynge, Glitter/girlander",
+      "Julekurver/julekurv/hjertekurv, Norske flagg/flagg/flagglenke",
+      "Engel/engler, Nisser/nisse, Hjerter/hjerte, Lenker/papirlenker/papirlenke",
+      "Snøfnugg/snøkrystaller",
+      "Pepperkaker/pepperkake, Sukkerstenger/sukkerstang/candy cane/sukkertøystang, Bjeller/bjelle/klokker, Sløyfer/sløyfe/bånd, Kongler/kongle, Fugler/fugl, Spir/toppspir, Kunstsnø/snø, Perler/perlelenke/perlekjede, Julestrømpe/strømpe, Pakker/gaver/små pakker",
+      "Trompeter/trompet, Halmfigurer/halmpynt/halm, Reinsdyr/rein, Kremmerhus, Tørkede appelsiner/appelsinskiver/appelsin, Istapper/istapp, Popkorn/popcorn, Godteri/sjokolade/konfekt, Dompap, Trommer/tromme, Snømann/snømenn, Papirstjerner",
+      "",
+      "Julekort, Trefigurer, Bilder/foto, Sopper/fluesopp/sopp, Kanelstenger/kanelstang, Dukker, Epler/eple, Garndusker/dusker, Strikkede kuler, Duer/due, Trolldeig, Perlepynt/perlebrett, Lametta/englehår, Hus, Instrumenter/fioliner, Ugler, Nøtteknekker, Glansbilder/glansbilde",
+      "Glaspærer/glasspære, Sølvtråd, Origami, Agurk/sylteagurk, Nellikappelsin, Oblater"] },
+    { jul: true, tekst: "Nevn en type julekake", svar: [
+      "Pepperkaker/pepperkake, Krumkaker/krumkake",
+      "Goro, Sirupssnipper/sirupssnipp, Smultringer/smultring",
+      "Serinakaker/serinakake",
+      "Sandkaker/sandkake, Berlinerkranser/berlinerkrans, Fattigmann/fattigmannbakkels, Brune pinner/brun pinne, Kakemenn/kakemann, Kokosmakroner/kokosmakron/kokosboller, Havrekjeks/havreflarn/havremakroner, Lefse, Lussekatter/lussekatt, Julekake/julebrød",
+      "Sjokoladekjeks/cookies, Vafler, Marsipan, Pepperkakehus, Gjærbakst/boller",
+      "Hjortetakk, Delfiakake/delfia, Kransekake/kransekakestenger, Sarah Bernhardt/Sarah Bernhard, Kringle, Peppernøtter/pepper nøtter, Vørterkake/vørterbrød, Mandelflarn, Mandelmakroner, Rosettbakkels/rosetter, Riskaker",
+      "Bordstabler/bordstabelbakkels, Tyske skiver, Stollen/julestollen, Vaniljekranser/vaniljekrans, Drømmer, Spesier, Panettone, Skuffkaker/skuffkake, Julestjerner, Macarons/macaron, Bløtkake, Honningkake, Kanelstjerner",
+      "",
+      "Kokosrosett, Strull, Avletter, Sandnøtter/vaniljehjerter, Fruktkake/engelsk fruktkake, Polynéer/polyneer, Linser, Biscotti/cantucci, Finskbrød/finsk brød/finske pinner, Rosinkaker/rosinkjeks, Fyrstekake, Klenäter/klejner, Ingefærnøtter, Napoleonskake, Kokostopper, Brune kaker/brunkager, Munkar/æbleskiver",
+      "Eselsører, Pleskener/plesken, Tvebakker/kavring, Korintkaker, Medaljekaker/medaljonger, Mor Monsen, Krokaner"] },
+    { jul: true, tekst: "Nevn en typisk julegave", svar: [
+      "Bok/bøker, Sokker/ullsokker",
+      "Leker/lego/leke, Genser/klær/strikkegenser, Parfyme, Sjokolade/konfekt, Votter",
+      "Pyjamas, Spill/brettspill/dataspill",
+      "Gavekort, Mobil/telefon/iPhone, Smykke/kjede/ørepynt/ring/armbånd, Pledd/teppe, Skjerf, Lue, Dukke/barbie, Kopp/krus, Lys/duftlys/stearinlys, Ski, Tøfler, Penger, PC/datamaskin/nettbrett/iPad, Playstation/Xbox/Nintendo/Switch, Klokke/ur/smartklokke, Hodetelefoner/headset/øreplugger/AirPods",
+      "Ullundertøy/superundertøy, Håndkle/håndklær, Såpe/håndsåpe",
+      "Vase, Slips, Sengetøy/sengesett, Puslespill, Hansker, Veske/sekk/lommebok, Kalender, Kniv, Sminke/hudpleie, Skøyter, Kjele/stekepanne/gryte, Kaffemaskin/kaffetrakter/kaffekvern, Høyttaler, Vin/akevitt/champagne, Fat/skål/glass, Kokebok, Bamse/kosedyr, Akebrett/rattkjelke",
+      "Konsertbilletter/billetter, Kamera, Forkle, Ball/fotball, Undertøy/truse/bokser, Morgenkåpe/badekåpe, Termos, Skjorte, Hodelykt, Barbermaskin, Drill/verktøy/bormaskin, Bilde/fotobok/fotoramme/maleri, Potteplante/blomst/amaryllis, Reise/tur, Massasje/spa, Airfryer, Sykkel, Lommelykt, Ryggsekk, Puter/pute",
+      "Dagbok/notatbok, Bluse/kjole, Adventskalender",
+      "Sparebøsse, Modellfly/togbane/modelltog, Sitteunderlag, Geit/Plan-gave, Instrument/gitar, Paraply, Sølvskje/sølvtøy/bestikk, Elektrisk tannbørste/tannbørste, Vaffeljern, Salt og pepperkvern/pepperkvern, Teleskop, Tegnesaker/fargeblyanter, Ostehøvel, Hårføner/krølltang, Solbriller, Robotstøvsuger/støvsuger, Plate/vinyl/CD, Garn, Magasinabonnement/abonnement, Medlemskap, Skrapelodd/flax, Lampe, Isskrape, Fiskestang, Førstehjelpsskrin",
+      "Stjernekikkert, Mansjettknapper, Fuglebrett/fuglekasse, Brannslukker/røykvarsler, Primus, Globus, Barometer"] },
+    { jul: true, tekst: "Nevn noe du forbinder med julenissen", svar: [
+      "Skjegg/hvitt skjegg, Gaver/pakker",
+      "Rød lue/nisselue/lue, Reinsdyr/rein, Slede, Sekk, Rudolf",
+      "Nordpolen, Grøt/risengrynsgrøt/julegrøt",
+      "Pipe/skorstein, Ho ho ho/ho-ho, Rød drakt/nissedrakt/rød dress, Alver/alv/nisser/smånisser, Stor mage/mage, Støvler, Ønskeliste/ønskelister, Jul/julaften, Snille barn/barn",
+      "",
+      "Verksted, Låve/låven/fjøs, Coca-Cola/cola, Briller, Belte, Nissemor/julemor, Melk og kjeks/kjeks/melk/cookies, Drøbak, Finland/Rovaniemi/Lappland, Snø, Brev, Juletre, Strømpe/julestrømpe",
+      "Bjeller/bjelle, Maske/nissemaske, Stav, Sankt Nikolas/Saint Nicholas/St. Nikolas, Votter, Himmel/flyr, Peis, Savalen, Grønland, Lykt, Utkledd onkel/onkel/far/pappa/bestefar, Kull, Kjøpesenter, Dasher, Blitzen, Fjøsnisse/gårdsnisse, Snekker Andersen",
+      "",
+      "Tyrkia/Myra, Pipa/tobakkspipe, Katt, Dancer, Prancer, Vixen, Comet, Cupid, Donner, Alene hjemme, Hest, Sukkerstang, Tomte, Julekalender, Røde kinn, Vadmel, Rampestreker, Liste over snille og slemme/slemme barn, GPS/Norad, Krampus",
+      "Korvatunturi, Haddon Sundblom, Thomas Nast, Biskop/bispelue, Sinterklaas/Père Noël, Canada/H0H 0H0, Ded Moroz"] },
+    { jul: true, tekst: "Nevn noe man gjør ute i snøen", svar: [
+      "Går på ski/ski/skitur, Aker/ake/aking",
+      "Lager snømann/snømann, Snøballkrig/snøball/kaster snøball, Måker snø/måke/snømåking, Står på slalåm/slalåm/alpint",
+      "Snøbrett/snowboard/stå på brett, Går tur/tur",
+      "Lager snøhule/snøhule, Lager engler/snøengel/snøengler, Går på skøyter/skøyter, Bygger hopp/hopper/hoppe på ski/skihopp, Lager snølykt/snølykt, Lager iglo/iglo/igloo, Griller/bål/griller pølser",
+      "Kjører snøscooter/snøscooter/scooter",
+      "Går på truger/truger, Isfiske/pilking/fisker, Kjører hundespann/hundespann/hundekjøring, Bygger snøfort/snøfort/snøborg/festning, Toppturer/topptur/randonee, Går på kanefart/kanefart/slede/hesteslede, Spiser snø, Drikker kakao/kakao, Spiser appelsin/kvikklunsj, Rattkjelke/kjelke, Skiskyting",
+      "Telemark/telemarkskjøring, Løper/jogger, Skilek/skilekene, Lager snøskulpturer/snøskulptur, Skyver bil/dytter bil/sitter fast, Strør/strør sand/salting, Snøfreser/freser/brøyter/brøyting, Spark/sparkstøtting, Bob/bobslede, Curling, Ishockey/hockey, Isbading, Sklir/detter/faller, Henter juletre/hogger juletre, Fotball/snøfotball, Teltting/telttur/sover i telt/vintercamping",
+      "",
+      "Graver seg ned, Kiting/skikiting/kite, Leter etter skispor/smører ski, Sporing/ser etter dyrespor/dyrespor, Skigåing med pulk/pulk, Ruller seg i snøen/snøbad, Jakt/rypejakt, Skyter blink, Fryser, Tisser/tisse, Orientering/skiorientering, Bygger labyrint, Maler på snøen, Skøyteløp, Mater fugler, Fotograferer, Isklatring, Aker på brett/akebrett/aker på pose",
+      "Skijoring/snørekjøring, Snøskred søk/skredsøk/skredkurs, Geocaching, Yukigassen, Snøvolleyball, Snøgolf"] },
+    { jul: true, tekst: "Nevn et plagg eller utstyr du har på deg om vinteren", svar: [
+      "Lue, Votter/vott",
+      "Skjerf, Jakke/vinterjakke/boblejakke, Vintersko/støvler/vinterstøvler, Dress/vinterdress/parkdress/kjeledress/boblebukse",
+      "Hansker/fingervanter/vanter",
+      "Ullsokker/raggsokker/sokker, Genser/ullgenser/strikkegenser, Ulltøy/ullundertøy/superundertøy, Hals/buff, Stillongs/longs, Bukse/skibukse, Ytterfrakk/kåpe/frakk, Ørevarmere/øreklaffer, Fleece/fleecejakke, Skisko",
+      "Pannebånd",
+      "Cherrox, Skibriller/slalåmbriller/briller, Pulsvarmere/pulsvanter, Finlandshette/balaklava, Anorakk, Lusekofte/kofte/Mariuskofte/Mariusgenser, Brodder, Hjelm/skihjelm, Strømpebukse, Parkas, Refleks/refleksvest, Vest/dunvest/ullvest, Dunjakke/dun",
+      "Tights, Gamasjer, Ullteppe/pledd, Poncho, Islender, Ull-trøye/ulltrøye/trøye, Russelue/pelslue/bjørneskinnslue, Softshell, Vindjakke, Ski, Skøyter, Lugger/lugg/filttøfler, Pelskåpe/pels, Selbuvotter, Sjal, Hettegenser, Hodelykt, Truger",
+      "",
+      "Skaller/skaller og komager, Lovikkavotter, Halsedisse/disse, Nikkers/knickers, Muffe, Ullsåler/såler, Kaloscher/kalosjer, Pesk, Bomullsjakke/allværsjakke, Heldress/jumpsuit, Moonboots, Snowjoggers/Sorels/Sorel, Leggvarmere, Beksømstøvler/beksømsko, Varmeposer, Islandsgenser/islandsk genser, Bukser med seler/seler, Nettingtrøye/brynje, Duffelcoat, Tova tøfler, Cape",
+      "Komager, Krimmerlue, Mudder/bisammudder, Snøsokker, Vadmelsbukse/vadmel, Luhkka, Boa"] },
+    { jul: true, tekst: "Nevn en person, et dyr eller en figur fra juleevangeliet", svar: [
+      "Jesus/jesusbarnet, Maria",
+      "Josef, Engel/engelen/engler, Gjetere/gjeter/hyrder/hyrde, De tre vise menn/vise menn/hellige tre konger/vismenn",
+      "Esel/eselet, Sauer/sau/lam",
+      "Herodes/kong Herodes, Gabriel/engelen Gabriel, Okse/ku/okser, Gud",
+      "",
+      "Keiser Augustus/Augustus, Vertshuseier/vertshuseieren/verten, Kameler/kamel",
+      "Baltasar/Balthazar, Melkior, Kaspar/Caspar, Elisabet/Elisabeth, David/kong David",
+      "Johannes døperen/Johannes/døperen Johannes, Soldater/soldat, Himmelske hærskarer/hærskare/englekor",
+      "Kvirinius/Quirinius, Sakarias/Zacharias, Den hellige ånd, Hund/gjeterhund, Skriftlærde/yppersteprester",
+      "Simeon, Anna/profetinnen Anna"] },
+    { jul: true, tekst: "Nevn en vinteridrett", svar: [
+      "Langrenn/ski, Skiskyting",
+      "Hopp/skihopp, Slalåm/alpint, Skøyter/skøyteløp, Ishockey/hockey",
+      "Snøbrett/snowboard",
+      "Kombinert, Curling, Kunstløp, Aking, Utfor, Storslalåm, Freestyle/friski, Telemark, Skiflyging/skiflyvning, Bobslede/bob",
+      "",
+      "Super-G, Kulekjøring, Bandy, Halfpipe, Skicross, Hurtigløp på skøyter/hurtigløp, Hundekjøring/hundeløp, Stafett, Big air, Sprint",
+      "Skeleton, Kortbaneløp/shorttrack, Slopestyle, Isklatring, Randonee/skialpinisme, Rodel, Isdans, Snøbrettcross/boardercross, Skiorientering, Femmila/5-mil, Kjelkehockey/paraishockey",
+      "",
+      "Parallellslalåm, Snøscooterkjøring/scootercross, Teamsprint, Parløp, Rullestolcurling, Skikiting, Isfiske, Innebandy, Kombinasjon/superkombinasjon, Synkronskøyting/synkronkunstløp, Maraton/skimaraton, Speedski/fartski, Monobob, Racing på is/isracing",
+      "Snørekjøring/skijoring, Skiballett, Svevestil/aerials, Isseiling, Yukigassen, Militærpatrulje, Skibob"] },
+    { jul: true, tekst: "Nevn noe som lyser i desember", svar: [
+      "Julestjerne/adventsstjerne/stjerne, Lykt/lykter/snølykt, Måne/månen",
+      "Stearinlys/lys/levende lys, Juletre/juletrelys/julelys, Adventsstake/adventslys/adventslysestake",
+      "Nordlys, Kubbelys/telys, Luciatog/Lucialys/Lucia",
+      "Fyrverkeri/raketter, Peis/ovn/bål, Stjerner/stjernehimmel, Lyslenke/lysslynge, Refleks, Gatelys/gatelykt, Stjerneskudd, Rudolfs nese/Rudolf, Lommelykt/hodelykt, Lampe/lyspære, Fakkel/fakler",
+      "",
+      "TV/fjernsyn, Mobil/telefon/skjerm, Billys/bil/frontlys/billykter, Sol/sola, Kirke/kirkevinduer, Butikkvindu/butikker, Fyr/fyrtårn, Vinduer/vindu, Fyrstikker/fyrstikk",
+      "Snø/snøen, Øyne/barneøyne, Saltlampe, Brøytebil, Oljelampe/parafinlampe, Skibakke/lysløype, Fly, Trafikklys, Glør/glo, Planeter/Venus/Jupiter/Mars, Skilt/reklame/neonskilt, Sykkellys, Ambulanse/politi/blålys, Komfyr/stekeovn",
+      "Vedovn, Julepynt/julehus",
+      "Karbidlykt, Klokkeradio, Tog, Romstasjonen/ISS/satellitt, Selvlysende stjerner, Batterilys, Diskokule, Ildflue/ildfluer, Kjøleskap, Dagslyslampe/lysterapi, Discolys, Stjerneskuddsverm/meteorer/geminidene, Lavalampe, Hundehalsbånd, Juleby/julemarked, Tårnkran/kran, Gass/propan, Lighter, Ruter, Glorie, Laser, Båt/ferge, Hopptårn/Holmenkollen, Vaskemaskin, Nordstjernen",
+      "Polarstjernen, Marulk, Morild, Perlemorskyer/perlemorsky, Sankt Elms ild, Radiumur, Haloen rundt månen/halo"] },
+    { tekst: "Nevn et land i Europa", svar: [
+      "Norge, Sverige, Danmark, Tyskland",
+      "Frankrike, Spania, Italia, England/Storbritannia/Skottland/Wales",
+      "Finland, Island, Polen, Hellas, Russland, Ukraina",
+      "Portugal, Nederland/Holland, Belgia, Sveits, Østerrike, Irland, Tyrkia",
+      "Kroatia, Ungarn, Tsjekkia, Romania, Estland",
+      "Bulgaria, Latvia, Litauen, Serbia, Albania",
+      "Slovakia, Slovenia, Luxembourg, Malta, Kypros, Monaco",
+      "Belarus/Hviterussland, Bosnia-Hercegovina/Bosnia/Bosnia og Hercegovina, Montenegro, Kosovo, Vatikanstaten/Vatikanet",
+      "Georgia, Andorra, Nord-Makedonia/Makedonia, Armenia, Aserbajdsjan",
+      "Liechtenstein, San Marino, Moldova"] },
+    { tekst: "Nevn en hovedstad i Europa", svar: [
+      "Oslo, Stockholm, København, London, Paris",
+      "Berlin, Roma, Madrid",
+      "Helsinki/Helsingfors, Amsterdam, Aten, Moskva",
+      "Reykjavik, Dublin, Brussel, Lisboa, Warszawa, Wien",
+      "Praha, Budapest, Kyiv/Kiev, Zagreb, Riga, Tallinn",
+      "Bern, Beograd, Bucuresti/Bukarest, Sofia, Vilnius",
+      "Bratislava, Sarajevo, Luxembourg, Monaco, Edinburgh, Cardiff",
+      "Ljubljana, Tirana, Minsk, Nicosia, Skopje",
+      "Valletta, Tbilisi, Pristina, Jerevan, Baku, Belfast",
+      "Podgorica, Chisinau, Vaduz, Andorra la Vella, San Marino"] },
+    { tekst: "Nevn en norsk by", svar: [
+      "Oslo, Bergen, Trondheim",
+      "Stavanger, Tromsø, Kristiansand",
+      "Drammen, Bodø, Ålesund, Fredrikstad, Lillehammer, Hamar",
+      "Molde, Haugesund, Skien, Sandefjord, Tønsberg, Sandnes, Narvik, Alta, Larvik, Moss, Arendal",
+      "Gjøvik, Sarpsborg, Kristiansund, Harstad, Hammerfest, Lillestrøm, Røros",
+      "Kongsberg, Halden, Porsgrunn, Horten, Steinkjer, Elverum, Hønefoss, Levanger, Mo i Rana, Grimstad, Mandal, Florø",
+      "Kirkenes, Namsos, Stjørdalshalsen/Stjørdal, Kongsvinger, Førde, Egersund, Flekkefjord, Farsund, Risør, Kragerø, Notodden, Rjukan, Svolvær, Vadsø, Odda, Drøbak, Ski, Jessheim, Lillesand",
+      "Mosjøen, Finnsnes, Sortland, Otta, Verdalsøra, Holmestrand, Stavern, Askim, Mysen, Orkanger, Raufoss, Brumunddal, Bryne, Vardø, Brønnøysund",
+      "Stord/Leirvik, Vinstra, Moelv, Tvedestrand, Lyngdal, Sauda, Måløy, Ulsteinvik, Åndalsnes, Leknes, Stokmarknes, Brevik, Langesund, Stathelle, Svelvik, Åsgårdstrand, Kopervik, Fauske, Sandnessjøen, Honningsvåg, Fosnavåg",
+      "Kolvereid, Skudeneshavn, Åkrehamn, Jørpeland"] },
+    { tekst: "Nevn en fisk", svar: [
+      "Laks, Torsk",
+      "Ørret, Hai, Makrell, Sei",
+      "Sild, Gjedde, Abbor",
+      "Kveite, Hyse/kolje, Tunfisk, Ål, Gullfisk, Steinbit, Uer, Rødspette, Røye, Sardin, Ansjos",
+      "Breiflabb, Sverdfisk, Pirania/piraja, Klovnefisk, Sjøhest, Rognkjeks",
+      "Brisling, Lange, Brosme, Lyr, Piggvar, Sik, Karpe, Rokke, Flyndre, Harr, Lodde, Malle, Håkjerring",
+      "Horngjel, Lomre, Mort, Lake, Tunge/sjøtunge, Havabbor, Dorade, Pangasius, Tilapia, Stør, Berggylt, Pigghå, Blåkveite, Guppy, Barrakuda, Brugde, Månefisk, Skate",
+      "Brasme, Hvitting",
+      "Smørflyndre, Kolmule, Vassild, Suter, Krøkle, Gapeflyndre, Kulefisk, Lysing, Blåstål, Taggmakrell, Marulk, Knurr, Havkaruss, Lagesild, Skolest, Havål",
+      "Sypike, Vederbuk, Hornulke, Tangsprell, Havmus, Panserulke, Glassål, Ørekyt, Stingsild"] },
+    { tekst: "Nevn en frukt eller et bær", svar: [
+      "Eple, Banan, Appelsin",
+      "Pære, Jordbær, Druer/drue",
+      "Bringebær, Blåbær, Kiwi, Sitron",
+      "Mango, Ananas, Plomme, Fersken, Melon/vannmelon/honningmelon, Kirsebær, Klementin/mandarin, Moreller/morell, Lime, Multe",
+      "Tyttebær, Granateple, Avokado, Kokosnøtt, Rosin",
+      "Nektarin, Aprikos, Grapefrukt, Rips, Solbær, Stikkelsbær, Bjørnebær, Pasjonsfrukt, Papaya, Fiken, Daddel, Tranebær",
+      "Litchi, Dragefrukt/pitahaya, Guava, Persimon/sharon/kaki, Stjernefrukt/karambola, Krekling, Hyllebær, Nypebær/nype, Markjordbær, Pomelo, Durian, Rognebær, Oliven, Physalis, Blokkebær",
+      "Acai, Gojibær",
+      "Kumquat, Kvede, Boysenbær, Skrubbær, Aronia, Havtorn/tindved, Tamarind, Satsuma, Morbær, Jackfrukt, Einebær, Mirabell, Blodappelsin, Kaktusfiken, Slåpetorn",
+      "Rambutan, Mangostan, Åkerbær, Mispel, Cherimoya, Salak, Longan, Teiebær"] },
+    { tekst: "Nevn en grønnsak", svar: [
+      "Gulrot, Agurk, Tomat, Brokkoli",
+      "Paprika, Salat, Potet, Løk/rødløk/gul løk",
+      "Blomkål, Mais, Kål/hodekål, Erter/sukkererter",
+      "Spinat, Squash/zucchini/sukini, Purre/purreløk, Hvitløk, Rosenkål, Kålrot/kålrabi, Reddik, Rødkål, Bønner, Vårløk, Sjalottløk",
+      "Aubergine/eggplante, Asparges, Gresskar",
+      "Selleri/stangselleri, Rødbete/bete, Grønnkål, Søtpotet, Nepe, Ruccola/rukola, Isbergsalat, Pastinakk, Chili, Ingefær, Romanosalat",
+      "Fennikel, Artisjokk, Sellerirot, Kinakål, Pak choi/bok choy, Persillerot, Jordskokk, Pepperrot, Edamame, Spisskål, Rabarbra, Karse",
+      "",
+      "Mangold, Endive/sikori, Savoykål, Butternut, Radicchio, Feldsalat/vårsalat, Knutekål, Yams, Kassava/maniok, Romanesco, Okra, Løpstikke",
+      "Skorsonerrot, Havrerot, Daikon, Kardon, Stikkelsnepe"] },
+    { tekst: "Nevn et musikkinstrument", svar: [
+      "Gitar, Piano/klaver/flygel, Trommer/tromme/slagverk",
+      "Fiolin, Fløyte/tverrfløyte, Trompet",
+      "Bass/bassgitar, Saksofon, Trekkspill",
+      "Cello, Blokkfløyte, Klarinett, Trombone, Tuba, Orgel, Harpe, Ukulele, Xylofon, Keyboard/synthesizer/synth, Munnspill, Hardingfele/fele, Banjo",
+      "Bjelle",
+      "Kontrabass, Obo, Fagott, Bratsj, Tamburin, Triangel, Sekkepipe, Mandolin, Waldhorn/horn, Kornett, Panfløyte, Maracas, Cembalo, Pauke, Cymbal, Gong",
+      "Djembe, Bongotrommer/bongo, Didgeridoo, Kastanjetter, Munnharpe, Lur/neverlur, Marimba, Sitar, Lutt, Langeleik, Barytonhorn/baryton/eufonium, Piccolofløyte/piccolo, Bukkehorn, Kazoo, Cajon, Klokkespill, Balalaika, Vuvuzela",
+      "",
+      "Vibrafon, Althorn, Engelskhorn, Flygelhorn, Kalimba, Steeltromme/steelpan, Bouzouki, Okarina, Melodika, Sousafon, Lyre, Sag, Runebomme, Kantele, Vaskebrett, Nyckelharpa/nøkkelharpe, Dulcimer, Conga, Theremin, Dreielire",
+      "Celesta, Psalter/psalmodikon, Krumhorn, Serpent, Hang, Ondes Martenot, Glassharmonika"] },
+    { tekst: "Nevn en fugl som finnes i Norge", svar: [
+      "Måke, Kråke, Skjære",
+      "Ørn/havørn/kongeørn, Due, Spurv/gråspurv, And/stokkand, Ugle",
+      "Kjøttmeis, Blåmeis, Svane, Svale/låvesvale",
+      "Dompap, Ravn, Lundefugl/lunde, Hakkespett/flaggspett, Gjøk, Rype/lirype/fjellrype, Gås/grågås, Trost/svarttrost/gråtrost, Linerle, Falk/jaktfalk, Hauk/hønsehauk, Stær, Tiur/storfugl, Orrfugl/orrhane",
+      "Rødstrupe, Tjeld, Meis/granmeis",
+      "Trane, Terne/rødnebbterne, Ærfugl, Hegre/gråhegre, Kaie, Fasan, Lerke/sanglerke, Vipe, Bokfink, Spurvehauk, Hubro, Skarv/storskarv/toppskarv, Havsule, Alke, Fiskeørn, Sidensvans, Tårnfalk, Kanadagås",
+      "Alkekonge, Jerpe, Lomvi, Krykkje, Spove/storspove/småspove, Heilo, Grønnfink, Fossekall, Lom/storlom/smålom, Nøtteskrike, Lavskrike, Rugde, Musvåk, Vandrefalk, Gulspurv, Snøspurv, Spettmeis, Perleugle, Kattugle, Snøugle, Stork, Svartbak, Nattergal, Fuglekonge",
+      "Laksand, Tårnseiler, Fjellvåk, Grankorsnebb/korsnebb, Løvsanger, Toppmeis, Stillits, Grønnsisik",
+      "Svarthvit fluesnapper/fluesnapper, Teist, Kvinand, Grønnspett, Svartspett, Trekryper, Havhest, Steinvender, Fjæreplytt, Havelle, Toppand, Krikkand, Dvergfalk, Tyvjo, Storjo, Gjerdesmett, Dverggås, Brushane, Bekkasin, Sivspurv, Gravand, Rosenfink, Gråsisik, Vannrikse, Tornskate",
+      "Svømmesnipe, Myrrikse, Vendehals, Boltit, Nattravn, Lappfiskand, Sivhauk, Konglebit"] },
+    { tekst: "Nevn et vilt pattedyr i Norge", svar: [
+      "Elg, Bjørn, Rev/rødrev",
+      "Ulv, Hjort, Rein/reinsdyr, Hare",
+      "Rådyr, Gaupe, Ekorn, Isbjørn",
+      "Jerv, Grevling, Bever, Mus/skogmus/husmus, Pinnsvin, Sel/steinkobbe/kobbe, Hval, Rotte, Oter, Fjellrev",
+      "Moskus, Hvalross, Spekkhogger, Kanin",
+      "Mår, Lemen, Røyskatt, Flaggermus, Villsvin, Nise, Delfin, Mink, Spermhval, Vågehval, Knølhval",
+      "Snømus, Dåhjort, Spissmus, Ilder, Havert, Finnhval, Blåhval, Narhval, Bisamrotte, Mårhund",
+      "",
+      "Vånd, Klatremus/rødmus, Grønlandssel, Ringsel, Hvithval, Markmus, Klappmyss, Storkobbe, Grindhval, Grønlandshval, Seihval, Nebbhval, Fjellmarkmus, Muflon",
+      "Bjørkemus, Dvergspissmus, Brunlangøre, Storflaggermus, Taigaspissmus, Vannspissmus, Nordflaggermus"] },
+    { tekst: "Nevn et treslag", svar: [
+      "Gran, Furu, Bjørk",
+      "Eik, Palme",
+      "Osp, Lønn, Bøk",
+      "Ask, Selje, Hassel, Or/gråor/svartor, Rogn, Alm, Pil, Epletre/eple, Lind, Barlind, Einer",
+      "Lerk, Kastanje/hestekastanje",
+      "Edelgran, Teak, Mahogni, Hegg, Oliventre/oliven, Valnøtt, Ibenholt, Sypress, Seder, Balsa, Bambus, Kirsebærtre/kirsebær, Kristtorn, Plommetre/plomme, Pæretre",
+      "Akasie, Eukalyptus, Platan, Poppel, Sequoia/rødtre/mammuttre, Sitrontre, Appelsintre, Magnolia, Sitka/sitkagran, Syrin, Baobab/apebrødtre, Pinje, Bonsai, Tuja, Nordmannsgran",
+      "",
+      "Contortafuru, Agnbøk, Hemlokk, Ginkgo/tempeltre, Gullregn, Palisander, Hickory, Douglasgran, Robinia, Mandeltre, Fikentre, Laurbær, Istervier, Svartvier, Mangrove, Araukaria/apetre, Asal, Hyll",
+      "Sølvasal, Gummitre, Dragetre, Amerikansk tulipantre/tulipantre, Trollhassel, Merbau, Paulownia"] },
+    { tekst: "Nevn noe man kan ha på pizza", svar: [
+      "Ost, Skinke, Pepperoni",
+      "Tomatsaus/tomat, Kjøttdeig, Ananas, Sopp/sjampinjong",
+      "Løk/rødløk, Paprika, Bacon, Mais",
+      "Kylling, Oliven, Mozzarella, Salami, Oregano, Biff/biffkjøtt, Rømmedressing/dressing, Jalapeño, Hvitløk, Basilikum",
+      "Ruccola, Parmaskinke/prosciutto, Kebab/kebabkjøtt",
+      "Parmesan, Tacokjøtt/taco, Skalldyr/reker/reke, Ansjos, Tunfisk, Chili, Spinat, Fetaost/feta, Spekeskinke, Pesto, Pølse, Chorizo, Nachos, Barbecuesaus/bbq",
+      "Soltørkede tomater/soltørket tomat, Gorgonzola/blåmuggost, Cherrytomater/cherrytomat, Artisjokk, Kapers, Egg, Potet, Chevre/geitost, Burrata, Ricotta, Trøffel/trøffelolje, Aubergine, Squash, Asparges, Honning, Creme fraiche, Pulled pork, Laks",
+      "",
+      "Nduja, Pære, Fiken, Banan, Blåskjell, Mascarpone, Pinjekjerner, Valnøtter, Brokkoli, Kantarell, Purre, Mortadella, Pastrami, Taleggio, Timian, Brunost",
+      "Pistasj/pistasjnøtter, Reinsdyrkjøtt/reinskav/rein, Blekksprut, Kimchi, Dadler, Surkål"] },
+    { tekst: "Nevn et krydder eller en urt", svar: [
+      "Salt, Pepper/svart pepper/hvit pepper",
+      "Oregano, Basilikum, Kanel, Chili",
+      "Paprika/paprikapulver, Karri, Timian",
+      "Rosmarin, Dill, Persille, Gressløk, Ingefær, Hvitløk/hvitløkspulver, Vanilje, Koriander, Mynte, Kardemomme",
+      "Spisskummen/kummin, Gurkemeie",
+      "Muskat/muskatnøtt, Nellik, Laurbær/laurbærblad, Safran, Karve, Salvie, Estragon, Kajennepepper/cayennepepper/cayenne, Stjerneanis, Garam masala, Sitronpepper, Sennep/sennepsfrø, Løkpulver",
+      "Merian, Fennikel/fennikelfrø, Anis, Allehånde, Sitrongress, Einebær, Sitronmelisse, Sesamfrø, Ramsløk, Harissa, Wasabi, Lavendel",
+      "",
+      "Løpstikke, Kjørvel, Bukkehornkløver, Pors, Sar, Za'atar, Rosépepper, Isop, Malurt, Sumak, Kvann",
+      "Muskatblomme, Asafoetida, Tonkabønne, Galangarot, Nigellafrø, Sichuanpepper"] },
+    { tekst: "Nevn en ost", svar: [
+      "Brunost/geitost, Norvegia, Jarlsberg",
+      "Mozzarella, Cheddar, Parmesan/parmigiano",
+      "Brie, Fetaost/feta, Gulost/hvitost, Synnøve/Synnøve Finden",
+      "Blåmuggost/blåost, Camembert, Cottage cheese, Kremost/Philadelphia, Gamalost/gammelost, Halloumi, Smøreost, Edamer, Gouda",
+      "Chevre, Sveitserost/emmentaler",
+      "Gorgonzola, Roquefort, Nøkkelost, Manchego, Mascarpone, Ricotta, Gruyere, Ridderost, Port Salut, Burrata, Pultost, Snøfrisk, Pecorino",
+      "Primost, Gräddost, Stilton, Norzola, Danablu, Havarti, Grana Padano, Cream cheese, Provolone, Kraftkar, Raclette, Pepper Jack, Västerbotten, Monterey Jack, Saint Agur",
+      "Prim",
+      "Tilsiter, Appenzeller, Comte, Selbu blå, Taleggio, Holtefjell, Paneer, Fontina, Dronningost, Balsfjordost, Skjørost, Castello, Reblochon, Vacherin, Munster, Boursin, Limburger",
+      "Fønix, Morbier, Scamorza, Wensleydale, Tête de Moine, Époisses, Gjetost fra Undredal/Undredalsost"] },
+    { tekst: "Nevn en hunderase", svar: [
+      "Labrador, Puddel",
+      "Schäfer/schæfer, Golden retriever/golden, Bulldogg/engelsk bulldogg/fransk bulldogg, Chihuahua/chiwawa/siwawa",
+      "Border collie, Dachs/grevlinghund, Husky/siberian husky",
+      "Mops, Rottweiler, Beagle, Dalmatiner, Boxer, Cocker spaniel/cocker, Elghund/norsk elghund, Collie, Sankt bernhard/st. bernhard, Grand danois, Doberman, Pitbull",
+      "",
+      "Gordonsetter, Irsk setter/setter, Engelsk setter, Newfoundlandshund/newfoundland, Alaska malamute/malamute, Berner sennenhund, Schnauzer, Buhund/norsk buhund, Yorkshireterrier, Jack russell/jack russell terrier, Samojed, Pomeranian, Cavalier king charles spaniel/cavalier, Shih tzu, Greyhound, Labradoodle",
+      "Vorsteh, Pekingeser, Australian shepherd, Springer spaniel, Flatcoated retriever, Bichon frisé/bichon, Leonberger, Malteser, West highland terrier/westie, Cockapoo, Rhodesian ridgeback, Papillon, Basset/basset hound, Corgi/welsh corgi, Shar pei, Chow chow, Shiba inu/shiba, Sheltie/shetland sheepdog, Lundehund/norsk lundehund",
+      "Whippet, Akita, Finsk lapphund/lapphund, Mastiff, Blodhund, Pointer, Staffordshire bullterrier, Bullterrier, Grønlandshund",
+      "Afghansk mynde, Irsk ulvehund, Weimaraner, Vizsla, Airedaleterrier, Islandsk fårehund, Breton, Dunker, Bullmastiff, Havanais, Belgisk fårehund/malinois, Lagotto, Hovawart, Dvergpinscher, Spansk vannhund, Jämthund, Coton de tulear, Karelsk bjørnehund, Basenji, Saluki",
+      "Komondor, Haldenstøver, Hygenhund, Puli, Xoloitzcuintle, Mudi, Azawakh"] },
+    { tekst: "Nevn en ballidrett", svar: [
+      "Fotball, Håndball, Basketball/basket",
+      "Tennis, Volleyball",
+      "Golf, Amerikansk fotball",
+      "Baseball, Rugby, Bordtennis/pingpong, Sandvolleyball/beachvolleyball, Innebandy, Bowling, Cricket, Padel/padeltennis, Landhockey",
+      "Squash",
+      "Biljard/snooker/pool, Vannpolo, Bandy, Softball, Futsal, Boccia, Slåball/rundball, Kanonball, Stikkball, Polo, Minigolf",
+      "Petanque/boule, Strandhåndball, Lacrosse, Krokket, Australsk fotball, Fotballgolf, Rullestolbasket, Pickleball, Rumpeldunk",
+      "",
+      "Racketball, Nettball, Hurling, Goalball, Gælisk fotball, Paintball, Beachtennis, Teqball, Rullestolrugby, Korfball",
+      "Sepak takraw, Kinball, Pelota/jai alai, Tchoukball, Fistball/faustball, Bossaball"] },
+    { tekst: "Nevn en animasjonsfilm", svar: [
+      "Frost/Frozen/Frost 2, Løvenes konge, Shrek",
+      "Toy Story, Askepott, Snøhvit/Snøhvit og de syv dvergene",
+      "Oppdrag Nemo/Finding Nemo/Nemo, Den lille havfruen, Aladdin",
+      "Bambi, Biler/Cars, Minions, Vaiana/Moana, Jungelboken, Pinocchio, Dumbo, Istid/Ice Age, Skjønnheten og udyret, Peter Pan, Monsterbedriften/Monsters Inc, Flåklypa Grand Prix/Flåklypa, Grusomme meg/Despicable Me, Madagaskar, Kung Fu Panda, Encanto",
+      "Ratatouille, Se opp/Up, Innsiden ut/Inside Out, Tarzan, To på rømmen/Tangled/Rapunzel, 101 dalmatinere, Lady og Landstrykeren, Dragetreneren/How to train your dragon",
+      "Wall-E, De utrolige/The Incredibles, Mulan, Pocahontas, Zootropolis/Zootopia, Aristokattene, Robin Hood, Coco, Ringeren i Notre Dame, Herkules, Alice i Eventyrland, Tornerose, Trolls, Modig/Brave, Syng/Sing, Polarekspressen, Super Mario Bros/Super Mario",
+      "Spider-Man: Into the Spider-Verse/Spider-Man, Luca, Simpsons/Simpsons-filmen, Lego-filmen/The Lego Movie, Oppdrag Dory/Finding Dory, Rio, Min nabo Totoro/Totoro, Bee Movie, Rødt/Turning Red, Soul, Elementært/Elemental, Megamind, Happy Feet, Hotell Transylvania, Prinsessen og frosken, Et småkryps liv/Småkryp, Fantasia, Lilo og Stitch/Lilo & Stitch, Klaus, Hakkebakkeskogen/Dyrene i Hakkebakkeskogen, Solan og Ludvig, Pus med støvler",
+      "Rive-Rolf/Wreck-It Ralph, Raya, Wish, Asterix",
+      "Chihiro og heksene/Chihiro, Vilddyr i byen, Anastasia, Big Hero 6, Bernard og Bianca, Oliver og gjengen, Coraline, Corpse Bride/Likbruden, Wallace og Gromit, Chicken Run/Flukten fra hønsegården, Migration, Over the moon, Flow, Antz, Sverdet i steinen, Horton, The Wild Robot/Roboten Roz, Den store dinosauren, Prinsesse Mononoke, Det levende slottet, Keiserens nye stil/Keiserens nye klær",
+      "Mitt liv som zucchini, Persepolis, Taran og den magiske gryte, Vindens dal/Nausicaä, Den siste enhjørningen, Havets sang/Song of the Sea"] },
+    { tekst: "Nevn et grunnstoff", svar: [
+      "Oksygen, Hydrogen, Gull",
+      "Jern, Karbon, Sølv",
+      "Helium, Nitrogen",
+      "Kobber, Natrium, Kalsium, Aluminium, Klor, Uran, Bly, Kvikksølv, Sink, Magnesium, Litium, Kalium, Neon",
+      "Fluor, Svovel",
+      "Jod, Fosfor, Silisium, Titan, Nikkel, Platina, Tinn, Krom, Kobolt, Argon, Plutonium, Radium, Wolfram, Radon, Arsen",
+      "Mangan, Krypton, Xenon, Brom, Bor, Beryllium, Selen, Vanadium, Barium, Kadmium, Palladium, Polonium, Thorium, Cesium, Einsteinium, Nobelium",
+      "Strontium, Gallium, Germanium, Iridium, Osmium, Vismut, Antimon, Molybden, Neodym, Americium, Curium, Francium, Rubidium, Europium",
+      "Zirkonium, Scandium, Niob, Indium, Tantal, Rhodium, Ruthenium, Lantan, Cerium, Fermium, Neptunium, Tellur, Thallium, Yttrium, Rhenium, Hafnium, Astat, Californium, Lawrencium, Mendelevium, Bohrium, Copernicium, Oganesson, Tenness",
+      "Samarium, Gadolinium, Terbium, Erbium, Ytterbium, Lutetium, Promethium, Berkelium, Actinium, Flerovium, Nihonium, Moscovium, Livermorium, Praseodym, Dysprosium, Protactinium, Thulium, Holmium, Rutherfordium, Dubnium, Seaborgium, Hassium, Meitnerium, Darmstadtium, Røntgenium"] },
+    { tekst: "Nevn et verktøy", svar: [
+      "Hammer, Sag/håndsag",
+      "Skrutrekker/skrujern, Drill/bormaskin, Kniv",
+      "Tang, Øks, Skiftenøkkel",
+      "Skrumaskin/skrudrill, Målebånd/meterstokk/tommestokk, Vater, Spade, Meisel/hoggjern, Motorsag, Fil, Stikksag, Saks, Høvel, Umbrakonøkkel/unbrakonøkkel/unbrako, Fastnøkkel",
+      "Brekkjern/kubein, Slipemaskin, Nebbtang, Rive/rake, Pensel, Sandpapir, Multiverktøy",
+      "Vinkelsliper, Spikerpistol, Sirkelsag, Baufil, Avbitertang/avbiter, Pipenøkkel/pipesett, Slegge, Rørtang, Loddebolt, Limpistol, Stiftepistol, Vinkel, Murskje, Gjærsag, Jekk",
+      "Hakke, Tvinge/skrutvinge, Multimeter, Bits, Skrustikke, Knipetang, Skyvelære, Momentnøkkel, Dor, Trekniv/tollekniv, Klubbe, Sparkel, Bor, Kappsag, Ljå, Sigd, Båndsag, Passer, Polygrip/vannpumpetang, Spett",
+      "",
+      "Popnagletang/nagletang, Avisoleringstang, Fres/overfres, Kjørner, Dreiebenk, Løvsag, Torx/torxnøkkel, Rettholt, Krittsnor, Lodd, Rubank, Hullsag, Barkespade, Blåselampe, Gjengetapp, Syl",
+      "Båndkniv, Navar, Ripmål/strekmål, Teksel"] },
+    { tekst: "Nevn en norsk øy eller øygruppe", svar: [
+      "Lofoten, Svalbard/Spitsbergen",
+      "Hitra, Tjøme, Karmøy, Senja",
+      "Frøya",
+      "Sotra, Askøy, Hvaler, Andøya, Jan Mayen, Vesterålen, Nøtterøy, Bjørnøya, Stord, Bømlo, Kvaløya",
+      "Ringvassøya, Austvågøy, Vestvågøy, Moskenesøya, Bokn, Sandøya, Håøya, Bolærne, Malmøya, Ormøya, Bleikøya, Nakholmen, Langåra, Vågsøy",
+      "Magerøya, Hinnøya, Træna, Røst, Værøy, Smøla, Jeløya, Runde, Utsira, Tautra, Vega, Utøya, Langøya, Hovedøya",
+      "Kirkøy, Sørøya, Tromøya, Justøya, Hisøy, Tysnes/Tysnesøya, Osterøy, Bouvetøya, Munkholmen, Averøy/Averøya, Radøy, Rennesøy, Kvitsøy, Tromsøya, Gressholmen, Lindøya, Leka, Vikna, Jomfruland, Sommarøy",
+      "Bremanger/Bremangerlandet, Finnøy, Flekkerøy, Borgundøya",
+      "Giske, Godøy, Vigra, Dønna, Lovund, Myken, Fleinvær, Husøy, Seiland, Stjernøya, Ona, Sula, Selja, Kinn, Hopen, Kong Karls Land, Arnøya, Skjervøy, Ombo, Andørja, Rolla, Hadseløya, Gimsøya, Flakstadøya, Tustna, Gurskøy, Hareidlandet, Fedje, Huftarøy, Hidra, Barentsøya, Edgeøya, Nordaustlandet, Veierland, Valderøya, Grip",
+      "Halsnøy, Edøya, Veiholmen, Skåtøy, Peter 1.s øy/Peter I øy, Karlsøya, Reinøya, Vannøya, Ingøya, Rolvsøya, Hjelmsøya, Vardøya, Alsten, Tomma, Otrøya, Gossen, Håja, Fjørtoft, Harøya, Lepsøya, Husvær, Kvitøya, Sklinna, Hernyken, Bulandet"] },
+    { tekst: "Nevn en dans", svar: [
+      "Ballett, Vals",
+      "Hiphop, Salsa, Swing, Tango",
+      "Samba, Rumba, Jive, Paso doble",
+      "Breakdance/breaking, Cha cha cha/cha-cha, Polka, Jazzdans/jazz, Ringdans, Discodans/disco, Line dance/linedance, Quickstep, Magedans, Stepping/steppdans/stepp, Flamenco, Halling, Macarena",
+      "",
+      "Foxtrot/slowfox, Reinlender, Springar/springleik, Pardans, Limbo, Zumba, Twist, Folkedans, Moderne dans/modern, Streetdance/street, Rock and roll/rock'n'roll/rock, Irsk dans/riverdance",
+      "Lindy hop, Bachata, Charleston, Bugg, Lambada, Can-can/cancan, Twerking/twerk, Reggaeton, Ballroom, Contemporary/samtidsdans, Gangnam Style, Floss, Freestyle, Mambo, Gangar, Pols, Bolero, Hula, Moonwalk, Haka, Poledance",
+      "Afro, Snurredans, Bollywood, Headbanging, Pogo, Dabbing/dab, Shuffle",
+      "Kizomba, Merengue, Mazurka, Boogie woogie, Krumping, Dancehall, Wienervals, Menuett, Kadrilj, Capoeira, Locking, Popping, Voguing, Rudl, Feier, Squaredance, Balboa, West coast swing, Zouk, Kossakkdans/kosakkdans, Sirtaki, Tarantella",
+      "Seksmannsril, Barynya, Forró, Galopp, Sarabande, Kathak, Jitterbug, Écossaise, Polonaise, Gavotte"] },
+    { tekst: "Nevn et brettspill eller kortspill", svar: [
+      "Monopol, Ludo, Sjakk",
+      "Yatzy, Uno, Vri åtte, Poker",
+      "Scrabble, Ticket to Ride, Fisk, President, Stratego, Blackjack",
+      "Trivial Pursuit, Alias, Kabal, Cluedo, Den forsvunne diamant, Settlers/Catan, Dam, Stigespill, Risk, Memory, Gris, Amerikaner, Krig, Geni, Bezzerwizzer",
+      "Bondebridge, Time's Up, Yahtzee, Wordfeud",
+      "Bridge, Kinasjakk, Backgammon, Casino, Svarteper, Idiot, Carcassonne, Jenga, Pictionary, Senkeskip/slagskip, Rummikub, Olsen/Olsen Olsen, Hjerter, Codenames, Bingo, Domino, Fire på rad/4 på rad, Twister",
+      "Go, Othello, Gin rummy/rummy, Skip-Bo, Exploding Kittens, Sequence, Mølle, Cards Against Humanity, Wingspan, Dixit, Phase 10, Munchkin, Pandemic, Hint, Dobble, Qwirkle, Azul, Magic/Magic the Gathering, Pokémon, Mahjong, Mastermind, Labyrint/labyrinten, Finans, Gjett hvem/hvem er hvem, Operasjon, Mattis",
+      "Hotell, Spar dame, Set, Sorry, Concept, Sushi Go, Blokus",
+      "Gloomhaven, Kingdomino, Agricola, Splendor, Terraforming Mars, Axis & Allies, Canasta, Cribbage, Whist, Piquet, Hive, Diplomacy, Dominion, 7 Wonders, 6 nimmt, Hanabi, Scotland Yard, Halma, Bohnanza, Coup, Secret Hitler, Love Letter, Arkham Horror, Betrayal, Root, Scythe, Everdell, Ark Nova, Cascadia, Wavelength, Ubongo, Skat, Pit, Kalaha/mancala, Shogi, Hnefatafl, Puerto Rico",
+      "Femkort/fem kort, Brass Birmingham, Twilight Imperium, Senet, Tarokk, Xiangqi"] },
+    { tekst: "Nevn en norsk statsminister, nå eller før", svar: [
+      "Jonas Gahr Støre/Støre, Erna Solberg/Solberg/Erna",
+      "Jens Stoltenberg/Stoltenberg/Jens, Gro Harlem Brundtland/Brundtland/Gro",
+      "Kjell Magne Bondevik/Bondevik",
+      "Einar Gerhardsen/Gerhardsen, Kåre Willoch/Willoch, Thorbjørn Jagland/Jagland",
+      "Jan P. Syse/Syse/Jan Syse",
+      "Per Borten/Borten, Odvar Nordli/Nordli, Trygve Bratteli/Bratteli, Lars Korvald/Korvald, Christian Michelsen/Michelsen",
+      "Johan Nygaardsvold/Nygaardsvold, Oscar Torp/Torp, Johan Sverdrup/Sverdrup, John Lyng/Lyng, Gunnar Knudsen/Knudsen",
+      "",
+      "Johan Ludwig Mowinckel/Mowinckel, Jens Hundseid/Hundseid, Peder Kolstad/Kolstad, Christopher Hornsrud/Hornsrud, Ivar Lykke/Lykke, Otto Blehr/Blehr, Francis Hagerup/Hagerup, Johannes Steen/Steen, Emil Stang/Stang",
+      "Frederik Stang, Wollert Konow/Konow, Jørgen Løvland/Løvland, Christian Selmer/Selmer, Jens Bratlie/Bratlie, Otto Bahr Halvorsen/Halvorsen, Abraham Berge/Berge, Christian Schweigaard/Schweigaard"] },
+    { tekst: "Nevn en gresk eller norrøn gud", svar: [
+      "Tor/Thor, Odin",
+      "Loke, Zevs/Zeus, Frøya/Freya",
+      "Poseidon, Balder",
+      "Hades, Frøy/Frey, Afrodite, Athene/Athena, Apollon/Apollo, Ares, Hermes, Frigg, Hera, Tyr, Dionysos",
+      "Heimdall/Heimdal, Hel",
+      "Artemis, Hefaistos, Idunn, Njord, Brage, Eros, Nike, Siv, Demeter, Kronos, Gaia/Gaea",
+      "Ull, Vidar, Hod/Høder, Persefone, Pan, Helios, Morfeus, Nemesis, Uranos, Skade/Skadi, Ran, Nanna, Atlas, Prometevs/Prometheus, Triton, Ægir",
+      "",
+      "Vale/Våle, Hestia, Hypnos, Eos, Selene, Forsete, Asklepios, Iris, Thanatos, Eris, Hebe, Rhea, Okeanos, Nyx, Hekate, Høne, Vile, Ve, Sigyn, Saga, Eir, Gjevjon/Gefion, Kvase, Tyche, Themis, Jord, Hermod, Magne",
+      "Aiolos, Notos, Fulla, Boreas, Zefyros, Mode, Gerd, Lodur, Priapos, Hygieia"] },
+    { jul: true, tekst: "Nevn noe man spiser eller drikker til jul", svar: [
+      "Ribbe, Pinnekjøtt",
+      "Pepperkaker/pepperkake, Riskrem, Gløgg, Lutefisk, Marsipan/marsipangris",
+      "Julebrus, Risgrøt/risengrynsgrøt/julegrøt, Krumkaker/krumkake, Goro, Sirupssnipper/sirupssnipp, Serinakaker/serinakake, Smultringer/smultring, Lefse",
+      "Akevitt, Kalkun, Surkål, Rødkål, Klementiner/klementin/mandarin, Juleøl, Medisterkaker/medisterkake, Julepølse, Multekrem/multer, Sjokolade/konfekt, Julekake, Poteter/potet, Kålrabistappe/kålrotstappe, Nøtter",
+      "Kakemenn/kakemann, Julemarsipan, Mandel, Vaniljesaus, Vafler, Pepperkakehus",
+      "Torsk, Juleskinke/skinke, Rakfisk, Sylte, Berlinerkranser/berlinerkrans, Sandkaker/sandkake, Fattigmann, Tyttebær/tyttebærsyltetøy, Sild, Rull/lammerull, Dadler, Kransekake, Karamellpudding, Tilslørte bondepiker, Gravlaks, Røkelaks, Lussekatter/lussekatt",
+      "Brune pinner, Kokosmakroner/kokosmakron, Brun saus/saus, Kringle, Hjortetakk, Appelsin, Sukkertøystang, Iskrem/is, Svisker/sviske, Rosenkål, Waldorfsalat, Delfiakake/delfia, Toffifee, After Eight, Leverpostei, Smalahove, Fenalår, Rype, And, Gås, Knekk/mandelknekk/julekaramell, Spekekjøtt/spekemat, Reker, Solo",
+      "",
+      "Julestollen/stollen, Ansjos, Rosiner, Peppernøtter, Fiken, Hjort, Pannacotta, Panettone, Eggelikør/eggnog, Portvin, Boknafisk, Kalvedans, Ertestuing, Skuffkaker/skuffkake, Bordstabler/bordstabelbakkels, Klippfisk, Kveite, Persesylte, Nøttestek, Vørterkake/vørterbrød",
+      "Mølje, Blodklubb, Labskaus/lapskaus, Smørbukk"] }
+  ]
+};
+
+/* ═════════════════════════ LAGRING ═════════════════════════ */
+const $=s=>document.querySelector(s),app=$("#app"),kopi=o=>JSON.parse(JSON.stringify(o));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
+const les=k=>{try{return JSON.parse(localStorage.getItem("dypdykk."+k))}catch{return null}};
+const skriv=(k,v)=>{try{localStorage.setItem("dypdykk."+k,JSON.stringify(v))}catch{}};
+let lop=Date.now();const nyId=()=>"s"+(lop++).toString(36),N=KONFIG.nivaer.length;
+// Tekster fra eldre utgaver av spillet. Er de ikke endret av dere, byttes de ut
+const GAMLE={"hjelp1": ["Dere får {antall} spørsmål og {sekunder} sekunder på hvert. Det første svaret vi godkjenner, teller."], "mente": ["Vi skjønte at dere mente {svar}"], "ingress": ["Det første dere kommer på, er sjelden det dypeste."], "ingenSvar": ["Ingen svar"], "ukjent": ["Den har vi ikke på lista. Prøv et annet svar!"], "passert": ["Dere passerte {meter} meter: {sted}."], "tidUte": ["Lysene er slukket!", "Tom for luft!"], "nesteSpiller": ["Neste spiller"], "hvem": ["Hvem skal dykke?"], "hjelp2": ["Jo færre som ville kommet på svaret, jo dypere dykker dere.", "Jo færre som ville kommet på svaret, jo dypere dykker dere. Små skrivefeil gjør ingenting."], "sluttTittel": ["Så dypt kom dere"], "hoppOver": ["Hopp over"], "tittel": ["Dypdykk", "Juledykk"], "tomt": ["Skriv noe først."], "kopier": ["Kopier resultatet"], "skjonner": ["Skjønner!"], "sluttBunn": ["Dere nådde havbunnen. Dypere går det ikke an å komme!"], "hoppet": ["Vi hopper videre"], "toppliste": ["Toppliste"], "ingressPerle": ["Fem spørsmål, fem perler."], "videre": ["Videre"], "perleFunnet": ["Dere fant perla!"], "perlaVar": ["Perla var {svar}"], "sluttNull": ["Dere holdt dere tørre denne gangen."], "hjelpSvar": ["Hund, Kanin, Undulat, Skilpadde, Chinchilla", "Nisselue, Julekule, Rødkål, Amaryllis, Dompap"], "tomListe": ["Ingen har dykket ennå. Bli den første!"], "svar": ["Dykk"], "start": ["Start dagens dykk"], "felt": ["Skriv ett svar"], "startNytt": ["Ta et nytt dykk"], "tilSlutt": ["Se hvor dypt dere kom"], "hjelpEksempel": ["Nevn et kjæledyr", "Nevn noe som er rødt i jula"], "hjelpTittel": ["Slik spiller dere"], "menteDere": ["Mente dere {svar}?"], "dagens": ["Dagens dykk: {meter} m"]};
+function rens(d){ // slår lagret innhold sammen med standarden og tåler rare filer
+  const s=kopi(KONFIG),u={regler:{...s.regler},tekster:{...s.tekster}};d=d&&typeof d==="object"?d:{};
+  for(const k in s.regler)if(typeof d.regler?.[k]===typeof s.regler[k])u.regler[k]=d.regler[k];
+  const t=(k,a,b)=>u.regler[k]=Math.min(b,Math.max(a,Math.round(+u.regler[k]||s.regler[k])));t("sekunder",30,600);t("antall",1,15);u.regler.julesporsmal=Math.min(15,Math.max(0,Math.round(+u.regler.julesporsmal)||0));
+  for(const k in s.tekster)if(typeof d.tekster?.[k]==="string"&&!(d.v!==3&&GAMLE[k]?.includes(d.tekster[k])))u.tekster[k]=d.tekster[k];
+  u.nivaer=s.nivaer.map((n,i)=>{const g=d.v===3?d.nivaer?.[i]:null;return{navn:String(g?.navn??n.navn),rein:Math.min(20,Math.max(0,Math.round(+(g?.rein??n.rein)||0)))}});
+  u.sporsmal=(Array.isArray(d.sporsmal)?d.sporsmal:s.sporsmal).filter(q=>q&&typeof q==="object").map((q,i)=>({id:String(q.id||"q"+i),tekst:String(q.tekst??""),jul:!!q.jul,svar:q.svar?.length===5?[0,-1,1,-1,2,-1,-1,3,-1,4].map(j=>j<0?"":String(q.svar[j]??"")):s.nivaer.map((_,j)=>String(q.svar?.[j]??""))}));
+  if(Array.isArray(d.sporsmal)&&d.v!==3)for(const q of s.sporsmal){ // eldre lagring får den nye rangeringen, men beholder svar dere har lagt til selv
+    const f=u.sporsmal.find(x=>x.tekst===q.tekst);if(!f){if(q.jul)u.sporsmal.unshift({...q,id:nyId()});continue}
+    const har=new Set(svarliste(q).flatMap(x=>x.former)),ny=[...q.svar];f.svar.forEach((l,i)=>l.split(/[,\n]/).map(x=>x.trim()).filter(x=>x&&!x.split("/").some(y=>har.has(norm(y)))).forEach(x=>ny[i]+=(ny[i]?", ":"")+x));f.svar=ny;f.jul=!!q.jul}
+  u.v=3;const sett=new Set;for(const q of u.sporsmal){if(sett.has(q.id))q.id=nyId();sett.add(q.id)}return u}
+let I;const lagre=()=>skriv("innhold",I);
+const T=(k,v={})=>esc(I.tekster[k]).replace(/\{(\w+)\}/g,(m,n)=>n in v?esc(v[n]):m);
+
+/* ═════════════════════════ SVARSJEKK ═════════════════════════ */
+const norm=s=>s.toLowerCase().replace(/[æä]/g,"ae").replace(/[øö]/g,"oe").replace(/å/g,"aa").normalize("NFD").replace(/[^a-z0-9]/g,"");
+function avstand(a,b){let p=[],f=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const r=[i];for(let j=1;j<=b.length;j++){r[j]=Math.min(f[j]+1,r[j-1]+1,f[j-1]+(a[i-1]!==b[j-1]));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])r[j]=Math.min(r[j],p[j-2]+1)}p=f;f=r}return f[b.length]}
+const svarliste=q=>q.svar.flatMap((l,n)=>l.split(/[,\n]/).map(x=>x.trim()).filter(Boolean).map(x=>{const a=x.split("/").map(y=>y.trim()).filter(Boolean);return{navn:a[0]||x,former:a.map(norm).filter(Boolean),n}}));
+// «Lydskrift»: ord som høres like ut på norsk, blir like (sjiraff/giraff, hvalross/valross, schäfer/sjefer)
+const lyd=s=>s.replace(/aa/g,"o").replace(/ae/g,"e").replace(/oe/g,"o").replace(/skj|sch|sj|sh|ch(?=[aeiou])/g,"S").replace(/sk(?=[iy])/g,"S").replace(/kj|tj/g,"K").replace(/gj|hj|lj|dj/g,"j").replace(/hv|w/g,"v").replace(/ph/g,"f").replace(/th/g,"t").replace(/qu/g,"kv").replace(/ck|c|q/g,"k").replace(/x/g,"ks").replace(/z/g,"s").replace(/y/g,"i").replace(/([ln])d(?![aeiou])/g,"$1").replace(/(.)\1+/g,"$1").replace(/ig$/,"i");
+const toleranse=n=>n<3?0:n<6?1:n<9?2:n<13?3:4;
+const BOY=["er","r","e","en","n","et","t","a","ene","ne","s"],HALE=["tre","treet","ost","fisk","hund","dans","spill","saus","baer","kake","kaker","urt","fugl","oeya","bil"];
+// Gir {navn,n,rettet} ved treff, {forslag} når vi nesten er sikre, ellers null. Ved likt treff gjelder det vanligste svaret
+function sjekk(svar,q){
+  const ren=svar.trim().replace(/^(en|ei|et|the|å)\s+/i,""),g=norm(svar),u=norm(ren),l=svarliste(q);if(!u)return null;
+  const gi=(s,rettet)=>({navn:s.navn,n:s.n,rettet});
+  let t=l.find(s=>s.former.includes(g)||s.former.includes(u));if(t)return gi(t);
+  t=l.find(s=>s.former.some(f=>f.length>2&&(BOY.some(b=>u===f+b||(u.length>2&&f===u+b))||HALE.some(b=>u===f+b))));if(t)return gi(t);
+  const ord=ren.split(/[\s\-]+/).map(norm).filter(o=>o.length>3);if(ord.length>1){t=l.filter(s=>s.former.some(f=>ord.includes(f))).sort((a,b)=>a.n-b.n)[0];if(t)return gi(t)}
+  if(!I.regler.godtaSkrivefeil)return null;
+  const ul=lyd(u);let best=null,bd=99,nest=null,nd=99;
+  for(const s of l)for(const f of s.former){const fl=lyd(f),m=Math.min(f.length,u.length),d1=avstand(u,f),lik=ul===fl&&ul.length>1,d2=avstand(ul,fl),x=lik?Math.min(d1,.5):m<5?d1:Math.min(d1,d2+.4);
+    let tol=toleranse(m);if(m<5&&u[0]!==f[0])tol=0; // korte ord må i det minste begynne likt
+    if(lik||x<=tol+.4&&(m>3||d1<=1)){if(x<bd){bd=x;best=s}}else if(m>5&&ul[0]===fl[0]&&x<=tol+1.4&&x/m<=.36&&x<nd){nd=x;nest=s}}
+  if(!best&&u.length>8)for(const s of l)for(const f of s.former)if(f.length>u.length){const x=avstand(ul,lyd(f).slice(0,ul.length));if(x<=toleranse(u.length)-1&&x<bd){bd=x;best=s}} // begynnelsen av en lang tittel holder
+  return best?gi(best,true):nest?{forslag:nest.navn}:null}
+
+I=rens(les("innhold"));
+
+/* ═════════════════════════ FERDEN ═════════════════════════
+   Alt tegnes på ett lerret. Landet ruller forbi under sleden. Ett stopp er STOPP enheter langt. */
+const C=$("#scene"),c=C.getContext("2d");let W=0,H=0,kam=0,kamFra=0,kamTil=0,kamT=-1e9,kamMs=1,fart=0,bx=.5,by=.6,spredt=1,ga=.77,kb=0,flokk=[],stjerner=[];
+const rolig=matchMedia("(prefers-reduced-motion:reduce)"),PI=Math.PI,STOPP=1000,REIS=KONFIG.reise;
+const hash=n=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)},mjuk=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const P=(p,f,s,w)=>{const q=P.m[p]??=new Path2D(p);if(f){c.fillStyle=f;c.fill(q)}if(s){c.strokeStyle=s;c.lineWidth=w||2;c.stroke(q)}};P.m={};
+const O=(x,y,r,f,ry=r)=>{c.beginPath();c.ellipse(x,y,r,ry,0,0,7);c.fillStyle=f;c.fill()};
+const ved=(x,y,s,f,r=0)=>{c.save();c.translate(x,y);c.rotate(r);c.scale(s,Math.abs(s));f();c.restore()};
+const R=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(x,y,w,h)};
+// hvor langt nord dere er: antall reinsdyr → plass på ruta (0 = første stopp, 1 = neste …)
+const plass=n=>{for(let i=REIS.length-1;i>=0;i--)if(n>=REIS[i].rein){const b=REIS[i+1];return b?i+(n-REIS[i].rein)/(b.rein-REIS[i].rein):i}return 0};
+const stoppet=n=>REIS.filter(r=>n>=r.rein).at(-1)||REIS[0];
+const LUE=(x,y,k,v=0)=>{c.save();c.translate(x,y);c.rotate(v);c.scale(k,k);P("M-21 0C-18 -26 -6 -40 10 -42C24 -42 34 -30 36 -14L26 -12C22 -20 20 -22 17 -21L21 0Z","#d3222f");P("M10 -42C24 -42 34 -30 36 -14L26 -12C22 -24 18 -32 10 -42Z","#a31522");O(31,-10,8,"#fff");P("M-24 -6H24C30 -6 30 7 24 7H-24C-30 7 -30 -6 -24 -6Z","#fff");c.restore()};
+const LYS=["#ff5a5f","#ffd25a","#57d68d","#6fb7ff"];
+const LENKE=(p,t,r=4,tr="#1d3b33")=>{c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=tr;c.lineWidth=r*.5;c.stroke();p.forEach(([x,y],i)=>{const f=LYS[i%4],pa=Math.sin(t*2.4+i*1.7)>-.3;if(pa)O(x,y+r*.6,r*2.3,f+"44");O(x,y+r*.6,r,pa?f:f+"99")})};
+const KULE=(x,y,r,f)=>{c.fillStyle="#e8c86a";c.fillRect(x-r*.28,y-r*1.35,r*.56,r*.5);O(x,y,r,f);O(x-r*.35,y-r*.35,r*.24,"#ffffffaa")};
+const STJ=(x,y,r,f)=>{c.beginPath();for(let i=0;i<10;i++){const a=-PI/2+i*PI/5,q=i%2?r*.45:r;c.lineTo(x+q*Math.cos(a),y+q*Math.sin(a))}c.closePath();c.fillStyle=f;c.fill()};
+function TRE(t,k=1,f="#1f6b48",m="#14523a"){c.save();c.scale(k,k);P("M-7 0V-18H7V0Z","#5b3a28");for(const[y,b]of[[-12,44],[-42,35],[-70,25]]){c.beginPath();c.moveTo(-b,y);c.quadraticCurveTo(0,y+9,b,y);c.lineTo(0,y-48);c.fillStyle=f;c.fill();c.beginPath();c.moveTo(4,y+4);c.quadraticCurveTo(b*.6,y+4,b,y);c.lineTo(0,y-48);c.fillStyle=m;c.fill()}
+  [[-26,-18],[-8,-24],[14,-20],[-17,-48],[8,-52],[20,-44],[-8,-76],[9,-80],[0,-100]].forEach(([x,y],i)=>{if(Math.sin(t*2+i*2)>-.5)O(x,y,8,LYS[i%4]+"44");O(x,y,3.6,LYS[i%4])});O(0,-122,20,"#ffe98a44");STJ(0,-122,12,"#ffe06a");c.restore()}
+const ORD=(t,x,y,px,f,a="left")=>{c.font=`700 ${px}px ui-rounded,"SF Pro Rounded",Nunito,"Segoe UI",system-ui,sans-serif`;c.textAlign=a;c.textBaseline="middle";c.fillStyle=f;c.fillText(t,x,y)};
+const FARGE=[["#e23a3f","#ab1f2b","#ff9d98","Rød"],["#27a065","#17714a","#8fe0b4","Grønn"],["#3b82e0","#2459a8","#a5cbff","Blå"],["#f2a71b","#c17a08","#ffe09a","Gul"],["#8b5bd6","#6139a3","#ceb3ff","Lilla"],["#e8609f","#b53a76","#ffb8d8","Rosa"]];
+
+function REINSDYR(t,i,rudolf,gal=1){
+  const f=["#9a6238","#8a5530","#a87044","#7d4c2b"][i%4],m=["#7d4c2b","#6f4224","#8b5a34","#643b20"][i%4];c.lineCap=c.lineJoin="round";
+  const bein=(x,fa,far)=>{const a=Math.sin(t*9+fa)*.75*gal,kx=x+Math.sin(a)*15,ky=8+Math.cos(a)*15,b=a-.35-.5*Math.max(0,Math.cos(t*9+fa))*gal,hx=kx+Math.sin(b)*15,hy=ky+Math.cos(b)*15;c.beginPath();c.moveTo(x,6);c.lineTo(kx,ky);c.lineTo(hx,hy);c.strokeStyle=far;c.lineWidth=6;c.stroke();O(hx,hy,3.4,"#2b1a12")};
+  bein(-18,.6,m);bein(17,2.6,m);
+  P("M-29 -8C-34 -14 -38 -12 -39 -6C-36 -2 -32 -2 -28 -2Z","#fff6ea");
+  P("M-28 -6C-28 -20 8 -20 20 -16C32 -8 30 10 18 13C4 17 -12 15 -22 12C-31 8 -30 0 -28 -6Z",f);P("M-28 2C-10 10 12 10 28 0C28 8 24 12 18 13C4 17 -12 15 -22 12C-28 9 -29 6 -28 2Z",m);
+  P("M30 -42C24 -50 28 -60 20 -70M26 -56L14 -62M24 -64L27 -74M36 -42C40 -52 38 -60 46 -68M40 -56L51 -60M42 -63L41 -74",null,"#e5cba0",3.6);
+  P("M10 -14C16 -26 20 -36 28 -42C38 -47 50 -42 57 -33C60 -27 54 -22 46 -23C40 -20 36 -10 29 0C22 4 12 -4 10 -14Z",f);P("M27 -42C20 -46 13 -44 11 -39C16 -35 23 -35 28 -37Z",m);
+  O(41,-35,2.3,"#1d120c");O(41.8,-35.8,.8,"#fff");if(rudolf){O(57,-30,13,"#ff3b3b44");O(57,-30,5.6,"#ff3b3b");O(55.5,-32,1.6,"#ffd5d5")}else O(57,-30,3.8,"#2b1a12");
+  P("M13 -20C18 -12 24 -8 33 -9",null,"#d3222f",5);O(26,-5,4,"#ffd25a");P("M-2 -17C2 -6 2 4 -2 14",null,"#d3222f",4.5);
+  bein(-22,3.6,f);bein(21,5.4,f)}
+function SLEDE(t){const F=FARGE[spiller()?.farge]||FARGE[0];c.lineCap=c.lineJoin="round";
+  P("M-56 -12C-84 -22 -86 -64 -60 -70C-64 -80 -52 -84 -48 -76C-26 -70 -22 -30 -34 -12Z","#8a5a34");P("M-40 -70C-26 -56 -24 -30 -34 -12H-46C-38 -30 -38 -56 -40 -70Z","#6b4224");R(-50,-88,17,18,"#27a065");R(-43,-88,4,18,"#ffd25a");R(-70,-80,14,14,"#3b82e0");R(-65,-80,3,14,"#fff");
+  P("M-22 -8C-26 -46 -10 -58 6 -56C24 -54 32 -34 28 -8Z","#d3222f");P("M10 -56C26 -52 32 -34 28 -8H14C20 -26 20 -44 10 -56Z","#a31522");P("M-22 -20H29V-13H-22Z","#2b1a12");R(0,-21,9,9,"#ffd25a");
+  O(7,-68,15,"#ffd9bd");P("M-9 -66C-12 -44 4 -32 14 -34C28 -38 27 -56 22 -64C16 -56 2 -58 -2 -66Z","#fff");O(13,-71,2.1,"#1d120c");O(20,-65,4,"#ff9f8a");P("M11 -60C16 -63 22 -62 25 -58C20 -56 14 -56 11 -60Z","#fff");LUE(5,-78,.74,-.12);
+  P("M6 -40C20 -40 32 -36 42 -32",null,"#d3222f",11);O(45,-31,6.5,"#1f6b48");P("M36 -38L33 -28",null,"#fff",5);
+  const k="M-74 -18C-80 -48 -66 -58 -56 -50C-54 -24 -34 -14 4 -14C28 -14 40 -28 56 -34C66 -18 52 18 24 20H-46C-64 20 -72 4 -74 -18Z";P(k,F[0]);c.save();c.clip(P.m[k]);R(-90,6,170,30,F[1]);c.restore();P("M-70 -22C-74 -42 -66 -50 -59 -46C-56 -18 -32 -8 6 -8C30 -8 42 -20 56 -28",null,"#ffd25a",4);
+  LENKE([-58,-44,-30,-16,-2,12,26,40].map((x,i)=>[x,2+(i%2)*6]),t,3.4,"#14523a");P("M-40 20V34M22 20V34",null,"#c9962f",5);P("M-74 35H42C62 35 72 22 64 10",null,"#ffd25a",5.5)}
+/* ── landemerkene: ett for hvert stopp i KONFIG.reise (feltet «bilde») ── */
+const HUS=(x,f,k=1,t=0)=>{c.save();c.translate(x,0);c.scale(k,k);P("M0 0V-42L32 -70L64 -42V0Z",f);P("M44 0V-59L64 -42V0Z","#0002");P("M-8 -38C-8 -46 22 -80 32 -80C42 -80 72 -46 72 -38C68 -32 62 -36 58 -40L32 -62L6 -40C2 -36 -4 -32 -8 -38Z","#fff");P("M36 0V-28H54V0Z","#3d4f5c");O(45,-16,5.5,"#1f6b48");O(45,-16,2.6,"#3d4f5c");P("M10 -14H28V-32H10Z","#ffe08a");P("M19 -14V-32M10 -23H28",null,f,2);O(19,-23,20,"#ffe08a22");LENKE([[0,-34],[10,-42],[21,-51],[32,-60],[43,-51],[54,-42],[64,-34]],t+x,2.6);c.restore()};
+const GRAN=(x,k,f="#1c4a4a",y=0)=>{c.save();c.translate(x,y);c.scale(k,k);P("M-4 0V-14H4V0Z","#3a2a22");P("M-34 -8L0 -58L34 -8C18 -2 -18 -2 -34 -8ZM-27 -38L0 -84L27 -38C14 -32 -14 -32 -27 -38ZM-19 -66L0 -110L19 -66C10 -61 -10 -61 -19 -66Z",f);P("M0 -110L19 -66C14 -70 10 -64 5 -70C1 -64 -3 -72 -7 -66C-11 -70 -14 -66 -19 -66ZM0 -70L27 -38C20 -42 15 -35 8 -42C2 -35 -4 -43 -10 -37C-16 -42 -20 -37 -27 -38Z","#f4f8ff");c.restore()};
+const BJORN=(t,k=1)=>{c.save();c.scale(k,k);P("M-52 0V-34C-54 -62 -10 -62 20 -56C28 -74 60 -74 70 -54C82 -50 82 -38 68 -38C58 -36 52 -28 48 -20V0H34V-18C20 -12 -10 -12 -26 -18V0Z","#fffaf0");P("M-52 0V-24C-30 -12 20 -8 48 -24V0H34V-18C20 -12 -10 -12 -26 -18V0Z","#dde5ee");O(36,-70,6,"#fffaf0");O(77,-47,4,"#1d120c");O(60,-55,2.4,"#1d120c");LUE(46,-67,.72,.1);c.restore()};
+const BILDE={
+ drobak(t){HUS(-210,"#c9323a",1,t);HUS(-128,"#eeb02f",1.15,t);HUS(70,"#f7f3e6",1,t);HUS(146,"#4f86b8",.9,t);c.save();c.translate(14,2);TRE(t,1.1);c.restore()},
+ lillehammer(t){P("M-190 -190L-150 -190C-110 -100 -40 -26 60 -22L60 0H-190Z","#e9eefb");P("M-190 -190L-150 -190C-110 -100 -40 -26 60 -22L60 -14C-50 -18 -120 -90 -160 -180L-190 -178Z","#9fb0d6");P("M-196 -190H-146V-216H-196Z","#c9323a");P("M-196 -216H-146V-222H-196Z","#fff");R(-186,-210,12,10,"#ffe08a");R(-168,-210,12,10,"#ffe08a");P("M-180 -178V0M-162 -178V0",null,"#7b8cb5",5);HUS(120,"#8b5a34",1,t);P("M86 0V-74",null,"#5b6b86",5);const f=Math.sin(t*9)*3;P("M76 -74H96L90 -60H82Z","#c9962f");c.beginPath();c.moveTo(77,-76);c.quadraticCurveTo(74+f,-98,86+f,-112);c.quadraticCurveTo(100,-92,95,-76);c.fillStyle="#ff9b3d";c.fill();O(86,-82,6,"#ffe98a")},
+ trondheim(t){const v="#7f93a8",m="#647a91";P("M-70 0V-104H110V0Z",v);P("M-76 -104L-50 -134H96L116 -104Z","#4f8f7c");P("M-76 -106C-40 -114 60 -114 116 -106L104 -122C60 -128 -30 -130 -58 -124Z","#f4f8ff");for(const x of[-120,-72]){R(x,-150,44,150,x<-100?v:m);P(`M${x-3} -150L${x+22} -214L${x+47} -150Z`,"#4f8f7c");P(`M${x+10} -182L${x+22} -214L${x+34} -182C${x+26} -186 ${x+18} -178 ${x+10} -182Z`,"#f4f8ff");R(x+16,-128,12,30,"#ffe08a")}P("M30 -134L48 -232L66 -134Z","#4f8f7c");P("M41 -192L48 -232L55 -192Z","#f4f8ff");O(-74,-76,15,"#ffe08a");O(-74,-76,9,"#d3222f");O(-74,-76,4,"#6fb7ff");[-16,16,48,80].forEach(x=>{P(`M${x} -30V-64C${x} -78 ${x+16} -78 ${x+16} -64V-30Z`,"#ffe08a")});P("M-84 0V-30C-84 -44 -64 -44 -64 -30V0Z","#3d2a22")},
+ polarsirkelen(t){P("M-26 0L-18 -40H18L26 0Z","#8d9bb5");P("M-19 -36L-18 -42H18L19 -36Z","#fff");P("M0 -42V-64",null,"#d8c07a",6);O(0,-106,42,"#2b4f9c");P("M-30 -122C-16 -142 10 -140 12 -126C0 -118 8 -104 -8 -98C-20 -98 -20 -112 -30 -122ZM14 -104C28 -110 36 -98 28 -84C18 -76 10 -90 14 -104Z","#57d68d");for(const r of[0,60,120]){c.save();c.translate(0,-106);c.rotate(r*PI/180);c.beginPath();c.ellipse(0,0,14,44,0,0,7);c.strokeStyle="#ffd25a";c.lineWidth=3;c.stroke();c.restore()}P("M-38 -124C-16 -116 16 -116 38 -124",null,"#ff5a5f",4);[[-170,1.1],[-120,.8],[130,.9],[180,1.2]].forEach(([x,k])=>GRAN(x,k))},
+ tromso(t){P("M-300 -6C-230 -60 -150 -60 -90 -6",null,"#b9c6de",9);[-270,-240,-210,-180,-150,-120].forEach(x=>P(`M${x} -${x<-250||x>-130?18:38}V4`,null,"#9aa9c8",5));[[-60,96],[-30,118],[4,142],[42,168]].forEach(([x,h],i)=>{const b=h*.52;P(`M${x-b+40} 0L${x+40} -${h}L${x+b+40} 0Z`,i%2?"#fff":"#dfe7f7");P(`M${x+40} -${h}L${x+b+40} 0H${x+b+26}L${x+40} -${h-22}Z`,"#b9c8e6")});P("M34 0L82 -118L130 0Z","#ffe08a");P("M82 -118V0M62 -68H102M48 -34H116",null,"#fff",4);P("M72 0V-26H92V0Z","#7a3f14");HUS(190,"#c9323a",.85,t)},
+ nordkapp(t){P("M-330 0L-300 -54L110 -62L128 -20L140 60H-330Z","#5a6684");P("M-310 -50C-200 -74 30 -78 116 -62L112 -50C20 -60 -200 -52 -306 -40Z","#f4f8ff");P("M60 -54L110 -62L128 -20L140 60H84Z","#434e6b");P("M-40 -66V-96M-60 -62H-20",null,"#cfd8ea",6);for(const r of[0,45,90,135]){c.save();c.translate(-40,-128);c.rotate(r*PI/180+.4);c.beginPath();c.ellipse(0,0,10,34,0,0,7);c.strokeStyle="#cfd8ea";c.lineWidth=3.4;c.stroke();c.restore()}c.beginPath();c.arc(-40,-128,34,0,7);c.stroke();P("M-73 -128H-7",null,"#cfd8ea",3.4);HUS(-240,"#eeb02f",.8,t)},
+ bjornoya(t){P("M-190 14C-170 -50 -120 -40 -96 -84C-70 -110 -30 -90 -8 -60C40 -76 70 -40 110 -30C150 -20 170 0 190 14Z","#59627e");P("M-96 -84C-70 -110 -30 -90 -8 -60C-30 -70 -50 -56 -66 -70C-76 -60 -90 -62 -106 -62ZM-8 -60C40 -76 70 -40 110 -30C80 -34 60 -26 40 -40C24 -36 8 -44 -8 -60Z","#f4f8ff");c.save();c.translate(60,-34);HUS(0,"#c9323a",.6,t);c.restore();
+  for(const x of[-128,-60]){c.save();c.translate(x,x<-100?-40:-82);O(0,-16,13,"#16202e",17);O(2,-12,8,"#fff",12);O(3,-32,9,"#fff",8);P("M10 -38C18 -40 24 -34 24 -30C20 -27 14 -26 10 -27Z","#ff7a2e");O(4,-34,2,"#16202e");LUE(1,-39,.44,-.1);P("M-6 0H2M3 0H11",null,"#ff7a2e",3.5);c.restore()}},
+ longyearbyen(t){P("M-320 0C-260 -120 -200 -130 -140 -60C-80 -150 10 -160 80 -70C130 -120 200 -110 260 0Z","#c8d3ea");P("M-200 -126L-168 -92L-186 -84L-206 -100L-224 -88ZM-30 -140L14 -104L-12 -96L-34 -112L-58 -100Z","#fff");["#c9323a","#eeb02f","#27a065","#4f86b8","#c86a2f"].forEach((f,i)=>HUS(-230+i*70,f,.92,t+i));c.save();c.translate(190,2);BJORN(t);c.restore()},
+ nordpolen(t){const g=c.createRadialGradient(0,-110,0,0,-110,330);g.addColorStop(0,"#fff0b055");g.addColorStop(1,"#fff0b000");c.fillStyle=g;c.fillRect(-340,-420,680,430);
+  c.save();c.translate(-190,0);c.scale(1.5,1.5);P("M-60 0V-58H70V0Z","#8b3a2a");P("M-72 -50L-30 -98H42L82 -50Z","#5b2a1f");P("M-76 -46C-60 -70 -40 -100 -28 -102H40C52 -98 70 -70 86 -46C70 -38 60 -50 44 -44C24 -38 10 -50 -10 -44C-30 -38 -50 -52 -76 -46Z","#fff");R(40,-118,16,26,"#7a3f2c");R(37,-122,22,6,"#fff");for(let i=0;i<4;i++)O(48+Math.sin(t+i)*6+i*5,-132-i*13-(t*8%13),6+i*2.4,`rgba(255,255,255,${.34-i*.07})`);[-46,-18,40].forEach(x=>{R(x,-36,20,20,"#ffe08a");P(`M${x+10} -36V-16M${x} -26H${x+20}`,null,"#5b2a1f",2)});P("M10 0V-34C10 -42 30 -42 30 -34V0Z","#1f6b48");LENKE([-66,-48,-30,-12,6,24,42,60,76].map((x,i)=>[x,-44+(i%2)*6]),t,3);c.restore();
+  // selve polen: rød- og hvitstripet
+  c.save();c.beginPath();c.rect(14,-176,22,178);c.clip();R(14,-176,22,178,"#fff");for(let y=-200;y<20;y+=34){c.beginPath();c.moveTo(12,y+18);c.lineTo(38,y);c.lineTo(38,y+17);c.lineTo(12,y+35);c.fillStyle="#d3222f";c.fill()}R(30,-176,6,178,"#0002");c.restore();O(25,-192,19,"#ffd25a");O(19,-198,6,"#fff6d0");O(25,2,40,"#fff",9);
+  c.save();c.translate(130,2);TRE(t,1.9);c.restore();[[78,34,28,"#3b82e0","#fff"],[176,40,32,"#d3222f","#ffd25a"],[216,26,22,"#27a065","#fff"]].forEach(([x,w,h,f,b])=>{R(x,-h,w,h,f);R(x+w/2-3,-h,6,h,b);O(x+w/2-6,-h-3,6,b,4);O(x+w/2+6,-h-3,6,b,4)});
+  for(const[x,f,v]of[[-64,"#27a065",0],[62,"#8b5bd6",2]]){c.save();c.translate(x,-Math.abs(Math.sin(t*4+v))*9);P("M-11 0L-8 -28H8L11 0Z",f);O(0,-36,10,"#ffd9bd");O(4,-37,1.6,"#1d120c");P("M-11 -40L-4 -66L12 -40Z",f);O(-4,-66,4,"#ffd25a");P("M8 -24L20 -36M-8 -24L-19 -35",null,f,5);c.restore()}}};
+function himmel(gy,t,s,p){
+  const g=c.createLinearGradient(0,0,0,gy),n=mjuk(0,8,p);g.addColorStop(0,"#0b1643");g.addColorStop(.5,n>.5?"#1d3a7e":"#2c4590");g.addColorStop(.85,`rgb(${166-110*n|0},${127-10*n|0},${174-10*n|0})`);g.addColorStop(1,`rgb(${255-130*n|0},${192-10*n|0},${154+40*n|0})`);c.fillStyle=g;c.fillRect(0,0,W,H);
+  for(let i=0;i<80;i++){const Y=hash(i+9)*gy*.85;O(((hash(i)*W-p*20*s)%W+W)%W,Y,(.8+hash(i+70)*1.4)*Math.max(.8,s),`rgba(255,255,255,${.35+.6*(.5+.5*Math.sin(t*1.5+i*3))})`)}
+  for(let k=0;k<3;k++){const h=gy-(260+k*95)*s-n*40*s;for(let x=0;x<W;x+=6){const X=x+p*60*s,yy=h+Math.sin(X*.005/s+t*.25+k*2)*46*s+Math.sin(X*.013/s-t*.2+k)*16*s,l=(120+50*Math.sin(X*.021/s+t*.6+k*3)+n*90)*s,a=(.13+.27*n)*(.55+.45*Math.sin(X*.008/s+t*.3+k*1.5)),q=c.createLinearGradient(0,yy-l,0,yy);q.addColorStop(0,"rgba(150,90,255,0)");q.addColorStop(.55,`rgba(90,220,200,${a*.7})`);q.addColorStop(.84,`rgba(130,255,190,${a})`);q.addColorStop(1,"rgba(130,255,190,0)");c.fillStyle=q;c.fillRect(x,yy-l,6,l)}}
+  const mx=W*.84,my=Math.min(gy-330*s,H*.3);O(mx,my,50*s,"#fff6d022");O(mx,my,34*s,"#fff3cf");O(mx-9*s,my-8*s,6*s,"#ead9a8");O(mx+10*s,my+8*s,8*s,"#ead9a8")}
+function aas(gy,s,x0,par,h,f,sk,tre=0){ // en fjellrekke som ruller med egen fart
+  const o=x0*par,d=70*s;c.beginPath();c.moveTo(0,H);const a=Math.floor(o/d)-1,b=Math.ceil((o+W)/d)+1,yy=i=>gy-h*s*(.25+.75*hash(i*3+sk)*(i%2?1:.55));for(let i=a;i<=b;i++)c.lineTo(i*d-o,yy(i));c.lineTo(W,H);c.fillStyle=f;c.fill();
+  if(tre>0)for(let i=a*3;i<=b*3;i++){if(hash(i+sk*7)>tre)continue;const X=i*d/3-o,j=Math.floor(i/3),u=(i/3)-j,Y=yy(j)*(1-u)+yy(j+1)*u;GRAN2(X,Y+6*s,s*(.34+.2*hash(i+4)))}}
+const GRAN2=(x,y,k)=>{c.beginPath();c.moveTo(x,y-110*k);c.lineTo(x+34*k,y);c.lineTo(x-34*k,y);c.fillStyle="#3d5f86";c.fill()};
+const HAV=[[5180,5860],[6190,6860],[7260,7700]],sjo=x=>Math.max(...HAV.map(([a,b])=>mjuk(a-60,a+60,x)*(1-mjuk(b-60,b+60,x))));
+const bakke=x=>10*Math.sin(x*.006)+7*Math.sin(x*.017+2);
+let t0=0;
+function tegn(ms){
+  const t=rolig.matches?1:ms/1000,ekte=Math.max(0,ms-t0)/1000,dt=Math.min(.05,ekte),glid=rolig.matches?1:1-Math.exp(-ekte*5);t0=ms;
+  const a=Math.min(1,(ms-kamT)/kamMs),e=a<.5?4*a*a*a:1-(-2*a+2)**3/2,f0=kam;kam=kamFra+(kamTil-kamFra)*e;fart+=((ekte?Math.abs(kam-f0)/ekte:0)-fart)*glid;
+  const s=Math.min(2,Math.max(.56,Math.min(W/880,H/760))),side=S.skjerm==="slutt"&&W>=1000,gy=H*(ga+=((S.skjerm==="start"?.77:H<520?.97:.885)-ga)*glid);
+  const X0=kam*STOPP-(side?.27:.5)*W/s,sx=x=>(x-X0)*s; // verdens-x → skjerm
+  himmel(gy,t,s,kam);aas(gy-30*s,s,kam*STOPP*s,.12,190,"#8f9ccb",4);aas(gy-12*s,s,kam*STOPP*s,.35,92,"#c3cfec",11,Math.max(0,.75-kam*.15));
+  // hav, isflak og land
+  const l0=X0,l1=X0+W/s;if(HAV.some(([a,b])=>b+80>l0&&a-80<l1)){const g=c.createLinearGradient(0,gy,0,H);g.addColorStop(0,"#2d6f9b");g.addColorStop(1,"#143a66");c.fillStyle=g;c.fillRect(0,gy+4*s,W,H);for(let i=Math.floor(l0/90)-1;i<l1/90+1;i++)if(sjo(i*90)>.6)O(sx(i*90+hash(i)*60),gy+(16+hash(i+5)*46)*s+Math.sin(t+i)*2*s,(18+hash(i+9)*26)*s,"#f4f8ff",6*s)}
+  // landemerker og skilt
+  const skilt=[];REIS.forEach((r,i)=>{const x=sx(i*STOPP);if(x<-520*s||x>W+520*s)return;ved(x,gy+(6+bakke(i*STOPP))*s,s*1.02,()=>BILDE[r.bilde]?.(t));skilt.push([r,x])});
+  for(const del of[0,1]){c.beginPath();c.moveTo(-9,H+9);for(let px=-9;px<=W+12;px+=12){const x=X0+px/s,h=sjo(x);c.lineTo(px,gy+(del?26:0)*s+(bakke(x+del*300)+h*170)*s)}c.lineTo(W+12,H+9);c.fillStyle=del?"#d3def2":"#f4f8ff";c.fill()}
+  for(let i=Math.floor(l0/85)-1;i<l1/85+2;i++){const x=i*85+hash(i)*50,n=Math.abs(x/STOPP-Math.round(x/STOPP))*STOPP;if(x>4300||n<(x<-300?0:330)||hash(i+31)>.95-x/6000)continue;GRAN(sx(x),s*(.62+.5*hash(i+7)),hash(i)>.5?"#1c4a4a":"#235a52",gy+(16+bakke(x))*s)}
+  if(S.skjerm!=="start")for(const[r,x]of skilt){const px=Math.max(13,15*s);c.font=`700 ${px}px sans-serif`;const txt=r.navn,br=String(r.bredde).replace(".",",")+"° nord",w=Math.max(c.measureText(txt).width*1.12,c.measureText(br).width)+px*1.8,y=Math.min(H-px*1.9,gy+46*s);R(x-3*s,y,6*s,H-y,"#6e4a30");c.fillStyle="#7a5236";c.beginPath();c.roundRect(x-w/2,y-px*1.5,w,px*3,px*.5);c.fill();c.fillStyle="#fff";c.beginPath();c.roundRect(x-w/2-2,y-px*1.75,w+4,px*.5,px*.25);c.fill();ORD(txt,x,y-px*.38,px*1.08,"#fff","center");ORD(br,x,y+px*.8,px*.88,"#ffe3a6","center")}
+  /* spannet: Rudolf først, resten i rader bak. Alt krympes så hele følget får plass */
+  const maalet=S.skjerm==="start"&&!S.res.length?1:1+sum();while(flokk.length<maalet)flokk.push({n:flokk.length,x:-W/s*.7-hash(flokk.length)*260,y:-90+hash(flokk.length+3)*190,v:(flokk.length-(flokk.forrige||0))*.09});if(flokk.length>maalet)flokk.length=maalet;
+  const rader=maalet<3?1:maalet<12?2:maalet<30?3:4,kol=1+Math.ceil((maalet-1)/rader),dx=maalet>30?62:78,len=205+kol*dx,plassX=(side?.42:W<600?.94:.8)*W/s,k=Math.min(1.12,plassX/len,H<520?.7:9);spredt+=(k-spredt)*glid;
+  bx+=((side?.27:.5)-bx)*glid;by+=((S.skjerm==="start"?.61:S.skjerm==="slutt"?(side?.5:.62):Math.max(H<520?.74:.64,Math.min((gy-44*s)/H,(kb+112*s*spredt)/H)))-by)*glid;
+  const Z=s*spredt,ox=W*bx-(len/2-82)*Z,oy=H*by+Math.sin(t*1.4)*5*s,tilt=-Math.min(.1,fart*.12),pos=d=>{if(!d.n)return[112+(kol-1)*dx+14,-4];const q=d.n-1,kk=Math.floor(q/rader),r=q%rader;return[112+(kol-2-kk)*dx+r*(rader>2?16:20),(r-(rader-1)/2)*(rader>2?30:36)-4]};
+  if(!rolig.matches&&Math.random()<.35+fart*2)stjerner.push({x:ox-70*Z,y:oy+26*Z,r:(2+Math.random()*4)*s,l:1,f:Math.random()*4|0});stjerner=stjerner.filter(q=>(q.l-=dt*.9)>0).slice(-90);for(const q of stjerner){q.x-=(70+fart*260)*dt*s;q.y+=22*dt*s;c.globalAlpha=q.l;STJ(q.x,q.y,q.r*(1+q.l),["#ffe98a","#fff","#ffd25a","#bff5e0"][q.f])}c.globalAlpha=1;
+  c.save();c.translate(ox,oy);c.rotate(tilt);c.scale(Z,Z);
+  for(const d of flokk){const[x,y]=pos(d);if(d.v>0)d.v-=ekte;else{const q=rolig.matches?1:1-Math.exp(-ekte*3);d.x+=(x-d.x)*q;d.y+=(y-d.y)*q}}
+  for(const dy of rader>1?[-1,1]:[0]){c.beginPath();c.moveTo(48,-30);c.quadraticCurveTo(90,-14+dy*8,130,dy*(rader-1)*13-8);c.lineTo(112+(kol-1)*dx,-8+dy*4);c.strokeStyle="#7a3f14";c.lineWidth=3;c.stroke()}
+  SLEDE(t);[...flokk].sort((p,q)=>p.y-q.y).forEach(d=>{c.save();c.translate(d.x,d.y+Math.sin(t*4.5+d.n*1.3)*3);c.scale(.92,.92);REINSDYR(t+d.n*.37,d.n,!d.n,.75+Math.min(.5,fart));c.restore()});
+  c.restore();
+  if(!rolig.matches)for(let i=0;i<130;i++){const v=22+hash(i+5)*40;O(((hash(i)*W+Math.sin(t*.7+i)*18-t*(14+hash(i+2)*20)-kam*300*s*(.6+hash(i+8)))%(W+20)+W+20)%(W+20)-10,(hash(i+200)*H+t*v)%(H+20)-10,(1.2+hash(i+33)*2.4)*Math.max(.8,s),"#ffffffc8")}
+  const dm=$("#antall");if(dm){const x=String(Math.min(maalet,flokk.filter(d=>d.v<=0).length));if(dm.textContent!==x)dm.textContent=x}}
+const reis=(n,ms=3200)=>{kamFra=kam;kamTil=plass(n);kamT=performance.now();kamMs=rolig.matches?1:ms;flokk.forrige=flokk.length};
+function maal(){const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;C.width=W*r;C.height=H*r;c.setTransform(r,0,0,r,0,0)}
+addEventListener("resize",()=>{maal();tegn(performance.now())});
+const ramme=ms=>{tegn(ms);requestAnimationFrame(ramme)};
+
+/* ═════════════════════════ SPILLET ═════════════════════════ */
+let S={skjerm:"start",ids:[],nr:0,igjen:0,ferdig:false,res:[],dagens:false,svar:""},melding="";
+const klare=()=>I.sporsmal.filter(q=>q.tekst.trim()&&svarliste(q).length);
+const spm=()=>I.sporsmal.find(q=>q.id===S.ids[S.nr]),sum=()=>S.res.reduce((a,r)=>a+r.rein,0);
+const dagNr=(d=new Date)=>Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+function stokk(a,r=Math.random){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const puljer=()=>{const k=klare(),n=Math.min(I.regler.antall,k.length),a=k.filter(q=>q.jul).map(q=>q.id),b=k.filter(q=>!q.jul).map(q=>q.id);let j=Math.min(I.regler.julesporsmal,n,a.length);j=Math.max(j,n-b.length);return[[a,j],[b,n-j]]};
+// Dagens tur: datoen bestemmer spørsmålene, så alle får de samme. Ingen gjentas før bunken er brukt opp
+function dagensIds(){const d=dagNr();let f=0;const r=()=>(f=(f*16807+11)%2147483647)/2147483647;const ut=puljer().flatMap(([l,n],k)=>{if(!n)return[];const per=Math.floor(l.length/n);f=Math.floor(d/per)*7919+17+k*101;r();return stokk(l,r).slice(d%per*n,d%per*n+n)});f=d*31+7;return stokk(ut,r)}
+function nyeIds(){const b=les("brukt")||[];return stokk(puljer().flatMap(([l,n])=>stokk(l.filter(i=>!b.includes(i))).concat(b.filter(i=>l.includes(i))).slice(0,n)))}
+/* Spillere og toppliste. Alt lagres på enheten. Når siden ligger på claude.ai, deles det også
+   gjennom sidens egen database, ett dokument per spiller: spillere/<id> */
+const TOM={antall:0,best:0,sum:0,rad:0,sist:0,dagens:0};
+const rensSp=p=>{if(p&&p.ver!==3)p={navn:p.navn,farge:p.farge}; // meter fra dykkespillet teller ikke som reinsdyr
+  const t=k=>Math.max(0,Math.round(+p?.[k])||0);return{navn:String(p?.navn||"Uten navn").slice(0,24),farge:t("farge")%FARGE.length,antall:t("antall"),best:t("best"),sum:t("sum"),rad:t("rad"),sist:t("sist"),dagens:t("dagens"),ver:3}};
+let SP=Object.create(null),meg=les("meg"),db=null,deling="lokal";for(const[k,v]of Object.entries(les("spillere")||{}))SP[k]={...rensSp(v),usynk:!!v.usynk};
+const spiller=()=>SP[meg]||null,stat=()=>spiller()||TOM,lagreSp=()=>{skriv("spillere",SP);skriv("meg",meg)};
+const sendes={};async function send(id){if(!db||!SP[id]||sendes[id])return;sendes[id]=1;const{usynk,...d}=SP[id];try{await db.doc("spillere/"+id).set(d);if(SP[id]&&JSON.stringify({...SP[id],usynk:0})===JSON.stringify({...d,usynk:0})){SP[id].usynk=false;lagreSp()}if(deling!=="delt"){deling="delt";oppdater()}delete sendes[id];if(SP[id]?.usynk)send(id)}catch{delete sendes[id];deling="lese";oppdater()}}
+const endret=id=>{SP[id].usynk=true;lagreSp();send(id)};
+const oppdater=()=>{if($("#topp").open)tegnTopp();if($("#lag").open){const n=$("#spnavn")?.value,f=$("#nyspiller")?.farge?.value;tegnLag();if(n)$("#spnavn").value=n;if(f)$("#nyspiller").farge.value=f}const m=$("#mini");if(m)m.innerHTML=liste("dag",5);if(S.skjerm==="start"&&!document.querySelector("dialog[open]"))vis()};
+async function koble(){try{db=await window.claude?.use?.("db")}catch{}if(!db)return;deling="delt";
+  db.collection("spillere").onSnapshot(s=>{const fjern=new Set;s.docs.forEach(d=>{fjern.add(d.id);const n=rensSp(d.data()),l=SP[d.id];if(!l||!l.usynk||n.antall>l.antall)SP[d.id]={...n,usynk:false}});
+    if(!s.metadata?.fromCache){for(const id in SP)if(!fjern.has(id)){if(SP[id].usynk)send(id);else delete SP[id]}else if(SP[id].usynk)send(id)}lagreSp();oppdater()},()=>{deling="lese";oppdater()})}
+const av=p=>`<span class="av" style="background:${FARGE[p.farge][1]}" aria-hidden="true">${esc([...p.navn][0]?.toUpperCase()||"?")}</span>`;
+const RI='<svg class="ri" role="img" aria-label="reinsdyr"><use href="#rein"/></svg>';let tl="dag";const verdi=(p,k)=>k==="dag"?(p.sist===dagNr()?p.dagens:-1):k==="best"?(p.antall?p.best:-1):(p.antall?p.sum:-1);
+function liste(k,maks=100){const r=Object.entries(SP).map(([id,p])=>({id,p,v:verdi(p,k)})).filter(x=>x.v>=0).sort((a,b)=>b.v-a.v||a.p.navn.localeCompare(b.p.navn,"nb"));if(!r.length)return`<p>${T("tomListe")}</p>`;r.forEach((x,i)=>x.plass=i&&r[i-1].v===x.v?r[i-1].plass:i+1);
+  const ut=r.slice(0,maks),jeg=r.find(x=>x.id===meg);if(jeg&&!ut.includes(jeg))ut.push(jeg);return`<ol class="tabell">${ut.map(x=>`<li class="${x.plass===1?"p1":""} ${x.id===meg?"meg":""}"><span>${x.plass}</span>${av(x.p)}<span>${esc(x.p.navn)}${x.p.sist>=dagNr()-1&&x.p.rad>1?`<br><small>${x.p.rad} dager på rad</small>`:""}</span><b>${x.v} ${RI}</b></li>`).join("")}</ol>`}
+function tegnTopp(){$("#topp").innerHTML=`<div><div class="topp"><h2>${T("toppliste")}</h2><button class="rund" data-a="lukk" aria-label="Lukk" style="background:#e6eef4">✕</button></div><div class="bryter">${[["dag","I dag"],["best","Rekord"],["sum","Totalt"]].map(([k,n])=>`<button data-a="tl" data-v="${k}" aria-pressed="${tl===k}">${n}</button>`).join("")}</div>${liste(tl)}<p class="note">${{dag:"Reinsdyr i spannet på dagens tur, der alle får de samme spørsmålene.",best:"Det største spannet hver spiller har hatt.",sum:"Alle reinsdyrene hver spiller har samlet."}[tl]} ${deling==="delt"?"Lista deles med alle som har tilgang til siden.":deling==="lese"?"Dere ser den delte lista, men resultatene deres lagres bare her. Be eieren av siden om redigeringstilgang.":"Lista ligger bare på denne enheten."}</p></div>`}
+let startEtter=false;
+function tegnLag(){const l=Object.entries(SP).sort((a,b)=>a[1].navn.localeCompare(b[1].navn,"nb")),brukt=l.map(x=>x[1].farge),ledig=Math.max(0,FARGE.findIndex((_,i)=>!brukt.includes(i)));
+  $("#lag").innerHTML=`<div><div class="topp"><h2>${T("hvem")}</h2><button class="rund" data-a="lukk" aria-label="Lukk" style="background:#e6eef4">✕</button></div>${l.map(([id,p])=>`<div class="valg"><button data-a="velgSp" data-v="${esc(id)}" class="${id===meg?"meg":""}">${av(p)}<span>${esc(p.navn)}<br><small class="note">${p.sist===dagNr()?`${p.dagens} reinsdyr i dag`:"Har ikke kjørt i dag"}</small></span></button><button class="fjern" data-a="slettSp" data-v="${esc(id)}" aria-label="Fjern ${esc(p.navn)}">✕</button></div>`).join("")}
+  <form id="nyspiller" autocomplete="off"><label>Ny spiller eller nytt lag<input id="spnavn" maxlength="24" placeholder="Navn"></label><fieldset class="farger"><legend>Farge på sleden</legend>${FARGE.map((f,i)=>`<input type="radio" name="farge" value="${i}" style="--c:${f[0]}" aria-label="${f[3]}" ${i===ledig?"checked":""}>`).join("")}</fieldset><button class="hoved">Legg til</button></form></div>`}
+function visLag(s){startEtter=!!s;tegnLag();$("#lag").showModal();if(!Object.keys(SP).length)$("#spnavn").focus()}
+function velgSp(id){if(!SP[id])return;meg=id;lagreSp();lukk();if(startEtter)return start();if(S.skjerm!=="spill"){S={...S,skjerm:"start",ids:[],res:[],nr:0,ferdig:false};reis(0,1600)}vis()}
+function start(){if(!spiller())return visLag(true);if(!les("hjelpSett")&&!hjelpSett)return visHjelp(true);
+  const dagens=stat().sist!==dagNr(),ids=dagens?dagensIds():nyeIds();if(!ids.length)return toast("Legg til minst ett spørsmål under «Rediger»");
+  skriv("brukt",(les("brukt")||[]).filter(i=>!ids.includes(i)).concat(ids));
+  S={skjerm:"spill",ids,nr:0,igjen:I.regler.sekunder,ferdig:false,res:[],dagens,svar:""};melding="";flokk.length=1;reis(0,kam>0?1800:1);vis();$("#svar").focus()}
+let hjelpSett=false;
+function svar(){const v=$("#svar").value,q=spm();if(!norm(v))melding=T("tomt");else{const r=sjekk(v,q);if(r?.navn)return ferdig(r.navn,r.n,"",r.rettet);melding=r?`<button data-a="mente" data-v="${esc(r.forslag)}">${T("menteDere",{svar:r.forslag})}</button>`:T("ukjent");const f=$("#skjema");f.classList.remove("rist");f.offsetWidth;f.classList.add("rist");$("#svar").select();if(!r)rampe()}$("#melding").innerHTML=melding}
+/* Rampenissen hopper fram når svaret er feil */
+let rTid,rSist=-1;
+function rampe(tekst){const l=I.tekster.rampenissen.split("|").map(x=>x.trim()).filter(Boolean);let i=Math.random()*l.length|0;if(i===rSist)i=(i+1)%l.length;rSist=i;$("#rampe")?.remove();const k=$("#app .kort");if(!k)return;
+  k.insertAdjacentHTML("beforeend",`<div id="rampe" aria-hidden="true"><p>${esc(tekst||l[i]||"Hihi!")}</p><svg viewBox="0 0 130 190"><g stroke="#0a2540" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#1f8a54" d="M42 150L36 182C28 180 20 184 20 188H50L56 152ZM74 152L82 188H110C110 182 102 180 96 182L88 148Z"/><path fill="#d3222f" d="M36 154C32 124 42 104 64 104C86 104 98 124 94 154C80 162 50 162 36 154Z"/><path fill="#1f8a54" d="M38 108L48 122L58 110L66 124L74 110L84 121L92 106C76 98 52 98 38 108Z"/><path fill="none" stroke="#0a2540" d="M37 138H94"/><rect x="58" y="131" width="14" height="13" rx="2" fill="#ffd25a"/>
+  <path fill="#d3222f" d="M40 114C24 118 14 130 20 144L32 140C30 132 36 128 44 128Z"/><circle cx="25" cy="146" r="8" fill="#ffd9bd"/>
+  <g class="arm"><path fill="#d3222f" d="M84 112C100 108 108 94 108 80L94 78C94 90 88 98 80 100Z"/><circle cx="102" cy="72" r="9" fill="#ffd9bd"/></g>
+  <path fill="#ffd9bd" d="M26 70C10 62 4 66 4 70C10 78 20 82 30 82ZM102 70C118 62 124 66 124 70C118 78 108 82 98 82Z"/><path fill="#ffd9bd" d="M26 62C26 44 100 44 102 62C104 92 84 106 64 106C44 106 24 92 26 62Z"/>
+  <path fill="#fff" d="M38 68C44 60 54 62 58 72C52 78 42 78 38 68ZM90 68C84 60 74 62 70 72C76 78 86 78 90 68Z"/><path fill="none" d="M34 58L56 65M94 58L72 65"/></g><circle cx="51" cy="71" r="4" fill="#0a2540"/><circle cx="77" cy="71" r="4" fill="#0a2540"/><circle cx="38" cy="83" r="6" fill="#ff9f8a"/><circle cx="90" cy="83" r="6" fill="#ff9f8a"/><circle cx="64" cy="79" r="5" fill="#f29b86"/>
+  <path d="M44 87C54 102 76 102 86 85C76 91 56 92 44 87Z" fill="#7a1420" stroke="#0a2540" stroke-width="3.4" stroke-linejoin="round"/><path d="M60 91H69V97H60Z" fill="#fff"/>
+  <g stroke="#0a2540" stroke-width="4" stroke-linejoin="round"><path fill="#1f8a54" d="M24 56C28 24 52 6 84 2C104 0 120 12 122 28L112 32C106 22 96 20 92 22C100 34 104 46 104 56Z"/><path fill="#d3222f" d="M22 52C46 42 82 42 106 52C110 58 108 64 104 65C80 56 48 56 26 65C20 64 18 58 22 52Z"/><circle cx="118" cy="34" r="8" fill="#ffd25a"/></g></svg></div>`);clearTimeout(rTid);rTid=setTimeout(()=>$("#rampe")?.remove(),2900)}
+
+function ferdig(navn,n,grunn="",rettet=false){if(S.ferdig)return;const q=spm();const for0=stoppet(sum()).navn;S.res.push({tekst:q.tekst,navn,n,rein:n<0?0:I.nivaer[n].rein,grunn,rettet});const naa=stoppet(sum()).navn;S.res.at(-1).framme=naa!==for0?naa:"";S.ferdig=true;S.svar="";melding="";reis(sum());vis();if(grunn==="tidUte")rampe(I.tekster.rampeTid);setTimeout(()=>$("#videre")?.focus({preventScroll:true}),500)}
+function videre(){if(!S.ferdig)return;S.nr++;S.ferdig=false;S.igjen=I.regler.sekunder;
+  if(S.nr>=S.ids.length){S.skjerm="slutt";const s=spiller()||{...TOM},m=sum(),d=dagNr();s.antall++;s.sum+=m;s.best=Math.max(s.best,m+1);if(S.dagens&&s.sist!==d){s.rad=s.sist===d-1?s.rad+1:1;s.sist=d;s.dagens=m+1}if(spiller())endret(meg)}
+  vis();app.scrollTop=0;$("#svar")?.focus()}
+const knapper='<button class="rund" data-a="meny" aria-label="Meny">⋯</button>';
+const steg=()=>`<ol id="steg" aria-label="Spørsmål ${Math.min(S.nr+1,S.ids.length)} av ${S.ids.length}">${S.ids.map((_,i)=>{const r=S.res[i];return`<li class="${r?r.rein?"ok":"bom":i===S.nr?"na":""}">${r?r.rein:""}</li>`}).join("")}</ol>`;
+const VIS={
+start(){const s=stat(),d=s.sist===dagNr();
+  app.innerHTML=`<div class="topp">${knapper}<button class="rund" data-a="hjelp" aria-label="${T("hjelpTittel")}">?</button></div>
+  <h1 id="logo" aria-label="${T("tittel")}">${[...I.tekster.tittel].map((b,i)=>`<span aria-hidden="true" style="--i:${i}">${b===" "?"&nbsp;":esc(b)}</span>`).join("")}<svg class="lue" viewBox="-30 -46 72 56" aria-hidden="true"><g stroke="#0a2540" stroke-width="3" stroke-linejoin="round"><path fill="#d3222f" d="M-21 0C-18 -26 -6 -40 10 -42C24 -42 34 -30 36 -14L26 -12C22 -20 20 -22 17 -21L21 0Z"/><circle cx="31" cy="-10" r="8" fill="#fff"/><path fill="#fff" d="M-24 -6H24C30 -6 30 7 24 7H-24C-30 7 -30 -6 -24 -6Z"/></g></svg></h1>
+  <p class="ingress"><b>${T("ingressPerle")}</b><br>${T("ingress")}</p>
+  <div class="bunn"><button class="hoved" data-a="start">${d?T("startNytt"):T("start")}</button><div class="to2"><button data-a="lag">${spiller()?av(spiller())+`<span>${esc(spiller().navn)}</span>`:"Velg spiller"}</button><button data-a="toppliste">${T("toppliste")}</button></div>${d?`<p class="lapp">${T("dagens",{rein:s.dagens})}${s.rad>1?` · ${s.rad} dager på rad`:""}</p>`:""}</div>`},
+spill(){const q=spm(),r=S.ferdig?S.res.at(-1):null;
+  app.innerHTML=`<div class="topp">${knapper}${steg()}<output id="spann" aria-label="Reinsdyr i spannet"><span id="antall">${flokk.length||1}</span>${RI}</output></div>`+(r?
+  `<section class="kort svarkort" aria-live="polite"><p>${esc(r.tekst)}</p><h2>${r.navn?esc(r.navn):T(r.grunn)}</h2>${r.rettet?`<p class="note">${T("mente",{svar:r.navn})}</p>`:""}${r.n<0?"":`<span class="merke n${r.n+1}">${esc(I.nivaer[r.n].navn)}</span>`}<p class="pluss" style="font-size:1.6rem">${r.rein>1?T("nyeDyr",{antall:r.rein}):r.rein?T("ettDyr"):T("ingenDyr")}</p>${r.rein?`<div class="dyr" aria-hidden="true">${Array.from({length:r.rein},(_,i)=>RI.replace('class="ri"',`class="ri" style="--i:${i}"`)).join("")}</div>`:""}${r.framme?`<p><b>${T("framme",{sted:r.framme})}</b></p>`:""}<button class="hoved" id="videre" data-a="videre">${S.nr+1<S.ids.length?T("videre"):T("tilSlutt")}</button></section>`:
+  `<section class="kort"><h2 class="spm">${esc(q.tekst)}</h2><div id="luft" role="timer" aria-label="Tid igjen">${"<i></i>".repeat(Math.min(30,I.regler.sekunder))}</div>
+   <form id="skjema" autocomplete="off"><input id="svar" aria-label="${T("felt")}" placeholder="${T("felt")}" value="${esc(S.svar)}" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="80"><button class="hoved">${T("svar")}</button></form>
+   <div class="under"><p id="melding" role="status">${melding}</p><button data-a="hopp">${T("hoppOver")}</button></div></section>`);if(!r)luft()},
+slutt(){const m=sum(),her=stoppet(m),nest=REIS[REIS.indexOf(her)+1];
+  app.innerHTML=`<div class="topp">${knapper}<output id="spann" aria-label="Reinsdyr i spannet"><span id="antall">${m+1}</span>${RI}</output></div>
+  <section class="kort" id="slutt"><div><h2>${T("sluttTittel")}${spiller()?", "+esc(spiller().navn):""}</h2><p class="stort">${esc(her.navn)}</p><p>${nest?T(m?"sluttTekst":"sluttEn",{antall:m+1,neste:nest.navn}):T("sluttPol")}</p></div>
+  <ol class="svar">${S.res.map(r=>`<li><span>${esc(r.tekst)}</span><b>${r.navn?esc(r.navn):T("ingenSvar")}</b><span class="m" style="color:inherit">${r.rein?"+"+r.rein:0} ${RI}</span></li>`).join("")}</ol>
+  <div class="rad"><button class="hoved" data-a="start">${T("startNytt")}</button><button data-a="nesteSp">${T("nesteSpiller")}</button><button data-a="kopierRes">${T("kopier")}</button></div>
+  <div><div class="topp" style="margin-bottom:.5rem"><h2>${T("toppliste")} i dag</h2><button data-a="toppliste">Se hele</button></div><div id="mini">${liste("dag",5)}</div></div></section>`}};
+app.className="";const vis=()=>{app.className=S.skjerm;VIS[S.skjerm]();kb=$("#app .kort")?.getBoundingClientRect().bottom||0};
+function luft(){const l=$("#luft");if(!l)return;const n=l.children.length,igjen=Math.ceil(Math.max(0,S.igjen)/I.regler.sekunder*n);[...l.children].forEach((b,i)=>b.classList.toggle("ute",i>=igjen));l.classList.toggle("snart",S.igjen<=5)}
+let sist=performance.now();
+setInterval(()=>{const n=performance.now(),d=(n-sist)/1000;sist=n;if(S.skjerm!=="spill"||S.ferdig||document.hidden||document.querySelector("dialog[open]"))return; // pause i menyer og når fanen er skjult
+  S.igjen-=Math.min(d,1.5);if(S.igjen<=0)ferdig("",-1,"tidUte");else luft()},200);
+function visHjelp(spill){const ex=I.tekster.hjelpSvar.split(",").map(x=>x.split("=")).map(([a,n])=>[a.trim(),Math.min(12,Math.max(1,+n||1))]);
+  $("#hjelp").innerHTML=`<div><h2>${T("hjelpTittel")}</h2><p>${T("hjelp1",{antall:I.regler.antall,sekunder:I.regler.sekunder})}</p><p>${T("hjelp2")}</p><h3>${T("hjelpEksempel")}</h3><ol class="trapp">${ex.map(([a,n])=>`<li><span>${esc(a)}</span><span role="img" aria-label="${n} reinsdyr">${RI.replace(' role="img" aria-label="reinsdyr"',"").repeat(n)}</span></li>`).join("")}</ol><p>${T("hjelp3")}</p><button class="hoved" data-a="${spill?"skjonnerStart":"lukk"}">${T("skjonner")}</button></div>`;$("#hjelp").showModal()}
+function visMeny(){const s=stat();$("#meny").innerHTML=`<div><div class="topp"><h2>Meny</h2><button class="rund" data-a="lukk" aria-label="Lukk" style="background:#e6eef4">✕</button></div><div class="tall"><div><b>${s.sist>=dagNr()-1?s.rad:0}</b>dager på rad</div><div><b>${s.antall}</b>turer</div><div><b>${s.best}</b>største spann</div></div>
+  <button data-a="menyTopp">${T("toppliste")}</button>${S.skjerm==="spill"?"":`<button data-a="menyLag">Spillere</button>`}<button data-a="menyHjelp">${T("hjelpTittel")}</button><button data-a="rediger">Rediger spørsmål og regler</button>${S.skjerm==="start"?"":'<button data-a="tilStart">Til forsiden</button>'}</div>`;$("#meny").showModal()}
+
+/* ═════════════════════════ REDIGERING ═════════════════════════ */
+const red=$("#red"),inn=$("#redinn");let fane="sporsmal",aapen=null,angre=null,tTid;
+const finn=id=>I.sporsmal.find(q=>q.id===id);
+function toast(t,fn){angre=fn;const e=$("#toast");e.innerHTML=`<span>${esc(t)}</span>${fn?'<button data-a="angre">Angre</button>':""}`;try{e.hidePopover()}catch{}try{e.showPopover()}catch{}clearTimeout(tTid);tTid=setTimeout(()=>{try{e.hidePopover()}catch{}},fn?7000:2500)}
+const FANER={
+sporsmal:()=>`<p class="note">Trykk på et spørsmål for å endre det. Alt lagres med en gang, og klokka står stille mens dere redigerer. Her ser dere også fasiten!</p><div class="rad"><button class="hoved" data-a="nyttSpm">Nytt spørsmål</button></div>
+ ${I.sporsmal.map(q=>`<details class="p" data-id="${esc(q.id)}" ${q.id===aapen?"open":""}><summary><span class="qn">${esc(q.tekst)||"Uten tekst"}</span><small>${svarliste(q).length} svar</small></summary>${q.id!==aapen?"":`<div class="kropp"><label>Spørsmål<input id="qtekst" data-q="1" value="${esc(q.tekst)}" placeholder="Nevn en …" maxlength="120"></label><label class="hake"><input type="checkbox" id="qjul" data-jul="1" ${q.jul?"checked":""}>Julespørsmål</label>${I.nivaer.map((n,i)=>`<label>${n.rein} reinsdyr: ${esc(n.navn)}<textarea id="qs${i}" data-s="${i}" rows="2">${esc(q.svar[i])}</textarea></label>`).join("")}<small>Komma mellom svarene. Skråstrek gir flere skrivemåter av samme svar, for eksempel kålrot/kålrabi.</small><div class="rad"><button data-a="slettSpm">Slett spørsmålet</button></div></div>`}</details>`).join("")}`,
+regler:()=>`<div class="to"><label>Sekunder per spørsmål<input type="number" id="r1" data-r="sekunder" min="30" max="600" value="${I.regler.sekunder}"><small>Minst 30</small></label><label>Spørsmål per tur<input type="number" id="r2" data-r="antall" min="1" max="15" value="${I.regler.antall}"><small>Gjelder fra neste tur</small></label><label>Julespørsmål per tur<input type="number" id="r5" data-r="julesporsmal" min="0" max="15" value="${I.regler.julesporsmal}"></label></div>
+ <label class="hake"><input type="checkbox" id="r3" data-r="godtaSkrivefeil" ${I.regler.godtaSkrivefeil?"checked":""}>Godta små skrivefeil</label>
+ <h2>Rangering</h2><p class="note">Fra det mest opplagte svaret til det sjeldneste.</p>${I.nivaer.map((n,i)=>`<div class="to"><label>Trinn ${i+1}<input id="nn${i}" data-nn="${i}" value="${esc(n.navn)}" maxlength="40"></label><label>Reinsdyr<input type="number" id="nm${i}" data-nm="${i}" min="0" max="20" value="${n.rein}"></label></div>`).join("")}`,
+tekster:()=>`<p class="note">Originalteksten står over hvert felt. Ord i {krøllparentes} byttes ut med riktig verdi.</p>${Object.keys(KONFIG.tekster).map(k=>`<label>${esc(KONFIG.tekster[k])}<input id="t-${k}" data-t="${k}" value="${esc(I.tekster[k])}"></label>`).join("")}`,
+lagre:()=>`<h2>Flytt til en annen maskin</h2><p>Endringene ligger bare i denne nettleseren. Kopier teksten under, og lim den inn samme sted på den andre maskinen.</p><textarea id="ut" rows="6" readonly aria-label="Innholdet som tekst">${esc(JSON.stringify(I))}</textarea><div class="rad"><button class="hoved" data-a="kopier">Kopier alt</button></div>
+ <h2>Hent inn</h2><textarea id="innt" rows="4" aria-label="Lim inn innhold" placeholder="Lim inn teksten fra den andre maskinen"></textarea><div class="rad"><button data-a="hent">Bruk denne teksten</button></div><h2>Begynn på nytt</h2><p>Setter spørsmål, regler og tekster tilbake til originalen.</p><div class="rad"><button data-a="nullstill">Tilbakestill alt</button></div>`};
+function visRed(){document.querySelectorAll(".faner button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===fane));const y=red.scrollTop;inn.innerHTML=FANER[fane]();red.scrollTop=y}
+red.addEventListener("close",()=>{ // spørsmål kan være slettet mens spillet går
+  if(S.skjerm==="spill"){const ok=new Set(klare().map(q=>q.id)),led=stokk([...ok].filter(i=>!S.ids.includes(i)));S.ids=S.ids.map((id,i)=>i<S.res.length||ok.has(id)?id:led.pop()).filter(Boolean);if(S.nr>=S.ids.length)S.skjerm=S.res.length?"slutt":"start";S.igjen=Math.min(S.igjen,I.regler.sekunder)}
+  melding="";document.title=I.tekster.tittel||"Nordover!";vis()});
+async function kopierTekst(t,felt){try{await navigator.clipboard.writeText(t);toast("Kopiert")}catch{if(felt){felt.select();toast("Teksten er merket. Kopier den selv.")}else toast("Fikk ikke kopiert her")}}
+const lukk=()=>document.querySelectorAll("#hjelp[open],#meny[open],#lag[open],#topp[open]").forEach(d=>d.close());
+const H_={start,videre,hopp(){ferdig("",-1,"hoppet")},mente(v){const a=svarliste(spm()).find(s=>s.navn===v);if(a&&!S.ferdig)ferdig(a.navn,a.n,"",true)},
+ lag(){visLag(false)},menyLag(){lukk();visLag(false)},nesteSp(){visLag(true)},velgSp,toppliste(){tegnTopp();$("#topp").showModal()},menyTopp(){lukk();tegnTopp();$("#topp").showModal()},tl(v){tl=v;tegnTopp()},
+ slettSp(id){const p=SP[id];if(!p)return;if($("#lag").dataset.sikker!==id){$("#lag").dataset.sikker=id;const b=[...document.querySelectorAll(".fjern")].find(x=>x.dataset.v===id);b.textContent="Fjern?";b.style.width="auto";b.style.color="#a31522";return}
+  $("#lag").dataset.sikker="";delete SP[id];if(meg===id)meg=null;lagreSp();if(db)db.doc("spillere/"+id).delete().catch(()=>{deling="lese"});tegnLag();if(S.skjerm!=="spill")vis()},hjelp(){visHjelp()},meny:visMeny,lukk,skjonnerStart(){hjelpSett=true;skriv("hjelpSett",true);lukk();start()},menyHjelp(){lukk();visHjelp()},
+ tilStart(){lukk();S={...S,skjerm:"start",ids:[],res:[],nr:0,ferdig:false};reis(0,1600);vis()},
+ rediger(){lukk();S.svar=$("#svar")?.value||"";red.showModal();visRed()},lukkRed(){red.close()},fane(v){fane=v;visRed();red.scrollTop=0},
+ nyttSpm(){const q={id:nyId(),tekst:"",jul:false,svar:KONFIG.nivaer.map(()=>"")};I.sporsmal.unshift(q);aapen=q.id;lagre();visRed();$("#qtekst").focus()},
+ slettSpm(){const i=I.sporsmal.findIndex(q=>q.id===aapen),[q]=I.sporsmal.splice(i,1);aapen=null;lagre();visRed();toast("Spørsmålet er slettet",()=>I.sporsmal.splice(i,0,q))},
+ angre(){angre?.();angre=null;lagre();visRed();try{$("#toast").hidePopover()}catch{}},kopier(){kopierTekst($("#ut").value,$("#ut"))},
+ kopierRes(){kopierTekst(`${I.tekster.tittel} ${S.dagens?new Date().toLocaleDateString("nb-NO",{day:"numeric",month:"long"})+": ":""}${sum()+1} 🦌 og framme ved ${stoppet(sum()).navn}\n${S.res.map(x=>x.rein?"🎄":"😈").join("")}`)},
+ hent(){let d;try{d=JSON.parse($("#innt").value)}catch{}if(!d||!Array.isArray(d.sporsmal))return toast("Teksten kunne ikke leses. Kopier hele på nytt.");const f=I;I=rens(d);lagre();visRed();toast("Innholdet er hentet inn",()=>{I=f})},
+ nullstill(){const f=I;I=rens({});aapen=null;lagre();visRed();toast("Alt er tilbakestilt",()=>{I=f})}};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)H_[b.dataset.a](b.dataset.v)});
+document.addEventListener("submit",e=>{if(e.target.id==="skjema"){e.preventDefault();svar()}else if(e.target.id==="nyspiller"){e.preventDefault();const n=$("#spnavn").value.trim();if(!n)return $("#spnavn").focus();const id="p"+Math.random().toString(36).slice(2,12);SP[id]=rensSp({ver:3,navn:n,farge:+e.target.farge.value});endret(id);velgSp(id)}});
+inn.addEventListener("click",e=>{const s=e.target.closest("summary");if(!s)return;e.preventDefault();const id=s.parentNode.dataset.id;aapen=aapen===id?null:id;visRed();inn.querySelector("details[open]")?.scrollIntoView({block:"nearest"})});
+inn.addEventListener("input",e=>{const el=e.target,d=el.dataset,v=el.type==="checkbox"?el.checked:el.value,q=finn(aapen);
+  if(d.jul)q.jul=v;else if(d.t)I.tekster[d.t]=v;else if(d.r){if(el.type==="number"){if(!(+v>=+el.min&&+v<=+el.max))return;I.regler[d.r]=Math.round(+v)}else I.regler[d.r]=v}
+  else if(d.nn)I.nivaer[d.nn].navn=v;else if(d.nm)I.nivaer[d.nm].rein=Math.min(20,Math.max(0,Math.round(+v||0)));
+  else if(d.q){q.tekst=v;inn.querySelector("details[open] .qn").textContent=v||"Uten tekst"}else if(d.s){q.svar[d.s]=v;inn.querySelector("details[open] summary small").textContent=svarliste(q).length+" svar"}else return;lagre()});
+
+/* Tar vare på spillet hvis visningen laster siden på nytt */
+koble();
+const boot=d=>{if(d?.S&&VIS[d.S.skjerm]&&(d.S.res||[]).every(x=>Number.isFinite(x.rein))){S=d.S;if(S.skjerm==="spill"&&!spm())S.skjerm="start"}document.title=I.tekster.tittel||"Nordover!";kam=kamFra=kamTil=S.skjerm==="start"?0:plass(sum());maal();vis();requestAnimationFrame(ramme)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S:{...S,svar:$("#svar")?.value||""}}));hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
