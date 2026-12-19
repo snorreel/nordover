@@ -60,6 +60,14 @@ textarea{resize:vertical;line-height:1.4}
 @keyframes rampe{0%{transform:translate(60%,50%) rotate(40deg) scale(.4);opacity:0}12%{transform:rotate(-8deg) scale(1.08);opacity:1}18%,84%{transform:none;opacity:1}100%{transform:translate(50%,70%) rotate(30deg) scale(.5);opacity:0}}
 .svarkort .hoved{margin-top:.4rem}
 
+/* Kartet over reisen */
+.kart{margin:0;width:100%;display:grid;gap:.3rem}
+.kart svg{display:block;width:min(100%,calc(22vh*2.44));margin-inline:auto;height:auto;border-radius:16px;background:linear-gradient(#cfe4f3,#a9cfe9)}
+.kart figcaption{font-weight:700;color:var(--svak);font-size:.95rem;text-align:center}
+.kart .st{fill:#fff;stroke:var(--blekk);stroke-width:2}.kart .st.forbi{fill:var(--gul)}
+.kart text{font:800 12px var(--f);fill:var(--blekk);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;opacity:0}
+.kart text.her,.kart text.neste,.kart text.pol{opacity:1}.kart text.neste,.kart text.pol{font-weight:700;fill:var(--svak)}
+#slutt .kart text{font-size:11px}#slutt .kart figcaption{display:none}
 #slutt{display:grid;gap:.9rem;margin-block:auto}
 #slutt .stort{font-size:clamp(2.3rem,9vw,3.6rem);font-weight:900;line-height:1}
 #slutt .svar{list-style:none;margin:0;padding:0}
@@ -199,6 +207,8 @@ const KONFIG = {
     ettDyr: "Ett nytt reinsdyr",
     ingenDyr: "Ingen nye reinsdyr",
     framme: "Dere er framme ved {sted}!",
+    kartNeste: "{antall} reinsdyr til {sted}",
+    kartEtt: "Ett reinsdyr til {sted}",
     videre: "Videre",
     tilSlutt: "Se hvor langt dere kom",
     sluttTittel: "Så langt nord kom dere",
@@ -2117,6 +2127,28 @@ function videre(){if(!S.ferdig)return;S.nr++;S.ferdig=false;S.igjen=I.regler.sek
   vis();app.scrollTop=0;$("#svar")?.focus()}
 const knapper='<button class="rund" data-a="meny" aria-label="Meny">⋯</button>';
 const steg=()=>`<ol id="steg" aria-label="Spørsmål ${Math.min(S.nr+1,S.ids.length)} av ${S.ids.length}">${S.ids.map((_,i)=>{const r=S.res[i];return`<li class="${r?r.rein?"ok":"bom":i===S.nr?"na":""}">${r?r.rein:""}</li>`}).join("")}</ol>`;
+// Kartet: en snirklete rute fra Drøbak til Nordpolen. Sleden flytter seg fra «fra» til «til» reinsdyr
+const KVEI="M26 134C64 136 74 108 112 110S160 124 192 100S236 66 272 76S326 72 344 34";
+function kart(fra,til){const her=stoppet(til),nest=REIS[REIS.indexOf(her)+1],ig=nest?nest.rein-til:0,F=FARGE[spiller()?.farge]||FARGE[0];
+  return`<figure class="kart" data-fra="${fra}" data-til="${til}"><svg viewBox="0 0 380 156" role="img" aria-label="Kart: dere er ved ${esc(her.navn)}${nest?`, neste stopp er ${esc(nest.navn)}`:""}">
+  <g fill="none" stroke-linecap="round" opacity=".55" stroke="#fff" stroke-width="1.6"><path d="M40 40q6-4 12 0t12 0M300 128q6-4 12 0t12 0M150 34q6-4 12 0t12 0"/></g>
+  <g font-weight="900" text-anchor="middle"><path d="M22 34l8-20 8 20-8-5z" fill="var(--blekk)"/><text x="30" y="48" style="opacity:1;font-size:11px">N</text></g>
+  <path d="${KVEI}" fill="none" stroke="#9fbfd6" stroke-width="34" stroke-linecap="round"/><path d="${KVEI}" fill="none" stroke="#f4f9fc" stroke-width="30" stroke-linecap="round"/>
+  <path d="${KVEI}" fill="none" stroke="#8ba0b1" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+  <path class="spor" d="${KVEI}" pathLength="100" fill="none" stroke="var(--oransje)" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100"/>
+  <g class="stopp">${REIS.map((r,i)=>`<circle class="st" r="${i===REIS.length-1?0:5}"/><text class="${r===her?"her":r===nest?"neste":""}${i===REIS.length-1?" pol":""}" text-anchor="middle">${esc(r.navn)}</text>`).join("")}</g>
+  <g transform="translate(344 34)"><path d="M0 0V-26" stroke="var(--blekk)" stroke-width="4" stroke-linecap="round"/><path d="M0 0V-26" stroke="#fff" stroke-width="2.4" stroke-dasharray="3 3"/><path d="M0-34l2.4 5 5.4.6-4 3.7 1 5.3-4.8-2.6-4.8 2.6 1-5.3-4-3.7 5.4-.6z" fill="var(--gul)" stroke="var(--blekk)" stroke-width="1.5" stroke-linejoin="round"/></g>
+  <g class="slede"><circle r="12" fill="${F[0]}" stroke="#fff" stroke-width="3"/><svg x="-8" y="-8" width="16" height="16" style="color:#fff"><use href="#rein"/></svg></g></svg>
+  <figcaption>${nest?ig>1?T("kartNeste",{antall:ig,sted:nest.navn}):T("kartEtt",{sted:nest.navn}):T("sluttPol")}</figcaption></figure>`}
+function kartGo(){const k=$("#app .kart");if(!k)return;const v=k.querySelector(".spor"),L=v.getTotalLength(),n=REIS.length-1,pt=f=>v.getPointAtLength(L*Math.min(1,Math.max(0,f))),
+  fra=plass(+k.dataset.fra)/n,til=plass(+k.dataset.til)/n,st=k.querySelectorAll(".st"),tx=k.querySelectorAll(".stopp text"),sl=k.querySelector(".slede");
+  REIS.forEach((r,i)=>{const p=pt(i/n);st[i].setAttribute("cx",p.x);st[i].setAttribute("cy",p.y);st[i].classList.toggle("forbi",+k.dataset.til>=r.rein);
+    const t=tx[i];if(i===n){t.setAttribute("x",p.x-14);t.setAttribute("y",p.y-12);t.setAttribute("text-anchor","end");return}
+    t.setAttribute("x",Math.min(330,Math.max(44,p.x)));t.setAttribute("y",t.classList.contains("her")?(p.y+31<=152?p.y+31:p.y-21):p.y-14)});
+  const h=k.querySelector("text.her"),ne=k.querySelector("text.neste");if(h&&ne&&+h.getAttribute("y")<+ne.getAttribute("y")+20&&Math.abs(h.getAttribute("x")-ne.getAttribute("x"))<90)ne.setAttribute("y",+ne.getAttribute("y")+40);
+  const sett=f=>{const p=pt(f);sl.setAttribute("transform",`translate(${p.x} ${p.y})`);v.setAttribute("stroke-dasharray",`${f*100} 100`)};
+  if(rolig.matches||fra===til)return sett(til);sett(fra);const t0=performance.now()+350,d=1400;
+  const steg=t=>{if(!sl.isConnected)return;const x=Math.min(1,Math.max(0,(t-t0)/d)),e=x<.5?2*x*x:1-(-2*x+2)**2/2;sett(fra+(til-fra)*e);if(x<1)requestAnimationFrame(steg)};requestAnimationFrame(steg)}
 const VIS={
 start(){const s=stat(),d=s.runde===rundeNr();
   app.innerHTML=`<div class="topp">${knapper}<button class="rund" data-a="hjelp" aria-label="${T("hjelpTittel")}">?</button></div>
@@ -2125,17 +2157,17 @@ start(){const s=stat(),d=s.runde===rundeNr();
   <div class="bunn"><button class="hoved" data-a="start">${d?T("startNytt"):T("start")}</button><div class="to2"><button data-a="lag">${spiller()?av(spiller())+`<span>${esc(spiller().navn)}</span>`:"Velg spiller"}</button><button data-a="toppliste">${T("toppliste")}</button></div><p class="lapp">${d?`${T("dagens",{rein:s.dagens})}${s.rad>1?` · ${s.rad} dager på rad`:""}<br>`:""}${T("nyeSporsmal",{kl:nesteKl()})}</p></div>`},
 spill(){const q=spm(),r=S.ferdig?S.res.at(-1):null;
   app.innerHTML=`<div class="topp">${knapper}${steg()}<output id="spann" aria-label="Reinsdyr i spannet"><span id="antall">${flokk.length||1}</span>${RI}</output></div>`+(r?
-  `<section class="kort svarkort" aria-live="polite"><p>${esc(r.tekst)}</p><h2>${r.navn?esc(r.navn):T(r.grunn)}</h2>${r.rettet?`<p class="note">${T("mente",{svar:r.navn})}</p>`:""}${r.n<0?"":`<span class="merke n${r.n+1}">${esc(I.nivaer[r.n].navn)}</span>`}<p class="pluss" style="font-size:1.6rem">${r.rein>1?T("nyeDyr",{antall:r.rein}):r.rein?T("ettDyr"):T("ingenDyr")}</p>${r.rein?`<div class="dyr" aria-hidden="true">${Array.from({length:r.rein},(_,i)=>RI.replace('class="ri"',`class="ri" style="--i:${i}"`)).join("")}</div>`:""}${r.framme?`<p><b>${T("framme",{sted:r.framme})}</b></p>`:""}<button class="hoved" id="videre" data-a="videre">${S.nr+1<S.ids.length?T("videre"):T("tilSlutt")}</button></section>`:
+  `<section class="kort svarkort" aria-live="polite"><p>${esc(r.tekst)}</p><h2>${r.navn?esc(r.navn):T(r.grunn)}</h2>${r.rettet?`<p class="note">${T("mente",{svar:r.navn})}</p>`:""}${r.n<0?"":`<span class="merke n${r.n+1}">${esc(I.nivaer[r.n].navn)}</span>`}<p class="pluss" style="font-size:1.6rem">${r.rein>1?T("nyeDyr",{antall:r.rein}):r.rein?T("ettDyr"):T("ingenDyr")}</p>${r.rein?`<div class="dyr" aria-hidden="true">${Array.from({length:r.rein},(_,i)=>RI.replace('class="ri"',`class="ri" style="--i:${i}"`)).join("")}</div>`:""}${r.framme?`<p><b>${T("framme",{sted:r.framme})}</b></p>`:""}${kart(sum()-r.rein,sum())}<button class="hoved" id="videre" data-a="videre">${S.nr+1<S.ids.length?T("videre"):T("tilSlutt")}</button></section>`:
   `<section class="kort"><h2 class="spm">${esc(q.tekst)}</h2><div id="luft" role="timer" aria-label="Tid igjen">${"<i></i>".repeat(Math.min(30,I.regler.sekunder))}</div>
    <form id="skjema" autocomplete="off"><input id="svar" aria-label="${T("felt")}" placeholder="${T("felt")}" value="${esc(S.svar)}" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="80"><button class="hoved">${T("svar")}</button></form>
    <div class="under"><p id="melding" role="status">${melding}</p><button data-a="hopp">${T("hoppOver")}</button></div></section>`);if(!r)luft()},
 slutt(){const m=sum(),her=stoppet(m),nest=REIS[REIS.indexOf(her)+1];
   app.innerHTML=`<div class="topp">${knapper}<output id="spann" aria-label="Reinsdyr i spannet"><span id="antall">${m+1}</span>${RI}</output></div>
-  <section class="kort" id="slutt"><div><h2>${T("sluttTittel")}${spiller()?", "+esc(spiller().navn):""}</h2><p class="stort">${esc(her.navn)}</p><p>${nest?T(m?"sluttTekst":"sluttEn",{antall:m+1,neste:nest.navn}):T("sluttPol")}</p></div>
+  <section class="kort" id="slutt"><div><h2>${T("sluttTittel")}${spiller()?", "+esc(spiller().navn):""}</h2><p class="stort">${esc(her.navn)}</p><p>${nest?T(m?"sluttTekst":"sluttEn",{antall:m+1,neste:nest.navn}):T("sluttPol")}</p></div>${kart(0,m)}
   <ol class="svar">${S.res.map(r=>`<li><span>${esc(r.tekst)}</span><b>${r.navn?esc(r.navn):T("ingenSvar")}</b><span class="m" style="color:inherit">${r.rein?"+"+r.rein:0} ${RI}</span></li>`).join("")}</ol>
   <div class="rad"><button class="hoved" data-a="start">${T("startNytt")}</button><button data-a="nesteSp">${T("nesteSpiller")}</button><button data-a="kopierRes">${T("kopier")}</button></div>
   <div><div class="topp" style="margin-bottom:.5rem"><h2>${T("toppliste")} i dag</h2><button data-a="toppliste">Se hele</button></div><div id="mini">${liste("dag",5)}</div></div></section>`}};
-app.className="";const vis=()=>{app.className=S.skjerm;VIS[S.skjerm]();kb=$("#app .kort")?.getBoundingClientRect().bottom||0};
+app.className="";const vis=()=>{app.className=S.skjerm;VIS[S.skjerm]();kartGo();kb=$("#app .kort")?.getBoundingClientRect().bottom||0};
 function luft(){const l=$("#luft");if(!l)return;const n=l.children.length,igjen=Math.ceil(Math.max(0,S.igjen)/I.regler.sekunder*n);[...l.children].forEach((b,i)=>b.classList.toggle("ute",i>=igjen));l.classList.toggle("snart",S.igjen<=5)}
 let sist=performance.now();
 setInterval(()=>{const n=performance.now(),d=(n-sist)/1000;sist=n;if(S.skjerm!=="spill"||S.ferdig||document.hidden||document.querySelector("dialog[open]"))return; // pause i menyer og når fanen er skjult
