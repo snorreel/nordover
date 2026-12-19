@@ -7,7 +7,7 @@ Hver fjerde time (klokka 00, 04, 08, 12, 16 og 20) kommer en ny runde med spørs
 ## Spill
 
 - På nett for alle, uten konto: https://snorreel.github.io/nordover/
-- På claude.ai: https://claude.ai/artifact/J9X8ZabR7osuXfpQetxd1v (den delte topplista virker bare her)
+- På claude.ai: https://claude.ai/artifact/J9X8ZabR7osuXfpQetxd1v (har sin egen delte toppliste, atskilt fra den åpne utgaven)
 - Lokalt: last ned `index.html` og åpne den i en nettleser. Da lagres resultatene bare i den nettleseren.
 
 ## Endre spillet
