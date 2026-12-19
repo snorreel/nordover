@@ -110,7 +110,7 @@ details.p{border:2px solid var(--linje);border-radius:14px}details.p summary{dis
 .dbrikke>span:not(.av){flex:1;display:grid;line-height:1.15;overflow-wrap:anywhere}.dbrikke small{font-weight:600;color:#c9d8e6;font-size:.82rem}.dbrikke .av,.mot .av{width:32px;height:32px;font-size:.95rem;flex:none}.dbrikke>b{white-space:nowrap;font-variant-numeric:tabular-nums}
 #duellinje.slutt .dbrikke{max-width:none}
 .mot{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:#eef3f7;border-radius:14px;padding:.45em .9em;font-weight:700;width:100%}.mot.vent{color:var(--svak)}.mot .av{width:32px;height:32px}
-#videre:disabled{opacity:.45;cursor:default;filter:none}
+#videre[aria-disabled=true]{opacity:.45;cursor:default;filter:none}
 #duell{width:min(92vw,30rem);max-height:92vh;padding:1.2rem}#duell>div{display:grid;gap:.8rem}
 #duell .kode{font-size:3.2rem;font-weight:900;letter-spacing:.25em;text-align:center;line-height:1;font-variant-numeric:tabular-nums}
 #blimed{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;border-top:2px solid var(--linje);padding-top:.9rem}#blimed label{display:grid;gap:4px;font-weight:700}
@@ -135,6 +135,7 @@ details.p{border:2px solid var(--linje);border-radius:14px}details.p summary{dis
 <div class="faner" role="tablist"><button role="tab" data-a="fane" data-v="sporsmal">Spørsmål</button><button role="tab" data-a="fane" data-v="regler">Regler</button><button role="tab" data-a="fane" data-v="tekster">Tekster</button><button role="tab" data-a="fane" data-v="lagre">Lagre og del</button></div></header>
 <div id="redinn"></div></dialog>
 <div id="toast" popover="manual" role="status"></div>
+<p id="tale" class="vh" aria-live="polite"></p>
 
 <script>
 "use strict";
@@ -1830,6 +1831,9 @@ const $=s=>document.querySelector(s),app=$("#app"),kopi=o=>JSON.parse(JSON.strin
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
 const les=k=>{try{return JSON.parse(localStorage.getItem("dypdykk."+k))}catch{return null}};
 const skriv=(k,v)=>{try{localStorage.setItem("dypdykk."+k,JSON.stringify(v))}catch{}};
+const glem=k=>{try{localStorage.removeItem("dypdykk."+k)}catch{}};
+// Kutter en tekst etter n hele tegn, så en emoji aldri deles i to
+const kutt=(s,n)=>[...String(s??"")].slice(0,n).join("");
 let lop=Date.now();const nyId=()=>"s"+(lop++).toString(36),N=KONFIG.nivaer.length;
 // Tekster fra eldre utgaver av spillet. Er de ikke endret av dere, byttes de ut
 const GAMLE={"hjelp1": ["Dere får {antall} spørsmål og {sekunder} sekunder på hvert. Det første svaret vi godkjenner, teller."], "mente": ["Vi skjønte at dere mente {svar}"], "ingress": ["Det første dere kommer på, er sjelden det dypeste."], "ingenSvar": ["Ingen svar"], "ukjent": ["Den har vi ikke på lista. Prøv et annet svar!"], "passert": ["Dere passerte {meter} meter: {sted}."], "tidUte": ["Lysene er slukket!", "Tom for luft!"], "nesteSpiller": ["Neste spiller"], "hvem": ["Hvem skal dykke?"], "hjelp2": ["Jo færre som ville kommet på svaret, jo dypere dykker dere.", "Jo færre som ville kommet på svaret, jo dypere dykker dere. Små skrivefeil gjør ingenting."], "sluttTittel": ["Så dypt kom dere"], "hoppOver": ["Hopp over"], "tittel": ["Dypdykk", "Juledykk"], "tomt": ["Skriv noe først."], "kopier": ["Kopier resultatet"], "skjonner": ["Skjønner!"], "sluttBunn": ["Dere nådde havbunnen. Dypere går det ikke an å komme!"], "hoppet": ["Vi hopper videre"], "toppliste": ["Toppliste"], "ingressPerle": ["Fem spørsmål, fem perler."], "videre": ["Videre"], "perleFunnet": ["Dere fant perla!"], "perlaVar": ["Perla var {svar}"], "sluttNull": ["Dere holdt dere tørre denne gangen."], "hjelpSvar": ["Hund, Kanin, Undulat, Skilpadde, Chinchilla", "Nisselue, Julekule, Rødkål, Amaryllis, Dompap"], "tomListe": ["Ingen har dykket ennå. Bli den første!"], "svar": ["Dykk"], "start": ["Start dagens dykk"], "felt": ["Skriv ett svar"], "startNytt": ["Ta et nytt dykk"], "tilSlutt": ["Se hvor dypt dere kom"], "hjelpEksempel": ["Nevn et kjæledyr", "Nevn noe som er rødt i jula"], "hjelpTittel": ["Slik spiller dere"], "menteDere": ["Mente dere {svar}?"], "dagens": ["Dagens dykk: {meter} m"]};
@@ -1858,6 +1862,7 @@ function rens(d){ // slår lagret innhold sammen med standarden og tåler rare f
 let I;const lagre=()=>{const d={...I,regler:{},tekster:{},avvik:1};for(const k in I.regler)if(I.regler[k]!==KONFIG.regler[k])d.regler[k]=I.regler[k];
   for(const k in I.tekster)if(I.tekster[k]!==KONFIG.tekster[k])d.tekster[k]=I.tekster[k];skriv("innhold",d)};
 const T=(k,v={})=>esc(I.tekster[k]).replace(/\{(\w+)\}/g,(m,n)=>n in v?esc(v[n]):m);
+const ren=(k,v={})=>String(I.tekster[k]??"").replace(/\{(\w+)\}/g,(m,n)=>n in v?String(v[n]):m); // som T, men ren tekst (til opplesing)
 
 /* ═════════════════════════ SVARSJEKK ═════════════════════════ */
 const norm=s=>s.toLowerCase().replace(/[æä]/g,"ae").replace(/[øö]/g,"oe").replace(/å/g,"aa").normalize("NFD").replace(/[^a-z0-9]/g,"");
@@ -2008,12 +2013,14 @@ function stokk(a,r=Math.random){a=[...a];for(let i=a.length-1;i>0;i--){const j=M
 const puljer=()=>{const k=klare(),n=Math.min(I.regler.antall,k.length),a=k.filter(q=>q.jul).map(q=>q.id),b=k.filter(q=>!q.jul).map(q=>q.id);let j=Math.min(I.regler.julesporsmal,n,a.length);j=Math.max(j,n-b.length);return[[a,j],[b,n-j]]};
 // Rundens tur: rundens nummer bestemmer spørsmålene, så alle får de samme. Ingen gjentas før bunken er brukt opp
 function rundensIds(d=rundeNr()){let f=0;const r=()=>(f=(f*16807+11)%2147483647)/2147483647;const ut=puljer().flatMap(([l,n],k)=>{if(!n)return[];const per=Math.floor(l.length/n);f=Math.floor(d/per)*7919+17+k*101;r();return stokk(l,r).slice(d%per*n,d%per*n+n)});f=d*31+7;return stokk(ut,r)}
-function nyeIds(){const b=les("brukt")||[];return stokk(puljer().flatMap(([l,n])=>stokk(l.filter(i=>!b.includes(i))).concat(b.filter(i=>l.includes(i))).slice(0,n)))}
+// Spørsmål dere ikke har hatt på en stund. «unnta» holdes utenfor så langt det er nok spørsmål igjen (duellen tar ikke rundens spørsmål)
+function nyeIds(unnta=[]){const b=les("brukt")||[];return stokk(puljer().flatMap(([l,n])=>{const f=l.filter(i=>!unnta.includes(i)),k=f.length>=n?f:l;
+  return stokk(k.filter(i=>!b.includes(i))).concat(b.filter(i=>k.includes(i))).slice(0,n)}))}
 /* Spillere og toppliste. Alt lagres på enheten. Lista deles også: på claude.ai gjennom sidens egen database,
    ellers gjennom Supabase (se KONFIG.supabase). Ett dokument per spiller: spillere/<id> */
 const TOM={antall:0,best:0,sum:0,rad:0,sist:0,dagens:0,runde:0};
 const rensSp=p=>{if(p&&p.ver!==3)p={navn:p.navn,farge:p.farge}; // meter fra dykkespillet teller ikke som reinsdyr
-  const t=k=>Math.max(0,Math.round(+p?.[k])||0);return{navn:[...String(p?.navn||"Uten navn")].slice(0,24).join(""),farge:t("farge")%FARGE.length,antall:t("antall"),best:t("best"),sum:t("sum"),rad:t("rad"),sist:t("sist"),dagens:t("dagens"),runde:t("runde"),ver:3}}; // navnet kuttes på hele tegn, så en emoji ikke deles i to
+  const t=k=>Math.max(0,Math.round(+p?.[k])||0);return{navn:kutt(p?.navn||"Uten navn",24),farge:t("farge")%FARGE.length,antall:t("antall"),best:t("best"),sum:t("sum"),rad:t("rad"),sist:t("sist"),dagens:t("dagens"),runde:t("runde"),ver:3}}; // navnet kuttes på hele tegn, så en emoji ikke deles i to
 // kilde: hvor den delte lista ligger ("claude", "supabase" eller null før vi vet det / når den ikke finnes)
 // deling: "lokal" (ingen delt liste), "kobler" (venter på første svar), "delt", "frakoblet" (fikk ikke kontakt) eller "lese" (claude.ai uten skrivetilgang)
 let SP=Object.create(null),meg=les("meg"),db=null,kilde=null,deling="lokal";for(const[k,v]of Object.entries(les("spillere")||{}))SP[k]={...rensSp(v),usynk:!!v.usynk};
@@ -2035,28 +2042,31 @@ const endret=id=>{SP[id].usynk=true;lagreSp();send(id)};
 const oppdater=()=>{if($("#topp").open)tegnTopp();if($("#lag").open){const n=$("#spnavn")?.value,f=$("#nyspiller")?.farge?.value;tegnLag();if(n)$("#spnavn").value=n;if(f)$("#nyspiller").farge.value=f}const m=$("#mini");if(m)m.innerHTML=liste("dag",5);if(S.skjerm==="start"&&!document.querySelector("dialog[open]"))vis()};
 /* Supabase: samme grensesnitt som claude.ai-databasen, over vanlige nettkall. Lista hentes hvert 15. sekund,
    og sjeldnere (opptil hvert minutt) når det ikke er kontakt */
+/* Felles nettkall til en Supabase-tabell, brukt av både topplista og duellen. Nøkkel og adresse står bare her.
+   Alle kall gis opp etter 8 sekunder, så et nett som henger, aldri får spillet til å stå fast */
+const tidsavbrudd=ms=>{if(AbortSignal.timeout)return AbortSignal.timeout(ms);const a=new AbortController();setTimeout(()=>a.abort(),ms);return a.signal};
+function rest(tabell){const k=KONFIG.supabase;if(!k?.url||!k?.nokkel)return null;
+  const u=k.url.trim().replace(/\/+$/,"")+"/rest/v1/"+tabell,h={apikey:k.nokkel,"Content-Type":"application/json",...(k.nokkel.startsWith("eyJ")?{Authorization:"Bearer "+k.nokkel}:{})};
+  return(q="",o={})=>fetch(u+q,{cache:"no-store",...o,headers:{...h,...o.headers},signal:tidsavbrudd(8000)}).then(r=>{if(!r.ok)throw Error(r.status);return r})}
+const LAGRE_RAD={Prefer:"resolution=merge-duplicates,return=minimal"}; // lag raden, eller skriv over den med samme id
 function supabase(){
-  const k=KONFIG.supabase;if(!k?.url||!k?.nokkel)return null;
-  const u=k.url.trim().replace(/\/+$/,"")+"/rest/v1/spillere",GRENSE=1000,idAv=p=>p.split("/")[1];
-  const h={apikey:k.nokkel,"Content-Type":"application/json",...(k.nokkel.startsWith("eyJ")?{Authorization:"Bearer "+k.nokkel}:{})};
-  // Alle kall gis opp etter 8 sekunder, så et tregt nett aldri får spillet til å henge
-  const kall=(adr,o={})=>fetch(adr,{...o,headers:{...h,...o.headers},signal:AbortSignal.timeout?.(8000)}).then(r=>{if(!r.ok)throw Error(r.status);return r});
-  const post=(p,d)=>kall(u,{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:idAv(p),...d})});
+  const kall=rest("spillere");if(!kall)return null;const GRENSE=1000,idAv=p=>p.split("/")[1];
+  const post=(p,d)=>kall("",{method:"POST",headers:LAGRE_RAD,body:JSON.stringify({id:idAv(p),...d})});
   return{
     // Mangler tabellen kolonnen «runde» (supabase.sql er ikke kjørt på nytt), lagres resten likevel
     doc:p=>({set:d=>post(p,d).catch(e=>{if(e.message!=="400"||!("runde"in d))throw e;const{runde,...r}=d;return post(p,r)}),
-             delete:()=>kall(u+"?id=eq."+encodeURIComponent(idAv(p)),{method:"DELETE"})}),
+             delete:()=>kall("?id=eq."+encodeURIComponent(idAv(p)),{method:"DELETE"})}),
     collection:()=>({onSnapshot(cb,feil){
       let tid=0,pause=15000;
       const hent=()=>{clearTimeout(tid);if(document.hidden)return;
         // De som har spilt sist, kommer først. Er lista full (GRENSE rader), kan noen mangle, og da slettes ingen lokalt
-        kall(u+"?select=*&order=sist.desc,best.desc&limit="+GRENSE).then(r=>r.json()).then(l=>{
+        kall("?select=*&order=sist.desc,best.desc&limit="+GRENSE).then(r=>r.json()).then(l=>{
           if(!Array.isArray(l))throw Error("svar");pause=15000;
           setTimeout(()=>cb({docs:l.map(({id,...d})=>({id,data:()=>d})),metadata:{fromCache:false},avkortet:l.length>=GRENSE}))},
           ()=>{pause=Math.min(60000,pause*2);feil?.()})
         .finally(()=>{clearTimeout(tid);if(!document.hidden)tid=setTimeout(hent,pause)})};
       hent();document.addEventListener("visibilitychange",hent)}})}}
-async function koble(){try{db=cdb=await window.claude?.use?.("db")}catch{}if(cdb&&D)duellLytt();if(db)kilde="claude";else if(db=supabase())kilde="supabase";else return;
+async function koble(){try{db=await window.claude?.use?.("db")}catch{}if(db)kilde="claude";else if(db=supabase())kilde="supabase";else return;
   deling="kobler";oppdater();
   db.collection("spillere").onSnapshot(s=>{
     if(deling==="kobler"||deling==="frakoblet"&&!Object.values(SP).some(p=>p.usynk))deling="delt"; // noe som venter på å bli sendt, avgjør send()
@@ -2084,7 +2094,8 @@ function tegnLag(){const l=synlige().sort((a,b)=>a[1].navn.localeCompare(b[1].na
   $("#lag").innerHTML=`<div><div class="topp"><h2>${T("hvem")}</h2><button class="rund" data-a="lukk" aria-label="Lukk" style="background:#e6eef4">✕</button></div>${l.map(([id,p])=>`<div class="valg"><button data-a="velgSp" data-v="${esc(id)}" class="${id===meg?"meg":""}">${av(p)}<span>${esc(p.navn)}<br><small class="note">${p.runde===rundeNr()?`${p.dagens} reinsdyr denne runden`:"Har ikke kjørt denne runden"}</small></span></button><button class="fjern" data-a="slettSp" data-v="${esc(id)}" aria-label="Fjern ${esc(p.navn)}${db?" for alle":""}">✕</button></div>`).join("")}
   <form id="nyspiller" autocomplete="off"><label>Ny spiller eller nytt lag<input id="spnavn" maxlength="24" placeholder="Navn"></label><fieldset class="farger"><legend>Farge på sleden</legend>${FARGE.map((f,i)=>`<input type="radio" name="farge" value="${i}" style="--c:${f[0]}" aria-label="${f[3]}" ${i===ledig?"checked":""}>`).join("")}</fieldset><button class="hoved">Legg til</button></form></div>`}
 function visLag(s){startEtter=s===true?"start":s||false;tegnLag();$("#lag").showModal();if(!synlige().length)$("#spnavn").focus()}
-function velgSp(id){if(!SP[id])return;meg=id;leggTilMin(id);lagreSp();lukk();if(startEtter)return startEtter==="duell"?visDuell():start();if(S.skjerm!=="spill"){S={...S,skjerm:"start",ids:[],res:[],nr:0,ferdig:false};reis(0,1600)}vis()}
+// Når spilleren velges på vei til en tur eller en duell, tegnes forsiden bak på nytt, så den viser den nye spilleren
+function velgSp(id){if(!SP[id])return;meg=id;leggTilMin(id);lagreSp();lukk();if(startEtter){if(S.skjerm==="start")vis();return startEtter==="duell"?visDuell():start()}if(S.skjerm!=="spill"){S={...S,skjerm:"start",ids:[],res:[],nr:0,ferdig:false};reis(0,1600)}vis()}
 /* Turen som er i gang, lagres på enheten per spiller. Da fortsetter den etter omlasting eller «Til forsiden»,
    og rundens tur kan ikke begynnes på nytt med de samme spørsmålene */
 const turer=()=>{const t=les("turer");return t&&typeof t==="object"&&!Array.isArray(t)?t:{}};
@@ -2092,15 +2103,16 @@ function pagaendeTur(){const t=turer()[meg];if(!spiller()||!t||t.runde!==rundeNr
   if(!Array.isArray(t.ids)||!Array.isArray(t.res)||!Number.isInteger(t.nr)||t.nr<0||t.nr>=t.ids.length||t.res.length!==t.nr+(t.ferdig?1:0))return null;
   if(!t.ids.every(id=>I.sporsmal.some(q=>q.id===id))||!t.res.every(x=>x&&Number.isFinite(x.rein)))return null;
   return{skjerm:"spill",ids:t.ids,nr:t.nr,res:t.res,ferdig:!!t.ferdig,dagens:!!t.dagens,runde:t.runde,svar:String(t.svar||""),igjen:Math.min(I.regler.sekunder,Math.max(0,+t.igjen||0))}}
-function lagreTur(){if(!meg||S.skjerm!=="spill"||S.duell||!S.ids.length)return; // en duell lagres aldri som vanlig tur
+function lagreTur(){if(S.duell)return lagreDuell(); // en duell lagres for seg, aldri som vanlig tur
+  if(!meg||S.skjerm!=="spill"||!S.ids.length)return;
  const t=turer();for(const k in t)if(t[k]?.runde!==rundeNr())delete t[k]; // gamle runder ryddes bort
   t[meg]={ids:S.ids,nr:S.nr,res:S.res,ferdig:S.ferdig,dagens:S.dagens,runde:S.runde,igjen:Math.round(S.igjen*10)/10,svar:$("#svar")?.value??S.svar};skriv("turer",t)}
 const glemTur=()=>{const t=turer();delete t[meg];skriv("turer",t)};
 function start(){if(!spiller())return visLag(true);if(!les("hjelpSett")&&!hjelpSett)return visHjelp(true);
-  const fortsett=pagaendeTur();if(fortsett){S=fortsett;melding="";flokk.length=1;reis(sum(),1800);vis();return $("#svar")?.focus()}
+  const fortsett=pagaendeTur();if(fortsett){S=fortsett;melding="";flokk.length=1;reis(sum(),1800);return vis()}
   const runde=rundeNr(),dagens=stat().runde!==runde,ids=dagens?rundensIds(runde):nyeIds();if(!ids.length)return toast("Legg til minst ett spørsmål under «Rediger»");
   skriv("brukt",(les("brukt")||[]).filter(i=>!ids.includes(i)).concat(ids));
-  S={skjerm:"spill",ids,nr:0,igjen:I.regler.sekunder,ferdig:false,res:[],dagens,runde,svar:""};melding="";flokk.length=1;reis(0,kam>0?1800:1);vis();$("#svar").focus()}
+  S={skjerm:"spill",ids,nr:0,igjen:I.regler.sekunder,ferdig:false,res:[],dagens,runde,svar:""};melding="";flokk.length=1;reis(0,kam>0?1800:1);vis()}
 let hjelpSett=false;
 function svar(){const v=$("#svar").value,q=spm();if(!norm(v))melding=T("tomt");else{const r=sjekk(v,q);if(r?.navn)return ferdig(r.navn,r.n,"",r.rettet);melding=r?`<button data-a="mente" data-v="${esc(r.forslag)}">${T("menteDere",{svar:r.forslag})}</button>`:T("ukjent");const f=$("#skjema");f.classList.remove("rist");f.offsetWidth;f.classList.add("rist");$("#svar").select();if(!r)rampe()}$("#melding").innerHTML=melding}
 /* Rampenissen hopper fram når svaret er feil */
@@ -2115,10 +2127,12 @@ function rampe(tekst){const l=I.tekster.rampenissen.split("|").map(x=>x.trim()).
   <path d="M44 87C54 102 76 102 86 85C76 91 56 92 44 87Z" fill="#7a1420" stroke="#0a2540" stroke-width="3.4" stroke-linejoin="round"/><path d="M60 91H69V97H60Z" fill="#fff"/>
   <g stroke="#0a2540" stroke-width="4" stroke-linejoin="round"><path fill="#1f8a54" d="M24 56C28 24 52 6 84 2C104 0 120 12 122 28L112 32C106 22 96 20 92 22C100 34 104 46 104 56Z"/><path fill="#d3222f" d="M22 52C46 42 82 42 106 52C110 58 108 64 104 65C80 56 48 56 26 65C20 64 18 58 22 52Z"/><circle cx="118" cy="34" r="8" fill="#ffd25a"/></g></svg></div>`);clearTimeout(rTid);rTid=setTimeout(()=>$("#rampe")?.remove(),2900)}
 
-function ferdig(navn,n,grunn="",rettet=false){if(S.ferdig)return;const q=spm();const for0=stoppet(sum()).navn;S.res.push({tekst:q.tekst,navn,n,rein:n<0?0:I.nivaer[n].rein,grunn,rettet});const naa=stoppet(sum()).navn;S.res.at(-1).framme=naa!==for0?naa:"";S.ferdig=true;S.svar="";melding="";reis(sum());vis();if(S.duell)duellSkriv();if(grunn==="tidUte")rampe(I.tekster.rampeTid);setTimeout(()=>$("#videre")?.focus({preventScroll:true}),500)}
+function ferdig(navn,n,grunn="",rettet=false){if(S.ferdig)return;const q=spm();const for0=stoppet(sum()).navn;S.res.push({tekst:q.tekst,navn,n,rein:n<0?0:I.nivaer[n].rein,grunn,rettet});const naa=stoppet(sum()).navn;S.res.at(-1).framme=naa!==for0?naa:"";S.ferdig=true;S.svar="";melding="";si(svarTale(S.res.at(-1)));reis(sum());vis();if(S.duell)duellSkriv();if(grunn==="tidUte")rampe(I.tekster.rampeTid)}
+// Det skjermlesere hører når svaret er avgjort: svaret, trinnet og reinsdyrene (aldri hva det beste svaret ville vært)
+const svarTale=r=>[r.navn||ren(r.grunn),r.n<0?"":I.nivaer[r.n].navn,r.rein>1?ren("nyeDyr",{antall:r.rein}):r.rein?ren("ettDyr"):ren("ingenDyr"),r.framme?ren("framme",{sted:r.framme}):""].filter(Boolean).map(x=>/[.!?…]$/.test(x)?x:x+".").join(" ")
 function videre(){if(!S.ferdig||S.duell&&!duellKan())return;S.nr++;S.ferdig=false;S.igjen=S.duell?.sek||I.regler.sekunder;S.frist=Date.now()+S.igjen*1000;
   if(S.nr>=S.ids.length){S.skjerm="slutt";const s=spiller()||{...TOM},m=sum(),d=dagNr();s.antall++;s.sum+=m;s.best=Math.max(s.best,m+1);if(S.dagens&&s.runde!==S.runde){s.runde=S.runde;s.dagens=m+1;if(s.sist!==d){s.rad=s.sist===d-1?s.rad+1:1;s.sist=d}}if(spiller())endret(meg);if(!S.duell)glemTur()}
-  vis();app.scrollTop=0;$("#svar")?.focus()}
+  vis();app.scrollTop=0}
 const knapper='<button class="rund" data-a="meny" aria-label="Meny">⋯</button>';
 const steg=()=>`<ol id="steg" aria-label="Spørsmål ${Math.min(S.nr+1,S.ids.length)} av ${S.ids.length}">${S.ids.map((_,i)=>{const r=S.res[i];return`<li class="${r?r.rein?"ok":"bom":i===S.nr?"na":""}" aria-label="Spørsmål ${i+1}: ${r?(r.rein===1?"ett reinsdyr":r.rein+" reinsdyr"):i===S.nr?"nå":"senere"}">${r?r.rein:""}</li>`}).join("")}</ol>`;
 // Kartet: en snirklete rute fra Drøbak til Nordpolen. Sleden flytter seg fra «fra» til «til» reinsdyr
@@ -2151,18 +2165,25 @@ start(){const s=stat(),d=s.runde===rundeNr(),t=pagaendeTur();
   <div class="bunn"><button class="hoved" data-a="start">${t?T("fortsett"):d?T("startNytt"):T("start")}</button><div class="to2"><button data-a="lag">${spiller()?av(spiller())+`<span>${esc(spiller().navn)}</span>`:"Velg spiller"}</button><button data-a="toppliste">${T("toppliste")}</button></div>${duellKilde()?'<button class="duellknapp" data-a="duell">Spill mot en venn</button>':""}<p class="lapp">${d?`${T("dagens",{rein:s.dagens})}${s.rad>1?` · ${s.rad} dager på rad`:""}<br>`:""}${T("nyeSporsmal",{kl:nesteKl()})}</p>${d&&!t?`<p class="lapp liten">${T("nyTur")}</p>`:""}</div>`},
 spill(){const q=spm(),r=S.ferdig?S.res.at(-1):null;
   app.innerHTML=`<div class="topp">${knapper}${steg()}<output id="spann" aria-label="Reinsdyr i spannet"><span id="antall">${flokk.length||1}</span>${RI}</output></div>`+(r?
-  `<section class="kort svarkort" aria-live="polite"><p>${esc(r.tekst)}</p><h2>${r.navn?esc(r.navn):T(r.grunn)}</h2>${r.rettet?`<p class="note">${T("mente",{svar:r.navn})}</p>`:""}${r.n<0?"":`<span class="merke n${r.n+1}">${esc(I.nivaer[r.n].navn)}</span>`}<p class="pluss" style="font-size:1.6rem">${r.rein>1?T("nyeDyr",{antall:r.rein}):r.rein?T("ettDyr"):T("ingenDyr")}</p>${r.rein?`<div class="dyr" aria-hidden="true">${Array.from({length:r.rein},(_,i)=>RI.replace('class="ri"',`class="ri" style="--i:${i}"`)).join("")}</div>`:""}${r.framme?`<p><b>${T("framme",{sted:r.framme})}</b></p>`:""}${kart(sum()-r.rein,sum())}<button class="hoved" id="videre" data-a="videre">${S.nr+1<S.ids.length?T("videre"):T("tilSlutt")}</button></section>`:
+  `<section class="kort svarkort"><p>${esc(r.tekst)}</p><h2 id="svarnavn">${r.navn?esc(r.navn):T(r.grunn)}</h2>${r.rettet?`<p class="note">${T("mente",{svar:r.navn})}</p>`:""}${r.n<0?"":`<span class="merke n${r.n+1}">${esc(I.nivaer[r.n].navn)}</span>`}<p class="pluss" style="font-size:1.6rem">${r.rein>1?T("nyeDyr",{antall:r.rein}):r.rein?T("ettDyr"):T("ingenDyr")}</p>${r.rein?`<div class="dyr" aria-hidden="true">${Array.from({length:r.rein},(_,i)=>RI.replace('class="ri"',`class="ri" style="--i:${i}"`)).join("")}</div>`:""}${r.framme?`<p><b>${T("framme",{sted:r.framme})}</b></p>`:""}${kart(sum()-r.rein,sum())}<button class="hoved" id="videre" data-a="videre" aria-describedby="svarnavn">${S.nr+1<S.ids.length?T("videre"):T("tilSlutt")}</button></section>`:
   `<section class="kort"><h2 class="spm" id="spmtekst">${esc(q.tekst)}</h2><div id="luft" aria-hidden="true">${"<i></i>".repeat(Math.min(30,I.regler.sekunder))}</div><p class="vh" id="tidtale" aria-live="polite"></p>
    <form id="skjema" autocomplete="off"><input id="svar" aria-label="${T("felt")}" aria-describedby="spmtekst" placeholder="${T("felt")}" value="${esc(S.svar)}" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="80"><button class="hoved">${T("svar")}</button></form>
    <div class="under"><p id="melding" role="status">${melding}</p><button data-a="hopp">${T("hoppOver")}</button></div></section>`);if(!r)luft()},
 slutt(){if(S.duell)return duellSlutt();const m=sum(),her=stoppet(m),nest=REIS[REIS.indexOf(her)+1];
   app.innerHTML=`<div class="topp">${knapper}<output id="spann" aria-label="Reinsdyr i spannet"><span id="antall">${m+1}</span>${RI}</output></div>
-  <section class="kort" id="slutt"><div><h2>${T("sluttTittel")}${spiller()?", "+esc(spiller().navn):""}</h2><p class="stort">${esc(her.navn)}</p><p>${nest?T(m?"sluttTekst":"sluttEn",{antall:m+1,neste:nest.navn}):T("sluttPol")}</p></div>${kart(0,m)}
+  <section class="kort" id="slutt"><div><h2 tabindex="-1">${T("sluttTittel")}${spiller()?", "+esc(spiller().navn):""}</h2><p class="stort">${esc(her.navn)}</p><p>${nest?T(m?"sluttTekst":"sluttEn",{antall:m+1,neste:nest.navn}):T("sluttPol")}</p></div>${kart(0,m)}
   <ol class="svar">${S.res.map(r=>`<li><span>${esc(r.tekst)}</span><b>${r.navn?esc(r.navn):T("ingenSvar")}</b><span class="m" style="color:inherit">${r.rein?"+"+r.rein:0} ${RI}</span></li>`).join("")}</ol>
   ${S.dagens?"":`<p class="note">${T("ekstraTur")}</p>`}
   <div class="rad"><button class="hoved" data-a="start">${T("startNytt")}</button><button data-a="nesteSp">${T("nesteSpiller")}</button><button data-a="kopierRes">${T("kopier")}</button></div>
   <div><div class="topp" style="margin-bottom:.5rem"><h2>${T("toppliste")} denne runden</h2><button data-a="toppliste">Se hele</button></div><div id="mini">${liste("dag",5)}</div></div></section>`}};
-app.className="";const vis=()=>{app.className=S.skjerm;VIS[S.skjerm]();kartGo();if(S.duell&&S.skjerm==="spill")duellPynt();lagreTur();kb=$("#app .kort")?.getBoundingClientRect().bottom||0};
+/* Fokus styres her. Hadde noe i spillet fokus før skjermen ble tegnet på nytt, får den samme knappen det igjen.
+   Ellers får det viktigste på skjermen fokus: svarfeltet, «Videre» eller overskriften på sluttskjermen */
+const FOKUS={spill:()=>S.ferdig?"#videre":"#svar",slutt:()=>"#slutt h2",start:()=>null};
+const fokusAv=e=>!e||e===document.body||!app.contains(e)?null:e.id?"#"+e.id:e.dataset?.a?`[data-a="${e.dataset.a}"]`:null;
+function fokuser(var_=null){if(document.querySelector("dialog[open]"))return;const v=FOKUS[S.skjerm]?.(),e=(var_&&$("#app "+var_))||(v&&$(v));if(e&&document.activeElement!==e)e.focus({preventScroll:true})}
+app.className="";const vis=()=>{const var_=fokusAv(document.activeElement);app.className=S.skjerm;VIS[S.skjerm]();kartGo();if(S.duell&&S.skjerm==="spill")duellPynt();lagreTur();kb=$("#app .kort")?.getBoundingClientRect().bottom||0;fokuser(var_)};
+/* Opplesing for skjermlesere skjer i ett fast område (#tale), så den blir lest opp én gang. Det som sies tett etter hverandre, slås sammen */
+let siTid,siKo=[];function si(t){if(!t)return;siKo.push(t);clearTimeout(siTid);siTid=setTimeout(()=>{const e=$("#tale"),s=siKo.join(" ");siKo=[];e.textContent="";setTimeout(()=>e.textContent=s,50)},100)}
 let sistSek=0;
 function luft(){const l=$("#luft");if(!l)return;const n=l.children.length,igjen=Math.ceil(Math.max(0,S.igjen)/(S.duell?.sek||I.regler.sekunder)*n);[...l.children].forEach((b,i)=>b.classList.toggle("ute",i>=igjen));l.classList.toggle("snart",S.igjen<=5);
   // Skjermlesere får høre tiden bare ved 20, 10 og 5 sekunder igjen, så det ikke blir mas
@@ -2175,67 +2196,122 @@ setInterval(()=>{const n=performance.now(),d=(n-sist)/1000;sist=n;if(S.skjerm!==
 let turLagret=0;addEventListener("pagehide",lagreTur);document.addEventListener("visibilitychange",()=>{if(document.hidden)lagreTur()});
 function visHjelp(spill){const ex=I.tekster.hjelpSvar.split(",").map(x=>x.split("=")).map(([a,n])=>[a.trim(),Math.min(12,Math.max(1,+n||1))]);
   $("#hjelp").innerHTML=`<div><h2>${T("hjelpTittel")}</h2><p>${T("hjelp1",{antall:I.regler.antall,sekunder:I.regler.sekunder})}</p><p>${T("hjelp2")}</p><h3>${T("hjelpEksempel")}</h3><ol class="trapp">${ex.map(([a,n])=>`<li><span>${esc(a)}</span><span role="img" aria-label="${n} reinsdyr">${RI.replace(' role="img" aria-label="reinsdyr"',"").repeat(n)}</span></li>`).join("")}</ol><p>${T("hjelp3")}</p><button class="hoved" data-a="${spill?"skjonnerStart":"lukk"}">${T("skjonner")}</button></div>`;$("#hjelp").showModal()}
+// Mens et spørsmål er åpent (og i hele duellen) vises ikke «Rediger», for der står fasiten
 function visMeny(){const s=stat();$("#meny").innerHTML=`<div><div class="topp"><h2>Meny</h2><button class="rund" data-a="lukk" aria-label="Lukk" style="background:#e6eef4">✕</button></div><div class="tall"><div><b>${s.sist>=dagNr()-1?s.rad:0}</b>dager på rad</div><div><b>${s.antall}</b>turer</div><div><b>${s.best}</b>største spann</div></div>
-  <button data-a="menyTopp">${T("toppliste")}</button>${S.skjerm==="spill"?"":`<button data-a="menyLag">Spillere</button>`}<button data-a="menyHjelp">${T("hjelpTittel")}</button>${S.duell&&S.skjerm==="spill"?"":'<button data-a="rediger">Rediger spørsmål og regler</button>'}${S.skjerm==="start"?"":'<button data-a="tilStart">Til forsiden</button>'}</div>`;$("#meny").showModal()}
+  <button data-a="menyTopp">${T("toppliste")}</button>${S.skjerm==="spill"?"":`<button data-a="menyLag">Spillere</button>`}<button data-a="menyHjelp">${T("hjelpTittel")}</button>${S.skjerm==="spill"&&(S.duell||!S.ferdig)?"":'<button data-a="rediger">Rediger spørsmål og regler</button>'}${S.skjerm==="start"?"":'<button data-a="tilStart">Til forsiden</button>'}</div>`;$("#meny").showModal()}
 
 /* ═════════════════════════ DUELL ═════════════════════════
    To spillere mot hverandre. Den ene lager en duell og får en kode, den andre skriver inn koden.
    Hver spiller har sin egen rad (kode+«a» eller kode+«b»), så de aldri skriver over hverandre.
    Radene ligger i Supabase-tabellen «dueller». På claude.ai er duellen skjult. */
-const KODETEGN="ABCDEFGHJKMNPRSTUVWXYZ23456789",PULS=4000,BORTE=25000;
-let D=null; // {kode,plass,rader:{a,b},stopp,puls,motPuls,motSett,skrives,igjen,lobby,feil}
+const KODETEGN="ABCDEFGHJKMNPRSTUVWXYZ23456789",PULS=4000,
+  STILLE=45000,   // så lenge uten livstegn fra den andre før det står at den har vært stille en stund
+  BORTE=120000,   // så lenge uten livstegn før den andre regnes som borte, og dere vinner
+  STARTTID=15000, // ekstra tid den andre får når duellen starter (den kan ha vært i en annen app for å sende koden)
+  HUSK_DUELL=36e5;// en duell som er lagret på enheten, fortsetter etter omlasting i opptil én time
+/* D er duellen på denne enheten (null når det ikke er noen):
+   kode; plass ("a" lager duellen, "b" blir med); oppsett (spørsmålene, bare hos a); rader:{a,b} (siste svar fra serveren);
+   stopp() (stopper hentingen); puls (øker ved hver skriving, så den andre ser at vi er med);
+   motPuls/motSett (den andres siste puls og når den endret seg); hentet (siste gang serveren svarte oss);
+   skrives/igjen (en skriving pågår / en ny skal tas etterpå); skrevet (tid for siste puls); sendt (svar serveren har fått);
+   feil (skrivinger på rad som feilet); lobby ("venter" til den andre har kommet); ute (vi har forlatt duellen);
+   ferdig (duellen er avgjort og alt er sendt, så verken henting eller puls trengs); sagt (det som er lest opp).
+   Selve turen ligger i S.duell: {kode, plass, q, sek, mot (den andres rad, uten oppsett), avgjort (avsluttet før den andre ble ferdig)} */
+let D=null;
 function duellKilde(){
   if(window.claude?.use)return null; // på claude.ai kan bare eieren lagre, så duellen finnes bare på GitHub Pages
-  const k=KONFIG.supabase;if(!k?.url||!k?.nokkel)return null;
-  const u=k.url.trim().replace(/\/+$/,"")+"/rest/v1/dueller",h={apikey:k.nokkel,"Content-Type":"application/json",...(k.nokkel.startsWith("eyJ")?{Authorization:"Bearer "+k.nokkel}:{})},ok=r=>{if(!r.ok)throw Error(r.status);return r};
-  const hent=kode=>fetch(u+"?select=*&kode=eq."+encodeURIComponent(kode),{headers:h,cache:"no-store"}).then(ok).then(r=>r.json());
-  return{hent,skriv:r=>fetch(u,{method:"POST",headers:{...h,Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(r)}).then(ok),
+  const kall=rest("dueller");if(!kall)return null;
+  const hent=kode=>kall("?select=*&kode=eq."+encodeURIComponent(kode)).then(r=>r.json()).then(l=>Array.isArray(l)?l:[]);
+  return{hent,skriv:r=>kall("",{method:"POST",headers:LAGRE_RAD,body:JSON.stringify(r)}),
+    // Henter radene hvert 1,5 sekund (hvert 4. når fanen er skjult). Hvert kall har tidsavbrudd, så hentingen stopper aldri av seg selv
     lytt(kode,cb){let av=false,t=null;const g=()=>{if(av)return;hent(kode).then(l=>{if(!av)cb(l)},()=>{}).finally(()=>{if(!av)t=setTimeout(g,document.hidden?4000:1500)})};g();return()=>{av=true;clearTimeout(t)}}}}
 const tidAv=r=>typeof r?.sett==="number"?r.sett:Date.parse(r?.sett)||0;
-const rensSvar=l=>(Array.isArray(l)?l:[]).slice(0,30).map(x=>({navn:String(x?.navn||"").slice(0,80),rein:Math.min(20,Math.max(0,Math.round(+x?.rein)||0)),n:Math.min(N-1,Math.max(-1,Math.round(+x?.n)||0)),grunn:["tidUte","hoppet"].includes(x?.grunn)?x.grunn:""}));
-const motPlass=()=>D?.plass==="a"?"b":"a";
-const mot=()=>{const r=D?.rader?.[motPlass()];return r?{navn:String(r.navn||"Motstanderen").slice(0,24),farge:(Math.round(+r.farge)||0)%FARGE.length,svar:rensSvar(r.svar),ute:!!r.ute}:null};
+const rensSvar=l=>(Array.isArray(l)?l:[]).slice(0,30).map(x=>({navn:kutt(x?.navn||"",80),rein:Math.min(20,Math.max(0,Math.round(+x?.rein)||0)),n:Math.min(N-1,Math.max(-1,Math.round(+x?.n)||0)),grunn:["tidUte","hoppet"].includes(x?.grunn)?x.grunn:""}));
+const andre=p=>p==="a"?"b":"a";
+const mot=()=>{const r=S.duell?.mot;return r?{navn:kutt(r.navn||"Motstanderen",24)||"Motstanderen",farge:Math.abs(Math.round(+r.farge)||0)%FARGE.length,svar:rensSvar(r.svar),ute:!!r.ute}:null};
 const motFerdig=()=>{const m=mot();return!!m&&!!S.duell&&m.svar.length>=S.duell.q.length};
-const motBorte=()=>{if(!D)return false;const m=mot();if(!m)return Date.now()-D.motSett>BORTE;return!motFerdig()&&(m.ute||Date.now()-D.motSett>BORTE)};
+/* Hvordan det står til med den andre: "ferdig", "ute" (har forlatt duellen), "borte" (lenge uten livstegn), "stille" (en stund uten livstegn) eller "med".
+   Stillheten måles bare fram til siste gang vi selv fikk svar fra serveren, så vårt eget nett eller en låst mobil teller ikke mot den andre */
+function motStatus(){const m=mot();if(m&&motFerdig())return"ferdig";if(m?.ute)return"ute";if(!D||D.kode!==S.duell?.kode)return"med";
+  const stille=D.hentet-D.motSett;return stille>BORTE?"borte":stille>STILLE?"stille":"med"}
 const minId=()=>/^p[a-z0-9]{1,12}$/.test(meg||"")?meg:"pgjest";
-function minRad(){const p=spiller()||{navn:"Uten navn",farge:0};return{id:D.kode+D.plass,kode:D.kode,plass:D.plass,spiller:minId(),navn:p.navn.slice(0,24)||"Uten navn",farge:p.farge,
-  oppsett:D.plass==="a"?D.oppsett:null,svar:(S.duell?.kode===D.kode?S.res:[]).map(r=>({navn:r.navn,rein:r.rein,n:r.n,grunn:r.grunn})),puls:D.puls,ute:!!D.ute}}
-async function duellSkriv(){if(!D)return;const k=duellKilde();if(!k)return;if(D.skrives){D.igjen=true;return}D.skrives=true;D.puls=(D.puls+1)%1e6;
-  try{await k.skriv(minRad());D.feil=0}catch{D.feil=(D.feil||0)+1}D.skrives=false;if(D.igjen){D.igjen=false;duellSkriv()}}
+// Raden vår i «dueller». Formen er den samme som i eldre utgaver, så to ulike utgaver kan spille mot hverandre
+function minRad(d=D){const p=spiller()||{navn:"Uten navn",farge:0};return{id:d.kode+d.plass,kode:d.kode,plass:d.plass,spiller:minId(),navn:kutt(p.navn,24)||"Uten navn",farge:p.farge,
+  oppsett:d.plass==="a"?d.oppsett:null,svar:(S.duell?.kode===d.kode?S.res:[]).map(r=>({navn:r.navn,rein:r.rein,n:r.n,grunn:r.grunn})),puls:d.puls,ute:!!d.ute}}
+async function duellSkriv(){const d=D,k=duellKilde();if(!d||!k)return;if(d.skrives){d.igjen=true;return}d.skrives=true;d.puls=(d.puls+1)%1e6;const rad=minRad(d);
+  try{await k.skriv(rad);d.feil=0;d.sendt=Math.max(d.sendt,rad.svar.length)}catch{d.feil=(d.feil||0)+1}finally{d.skrives=false} // flagget nullstilles alltid, ellers stopper pulsen
+  if(d.igjen&&D===d){d.igjen=false;duellSkriv()}}
 function duellLytt(){const k=duellKilde();if(!k||!D)return;D.stopp?.();const kode=D.kode;D.stopp=k.lytt(kode,l=>{if(D?.kode!==kode)return;const r={a:null,b:null};for(const x of l)if(x?.kode===kode&&(x.plass==="a"||x.plass==="b"))r[x.plass]=x;
-  const m=r[motPlass()];if(m&&m.puls!==D.motPuls){D.motPuls=m.puls;D.motSett=Date.now()}D.rader=r;duellNytt()})}
-function kobleDuell(kode,plass,oppsett){D?.stopp?.();D={kode,plass,oppsett,rader:{a:null,b:null},puls:0,motPuls:null,motSett:Date.now(),lobby:"",ute:false};duellLytt()}
-function forlatDuell(){if(!D)return;D.ute=true;const d=D;duellSkriv().finally(()=>d.stopp?.());D=null}
-setInterval(()=>{if(!D)return;if(Date.now()-(D.skrevet||0)>PULS){D.skrevet=Date.now();duellSkriv()}duellNytt()},1000);
+  // Har vi selv ikke fått svar på en stund (skjult fane, låst mobil, eget nett), teller ikke den tiden som stillhet fra den andre
+  const naa=Date.now(),hull=naa-D.hentet;if(hull>12000)D.motSett+=hull;D.hentet=naa;
+  const m=r[andre(D.plass)];if(m&&m.puls!==D.motPuls){D.motPuls=m.puls;D.motSett=Math.max(D.motSett,naa)}D.rader=r;
+  if(m&&S.duell?.kode===kode)S.duell.mot={navn:m.navn,farge:m.farge,svar:m.svar,ute:m.ute};duellNytt()})}
+function kobleDuell(kode,plass,oppsett){D?.stopp?.();const naa=Date.now();D={kode,plass,oppsett,rader:{a:null,b:null},puls:0,motPuls:null,motSett:naa,hentet:naa,sendt:0,lobby:"",ute:false,sagt:new Set};duellLytt()}
+// Vi gir oss: den andre får beskjed (ute), og duellen glemmes på enheten
+function forlatDuell(){if(!D)return;const d=D,k=duellKilde();D=null;glemDuell();d.ute=true;d.stopp?.();if(k)k.skriv(minRad(d)).catch(()=>{})}
+setInterval(()=>{if(!D||D.ferdig)return;if(Date.now()-(D.skrevet||0)>PULS){D.skrevet=Date.now();duellSkriv()}duellNytt()},1000);
+/* Duellen lagres på enheten, så den fortsetter etter omlasting (mobilen laster ofte fanen på nytt når den har vært i bakgrunnen) */
+function lagreDuell(){if(!D||!meg||D.ferdig)return;const t={kode:D.kode,plass:D.plass,puls:D.puls,meg,lagret:Date.now()};
+  if(D.lobby==="venter")return skriv("duell",{...t,lobby:1,oppsett:D.oppsett});
+  if(S.duell?.kode===D.kode&&!S.duell.avgjort)skriv("duell",{...t,S:{...S,svar:$("#svar")?.value??S.svar}})}
+const glemDuell=()=>glem("duell");
+function hentDuell(){const g=les("duell");if(!g||typeof g!=="object"||!duellKilde()||g.meg!==meg||!spiller()||!(Date.now()-g.lagret<HUSK_DUELL))return null;
+  if(typeof g.kode!=="string"||!/^[A-Z0-9]{4}$/.test(g.kode)||!["a","b"].includes(g.plass))return null;
+  if(g.lobby)return g.plass==="a"&&Array.isArray(g.oppsett?.q)&&g.oppsett.q.length?g:null;
+  const s=g.S,d=s?.duell;if(!s||!d||d.kode!==g.kode||d.plass!==g.plass||!["spill","slutt"].includes(s.skjerm)||!Number.isFinite(s.frist))return null;
+  if(!Array.isArray(d.q)||!d.q.length||!d.q.every(x=>x&&typeof x.tekst==="string"&&Array.isArray(x.svar))||!Number.isInteger(+d.sek))return null;
+  if(!Array.isArray(s.res)||!s.res.every(x=>x&&Number.isFinite(x.rein))||!Number.isInteger(s.nr)||s.nr<0||s.res.length>d.q.length)return null;
+  if(s.skjerm==="spill"&&(s.nr>=d.q.length||s.res.length!==s.nr+(s.ferdig?1:0)))return null;
+  if(s.skjerm==="slutt"&&s.res.length<d.q.length)return null;return g}
+// Ved oppstart: fortsett en lagret duell. Gir "lobby" når vi fortsatt venter på den andre, true for en duell som er i gang
+function fortsettDuell(){const g=hentDuell();if(!g){glemDuell();return false}
+  if(g.lobby){kobleDuell(g.kode,"a",g.oppsett);D.lobby="venter";D.puls=Math.round(+g.puls)||0;return"lobby"}
+  S={...g.S,ids:g.S.duell.q.map((x,i)=>x.id||"d"+i),dagens:false};S.igjen=(S.frist-Date.now())/1000;
+  kobleDuell(g.kode,g.plass,g.plass==="a"?{sek:S.duell.sek,q:S.duell.q}:null);D.puls=Math.round(+g.puls)||0;return true}
 /* Når noe nytt kommer fra den andre: start duellen, eller oppdater det som vises */
 let duellSig="";
 function duellNytt(){if(!D)return;
   if(D.lobby==="venter"&&D.rader.b&&!D.rader.b.ute){D.lobby="";lukkDuell();return startDuell(D.oppsett)}
-  if(!S.duell||S.duell.kode!==D.kode)return;const m=mot(),sig=JSON.stringify([m,motBorte(),S.skjerm,S.ferdig,S.res.length]);if(sig===duellSig)return;duellSig=sig;
+  if(!S.duell||S.duell.kode!==D.kode)return;
+  // Begge er ferdige, og den andre har fått alle svarene våre: da trengs verken henting eller puls lenger
+  if(S.skjerm==="slutt"&&!D.ferdig&&motFerdig()&&D.sendt>=S.duell.q.length){D.ferdig=true;D.stopp?.();glemDuell()}
+  const m=mot(),sig=JSON.stringify([m,motStatus(),S.skjerm,S.ferdig,S.res.length,!!S.duell.avgjort]);if(sig===duellSig)return;duellSig=sig;
   if(S.skjerm==="slutt"){if(!document.querySelector("dialog[open]"))vis();return}if(S.skjerm==="spill")duellPynt()}
-const hvaSvarte=h=>h.navn?esc(h.navn):h.grunn==="tidUte"?"tiden gikk ut":h.grunn==="hoppet"?"hoppet over":T("ingenSvar");
+const hvaSvarteRen=h=>h.navn||(h.grunn==="tidUte"?"tiden gikk ut":h.grunn==="hoppet"?"hoppet over":ren("ingenSvar")),hvaSvarte=h=>esc(hvaSvarteRen(h));
 const tallMot=()=>{const m=mot();return m?m.svar.slice(0,S.res.length).reduce((a,r)=>a+r.rein,0):0};
 const brikke=(p,n,tekst)=>`<span class="dbrikke">${av(p)}<span><b>${esc(p.navn)}</b>${tekst?`<small>${tekst}</small>`:""}</span><b>${n} ${RI}</b></span>`;
+const siEn=(nokkel,t)=>{if(!D||D.sagt.has(nokkel))return;D.sagt.add(nokkel);si(t)}; // leses opp bare første gang
 /* Duell-linja øverst og boksen med den andres svar på svarkortet */
-function duellPynt(){const m=mot();if(!m)return;const meg_=spiller()||{navn:"Dere",farge:0},hans=m.svar[S.nr];
-  const status=motBorte()?(m.ute?"har gitt seg":"er borte"):m.svar.length>S.nr?"har svart":"tenker …";
-  let l=$("#duellinje");if(!l){$("#app>.topp")?.insertAdjacentHTML("afterend",'<div id="duellinje" aria-live="polite"></div>');l=$("#duellinje")}
+function duellPynt(){const m=mot();if(!m)return;const meg_=spiller()||{navn:"Dere",farge:0},hans=m.svar[S.nr],st=motStatus();
+  const status={ute:"har gitt seg",borte:"er borte",stille:"er stille"}[st]||(m.svar.length>S.nr?"har svart":"tenker …");
+  let l=$("#duellinje");if(!l){$("#app>.topp")?.insertAdjacentHTML("afterend",'<div id="duellinje"></div>');l=$("#duellinje")}
   if(l)l.innerHTML=brikke(meg_,sum()+1,"Dere")+brikke(m,tallMot()+1,status);
+  if(st==="ute"||st==="stille"||st==="borte")siEn("st"+st,st==="ute"?`${m.navn} har forlatt duellen. Dere kan fortsette alene.`:st==="borte"?`${m.navn} er borte. Dere kan fortsette alene.`:`${m.navn} har ikke vært med på en stund. Dere kan fortsette alene.`);
   const v=$("#videre");if(!v)return;let b=$("#motboks");if(!b){v.insertAdjacentHTML("beforebegin",'<div id="motboks"></div>');b=$("#motboks")}
   b.innerHTML=hans?`${av(m)}<span><b>${esc(m.navn)}</b>: ${hvaSvarte(hans)}</span><b>${hans.rein?"+"+hans.rein:0} ${RI}</b>`:
-   motBorte()?`<span>${esc(m.navn)} ${m.ute?"har forlatt duellen.":"har ikke vært med på en stund."} Dere kan fortsette alene.</span>`:`<span>Venter på ${esc(m.navn)} …</span>`;
-  b.className=hans?"mot":"mot vent";const klar=!!hans||motBorte();v.disabled=!klar;v.setAttribute("aria-disabled",!klar)}
-function duellSlutt(){const m=mot()||{navn:"Motstanderen",farge:0,svar:[],ute:true},meg_=spiller()||{navn:"Dere",farge:0},a=sum(),b=m.svar.reduce((x,r)=>x+r.rein,0),ferdig_=motFerdig(),borte=!ferdig_&&motBorte();
-  const tittel=!ferdig_&&!borte?`Venter på at ${esc(m.navn)} blir ferdig …`:borte?`${esc(m.navn)} forsvant. Dere vinner duellen!`:a>b?"Dere vant duellen!":a<b?`${esc(m.navn)} vant duellen!`:"Uavgjort!";
+   st==="ute"?`<span>${esc(m.navn)} har forlatt duellen. Dere kan fortsette alene.</span>`:st!=="med"?`<span>${esc(m.navn)} har ikke vært med på en stund. Dere kan fortsette alene.</span>`:`<span>Venter på ${esc(m.navn)} …</span>`;
+  b.className=hans?"mot":"mot vent";const klar=!!hans||st!=="med";
+  v.setAttribute("aria-disabled",String(!klar)); // ikke «disabled»: knappen beholder fokus, og Enter virker når den andre har svart
+  if(hans)siEn("svar"+S.nr,`${m.navn}: ${hvaSvarteRen(hans)}, ${hans.rein===1?"ett reinsdyr":hans.rein+" reinsdyr"}.`)}
+function duellSlutt(){const m=mot()||{navn:"Motstanderen",farge:0,svar:[],ute:true},meg_=spiller()||{navn:"Dere",farge:0},a=sum(),b=m.svar.reduce((x,r)=>x+r.rein,0),st=motStatus(),ferdig_=st==="ferdig";
+  // Bare den som har gitt seg, har vært borte lenge, eller ikke ble ferdig før dere avsluttet, taper uten å bli ferdig.
+  // Er den andre bare stille, venter vi og tilbyr «Avslutt duellen»
+  const avgjort=!ferdig_&&!!S.duell.avgjort,slutt=ferdig_||st==="ute"||st==="borte"||avgjort;
+  const tittel=ferdig_?(a>b?"Dere vant duellen!":a<b?`${m.navn} vant duellen!`:"Uavgjort!"):st==="ute"?`${m.navn} ga seg. Dere vinner duellen!`:st==="borte"?`${m.navn} forsvant. Dere vinner duellen!`:
+    avgjort?`${m.navn} ble ikke ferdig. Dere vinner duellen!`:st==="stille"?`Dere er ferdige. Vi venter litt på ${m.navn} …`:`Venter på at ${m.navn} blir ferdig …`;
+  const hans=ferdig_?stoppet(b).navn:st==="ute"?"ga seg":st==="borte"?"borte":avgjort?"ble ikke ferdig":st==="stille"?"stille en stund":"kjører fortsatt";
   app.innerHTML=`<div class="topp">${knapper}<output id="spann" aria-label="Reinsdyr i spannet"><span id="antall">${a+1}</span>${RI}</output></div>
-  <section class="kort" id="slutt" aria-live="polite"><div><h2>Duellen er ferdig</h2><p class="stort" style="font-size:clamp(1.8rem,7vw,2.8rem)">${tittel}</p>
-  ${ferdig_&&a===b?"<p>Begge spannene er like store.</p>":""}</div><div id="duellinje" class="slutt">${brikke(meg_,a+1,"Dere · "+esc(stoppet(a).navn))}${brikke(m,(ferdig_?b:m.svar.slice(0,S.res.length).reduce((x,r)=>x+r.rein,0))+1,ferdig_?esc(stoppet(b).navn):borte?"borte":"kjører fortsatt")}</div>
-  <ol class="svar">${S.res.map((r,i)=>{const h=m.svar[i];return`<li><span>${esc(r.tekst)}</span><b>${r.navn?esc(r.navn):T("ingenSvar")} <span class="m" style="color:inherit">${r.rein?"+"+r.rein:0} ${RI}</span></b><small>${esc(m.navn)}: ${h?hvaSvarte(h)+` · ${h.rein?"+"+h.rein:0} reinsdyr`:"…"}</small></li>`}).join("")}</ol>
-  <div class="rad"><button class="hoved" data-a="duell">Ny duell</button><button data-a="tilStart">Til forsiden</button></div></section>`}
+  <section class="kort" id="slutt"><div><h2 tabindex="-1">Duellen er ferdig</h2><p class="stort" style="font-size:clamp(1.8rem,7vw,2.8rem)">${esc(tittel)}</p>
+  ${ferdig_&&a===b?"<p>Begge spannene er like store.</p>":""}</div><div id="duellinje" class="slutt">${brikke(meg_,a+1,"Dere · "+esc(stoppet(a).navn))}${brikke(m,(ferdig_?b:tallMot())+1,esc(hans))}</div>
+  <ol class="svar">${S.res.map((r,i)=>{const h=m.svar[i];return`<li><span>${esc(r.tekst)}</span><b>${hvaSvarte(r)} <span class="m" style="color:inherit">${r.rein?"+"+r.rein:0} ${RI}</span></b><small>${esc(m.navn)}: ${h?hvaSvarte(h)+` · ${h.rein?"+"+h.rein:0} reinsdyr`:"…"}</small></li>`}).join("")}</ol>
+  <div class="rad">${!slutt&&st==="stille"?'<button class="hoved" data-a="avsluttDuell">Avslutt duellen</button><button data-a="duell">Ny duell</button>':'<button class="hoved" data-a="duell">Ny duell</button>'}<button data-a="tilStart">Til forsiden</button></div></section>`;
+  siEn("slutt:"+tittel,tittel)}
 function lagKode(){let k="";const a=new Uint32Array(4);crypto.getRandomValues(a);for(const x of a)k+=KODETEGN[x%KODETEGN.length];return k}
-function startDuell(o){const q=(Array.isArray(o?.q)?o.q:[]).filter(x=>x&&typeof x.tekst==="string"&&Array.isArray(x.svar)).map((x,i)=>({id:String(x.id||"d"+i),tekst:x.tekst,svar:x.svar.map(String)})),sek=Math.min(600,Math.max(30,Math.round(+o?.sek)||30));
-  if(!q.length||!D)return;S={skjerm:"spill",ids:q.map(x=>x.id),nr:0,igjen:sek,frist:Date.now()+sek*1000,ferdig:false,res:[],dagens:false,svar:"",duell:{kode:D.kode,plass:D.plass,q,sek}};
-  melding="";duellSig="";flokk.length=1;reis(0,kam>0?1800:1);lukk();lukkDuell();vis();duellSkriv();$("#svar")?.focus()}
+// Spørsmålene kommer fra den andre spilleren, så de renses og begrenses før bruk
+function startDuell(o){const q=(Array.isArray(o?.q)?o.q:[]).filter(x=>x&&typeof x.tekst==="string"&&Array.isArray(x.svar)).slice(0,15).map((x,i)=>({id:kutt(x.id||"d"+i,40),tekst:kutt(x.tekst,120),svar:x.svar.slice(0,N).map(s=>kutt(s,4000))})),sek=Math.min(600,Math.max(30,Math.round(+o?.sek)||30));
+  if(!q.length||!D)return;S={skjerm:"spill",ids:q.map(x=>x.id),nr:0,igjen:sek,frist:Date.now()+sek*1000,ferdig:false,res:[],dagens:false,svar:"",duell:{kode:D.kode,plass:D.plass,q,sek,mot:null}};
+  const m=D.rader[andre(D.plass)];if(m)S.duell.mot={navn:m.navn,farge:m.farge,svar:m.svar,ute:m.ute};D.motSett=Date.now()+STARTTID;
+  melding="";duellSig="";flokk.length=1;reis(0,kam>0?1800:1);lukk();lukkDuell();vis();duellSkriv()}
 /* Dialogen der duellen lages eller man blir med */
 function visDuell(feil=""){if(!spiller())return visLag("duell");const d=$("#duell"),venter=D?.lobby==="venter";
   d.innerHTML=`<div><div class="topp"><h2>Spill mot en venn</h2><button class="rund" data-a="lukkDuell" aria-label="Lukk" style="background:#e6eef4">✕</button></div>${venter?
@@ -2246,12 +2322,12 @@ function visDuell(feil=""){if(!spiller())return visLag("duell");const d=$("#duel
    <p class="note">Dere spiller som ${esc(spiller().navn)}. <button class="lenke" data-a="duellLag">Bytt spiller</button></p>`}
    <p id="dmelding" class="feil" role="alert">${esc(feil)}</p></div>`;if(!d.open)d.showModal();if(!venter)$("#kodefelt")?.focus()}
 function lukkDuell(){const d=$("#duell");if(d.open){d.dataset.stille="1";d.close();d.dataset.stille=""}}
-async function lagDuell(){const k=duellKilde();if(!k)return visDuell("Duell trenger nett. Prøv igjen om litt.");const ids=nyeIds();if(!ids.length)return visDuell("Legg til minst ett spørsmål under «Rediger»");
+async function lagDuell(){const k=duellKilde();if(!k)return visDuell("Duell trenger nett. Prøv igjen om litt.");const ids=nyeIds(rundensIds());if(!ids.length)return visDuell("Legg til minst ett spørsmål under «Rediger»"); // aldri spørsmålene i rundens tur
   const oppsett={sek:I.regler.sekunder,q:ids.map(finn).filter(Boolean).map(({id,tekst,svar})=>({id,tekst,svar}))};$("#dmelding").textContent="Lager duellen …";
   for(let n=0;n<6;n++){const kode=lagKode();let l;try{l=await k.hent(kode)}catch{return visDuell("Fikk ikke kontakt. Sjekk nettet og prøv igjen.")}
     if(l.some(r=>Date.now()-tidAv(r)<864e5))continue;
     skriv("brukt",(les("brukt")||[]).filter(i=>!ids.includes(i)).concat(ids));kobleDuell(kode,"a",oppsett);D.lobby="venter";
-    try{await k.skriv(minRad())}catch{D.stopp?.();D=null;return visDuell("Fikk ikke lagret duellen. Prøv igjen.")}D.skrevet=Date.now();return visDuell()}
+    try{await k.skriv(minRad())}catch{D.stopp?.();D=null;return visDuell("Fikk ikke lagret duellen. Prøv igjen.")}D.skrevet=Date.now();lagreDuell();return visDuell()}
   visDuell("Fant ingen ledig kode. Prøv igjen.")}
 async function bliMed(tekst){const kode=tekst.toUpperCase().replace(/[^A-Z0-9]/g,"");if(kode.length!==4)return visDuell("Koden har fire tegn.");const k=duellKilde();if(!k)return visDuell("Duell trenger nett. Prøv igjen om litt.");
   $("#dmelding").textContent="Ser etter duellen …";let l;try{l=await k.hent(kode)}catch{return visDuell("Fikk ikke kontakt. Sjekk nettet og prøv igjen.")}
@@ -2261,9 +2337,11 @@ async function bliMed(tekst){const kode=tekst.toUpperCase().replace(/[^A-Z0-9]/g
   if(b&&b.spiller!==minId()&&!b.ute)return visDuell("Den duellen har allerede to spillere.");
   kobleDuell(kode,"b",null);D.rader={a,b:null};D.motPuls=a.puls;try{await k.skriv(minRad())}catch{D.stopp?.();D=null;return visDuell("Fikk ikke bli med i duellen. Prøv igjen.")}D.skrevet=Date.now();startDuell(a.oppsett)}
 $("#duell").addEventListener("close",()=>{if($("#duell").dataset.stille)return;if(D?.lobby==="venter")forlatDuell()});
-const duellKan=()=>!!S.duell&&(!!mot()?.svar[S.nr]||motBorte());
-function slippDuell(){if(!D)return;if(S.duell&&S.skjerm==="slutt"&&S.res.length>=S.duell.q.length){D.stopp?.();D=null}else forlatDuell()}
-let cdb=null;
+const duellKan=()=>!!S.duell&&(!!mot()?.svar[S.nr]||motStatus()!=="med");
+// Ut av duellen (ny duell eller til forsiden). Er vi ferdige selv, avsluttes den. Ellers gir vi oss
+function slippDuell(){if(!D)return;if(S.duell&&S.skjerm==="slutt"&&S.res.length>=S.duell.q.length){if(!motFerdig())S.duell.avgjort=true;if(D.sendt<S.res.length)duellSkriv();D.stopp?.();D=null;glemDuell()}else forlatDuell()}
+// «Avslutt duellen» når den andre har vært stille en stund: dere vinner, og ingenting mer hentes
+function avsluttDuell(){if(!S.duell||S.skjerm!=="slutt")return;S.duell.avgjort=true;if(D){if(D.sendt<S.res.length)duellSkriv();D.ferdig=true;D.stopp?.()}glemDuell();duellSig="";vis()}
 
 /* ═════════════════════════ REDIGERING ═════════════════════════ */
 const red=$("#red"),inn=$("#redinn");let fane="sporsmal",aapen=null,angre=null,tTid;
@@ -2271,20 +2349,22 @@ const finn=id=>I.sporsmal.find(q=>q.id===id);
 function toast(t,fn){angre=fn;const e=$("#toast");e.innerHTML=`<span>${esc(t)}</span>${fn?'<button data-a="angre">Angre</button>':""}`;try{e.hidePopover()}catch{}try{e.showPopover()}catch{}clearTimeout(tTid);tTid=setTimeout(()=>{try{e.hidePopover()}catch{}},fn?7000:2500)}
 const FANER={
 sporsmal:()=>`<p class="note">Trykk på et spørsmål for å endre det. Alt lagres med en gang, og klokka står stille mens dere redigerer. Her ser dere også fasiten!</p><div class="rad"><button class="hoved" data-a="nyttSpm">Nytt spørsmål</button></div>
- ${I.sporsmal.map(q=>`<details class="p" data-id="${esc(q.id)}" ${q.id===aapen?"open":""}><summary><span class="qn">${esc(q.tekst)||"Uten tekst"}</span><small>${svarliste(q).length} svar</small></summary>${q.id!==aapen?"":`<div class="kropp"><label>Spørsmål<input id="qtekst" data-q="1" value="${esc(q.tekst)}" placeholder="Nevn en …" maxlength="120"></label><label class="hake"><input type="checkbox" id="qjul" data-jul="1" ${q.jul?"checked":""}>Julespørsmål</label>${I.nivaer.map((n,i)=>`<label>${n.rein} reinsdyr: ${esc(n.navn)}<textarea id="qs${i}" data-s="${i}" rows="2">${esc(q.svar[i])}</textarea></label>`).join("")}<small>Komma mellom svarene. Skråstrek gir flere skrivemåter av samme svar, for eksempel kålrot/kålrabi.</small><div class="rad"><button data-a="slettSpm">Slett spørsmålet</button></div></div>`}</details>`).join("")}`,
+ ${(g=>I.sporsmal.map(q=>`<details class="p" data-id="${esc(q.id)}" ${q.id===aapen?"open":""}><summary><span class="qn">${esc(q.tekst)||"Uten tekst"}</span><small>${q.id===g?"I gang":svarliste(q).length+" svar"}</small></summary>${q.id!==aapen?"":q.id===g?`<div class="kropp"><p>Dette spørsmålet er i gang i turen deres. Svarene vises her når dere har svart på det.</p></div>`:`<div class="kropp"><label>Spørsmål<input id="qtekst" data-q="1" value="${esc(q.tekst)}" placeholder="Nevn en …" maxlength="120"></label><label class="hake"><input type="checkbox" id="qjul" data-jul="1" ${q.jul?"checked":""}>Julespørsmål</label>${I.nivaer.map((n,i)=>`<label>${n.rein} reinsdyr: ${esc(n.navn)}<textarea id="qs${i}" data-s="${i}" rows="2">${esc(q.svar[i])}</textarea></label>`).join("")}<small>Komma mellom svarene. Skråstrek gir flere skrivemåter av samme svar, for eksempel kålrot/kålrabi.</small><div class="rad"><button data-a="slettSpm">Slett spørsmålet</button></div></div>`}</details>`).join(""))(iGang())}`,
 regler:()=>`<div class="to"><label>Sekunder per spørsmål<input type="number" id="r1" data-r="sekunder" min="30" max="600" value="${I.regler.sekunder}"><small>Minst 30</small></label><label>Spørsmål per tur<input type="number" id="r2" data-r="antall" min="1" max="15" value="${I.regler.antall}"><small>Gjelder fra neste tur</small></label><label>Julespørsmål per tur<input type="number" id="r5" data-r="julesporsmal" min="0" max="15" value="${I.regler.julesporsmal}"></label></div>
  <label class="hake"><input type="checkbox" id="r3" data-r="godtaSkrivefeil" ${I.regler.godtaSkrivefeil?"checked":""}>Godta små skrivefeil</label>
  <h2>Rangering</h2><p class="note">Fra det mest opplagte svaret til det sjeldneste.</p>${I.nivaer.map((n,i)=>`<div class="to"><label>Trinn ${i+1}<input id="nn${i}" data-nn="${i}" value="${esc(n.navn)}" maxlength="40"></label><label>Reinsdyr<input type="number" id="nm${i}" data-nm="${i}" min="0" max="20" value="${n.rein}"></label></div>`).join("")}`,
 tekster:()=>`<p class="note">Originalteksten står over hvert felt. Ord i {krøllparentes} byttes ut med riktig verdi.</p>${Object.keys(KONFIG.tekster).map(k=>`<label>${esc(KONFIG.tekster[k])}<input id="t-${k}" data-t="${k}" value="${esc(I.tekster[k])}"></label>`).join("")}`,
 lagre:()=>`<h2>Flytt til en annen maskin</h2><p>Endringene ligger bare i denne nettleseren. Kopier teksten under, og lim den inn samme sted på den andre maskinen.</p><textarea id="ut" rows="6" readonly aria-label="Innholdet som tekst">${esc(JSON.stringify(I))}</textarea><div class="rad"><button class="hoved" data-a="kopier">Kopier alt</button></div>
  <h2>Hent inn</h2><textarea id="innt" rows="4" aria-label="Lim inn innhold" placeholder="Lim inn teksten fra den andre maskinen"></textarea><div class="rad"><button data-a="hent">Bruk denne teksten</button></div><h2>Begynn på nytt</h2><p>Setter spørsmål, regler og tekster tilbake til originalen.</p><div class="rad"><button data-a="nullstill">Tilbakestill alt</button></div>`};
+// Spørsmålet som står åpent i en tur som er satt på pause (via «Til forsiden»). Fasiten til det vises ikke i redigeringen
+function iGang(){if(S.skjerm==="spill"&&!S.ferdig&&!S.duell)return S.ids[S.nr];const t=S.skjerm==="start"?pagaendeTur():null;return t&&!t.ferdig?t.ids[t.nr]:null}
 function visRed(){document.querySelectorAll(".faner button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===fane));const y=red.scrollTop;inn.innerHTML=FANER[fane]();red.scrollTop=y}
 red.addEventListener("close",()=>{ // spørsmål kan være slettet mens spillet går
   if(S.skjerm==="spill"&&!S.duell){const ok=new Set(klare().map(q=>q.id)),led=stokk([...ok].filter(i=>!S.ids.includes(i)));S.ids=S.ids.map((id,i)=>i<S.res.length||ok.has(id)?id:led.pop()).filter(Boolean);if(S.nr>=S.ids.length)S.skjerm=S.res.length?"slutt":"start";S.igjen=Math.min(S.igjen,I.regler.sekunder)}
-  melding="";document.title=I.tekster.tittel||"Nordover!";vis()});
+  melding="";document.title=I.tekster.tittel||"Nordover!";document.activeElement?.blur?.();vis()}); // vis() gir svarfeltet fokus igjen
 async function kopierTekst(t,felt){try{await navigator.clipboard.writeText(t);toast("Kopiert")}catch{if(felt){felt.select();toast("Teksten er merket. Kopier den selv.")}else toast("Fikk ikke kopiert her")}}
 const lukk=()=>document.querySelectorAll("#hjelp[open],#meny[open],#lag[open],#topp[open]").forEach(d=>d.close());
-const H_={start,videre,duell(){slippDuell();visDuell()},lagDuell,lukkDuell(){$("#duell").close()},duellLag(){lukkDuell();visLag("duell")},kopierKode(){if(D)kopierTekst(D.kode)},hopp(){ferdig("",-1,"hoppet")},mente(v){const a=svarliste(spm()).find(s=>s.visning.includes(v));if(a&&!S.ferdig)ferdig(v,a.n,"",true)},
+const H_={start,videre,duell(){slippDuell();visDuell()},lagDuell,avsluttDuell,lukkDuell(){$("#duell").close()},duellLag(){lukkDuell();visLag("duell")},kopierKode(){if(D)kopierTekst(D.kode)},hopp(){ferdig("",-1,"hoppet")},mente(v){const a=svarliste(spm()).find(s=>s.visning.includes(v));if(a&&!S.ferdig)ferdig(v,a.n,"",true)},
  lag(){visLag(false)},menyLag(){lukk();visLag(false)},nesteSp(){visLag(true)},velgSp,toppliste(){tegnTopp();$("#topp").showModal()},menyTopp(){lukk();tegnTopp();$("#topp").showModal()},tl(v){tl=v;tegnTopp()},
  slettSp(id){const p=SP[id];if(!p||kilde!=="claude"&&!egen(id))return;if($("#lag").dataset.sikker!==id){$("#lag").dataset.sikker=id;const b=[...document.querySelectorAll(".fjern")].find(x=>x.dataset.v===id);b.textContent=db?"Fjern for alle?":"Fjern?";b.style.width="auto";b.style.color="#a31522";return}
   $("#lag").dataset.sikker="";delete SP[id];if(meg===id)meg=null;mine=mine.filter(x=>x!==id);skriv("mine",mine);lagreSp();if(db)db.doc("spillere/"+id).delete().catch(feilDeling);tegnLag();if(S.skjerm!=="spill")vis()},hjelp(){visHjelp()},meny:visMeny,lukk,skjonnerStart(){hjelpSett=true;skriv("hjelpSett",true);lukk();start()},menyHjelp(){lukk();visHjelp()},
@@ -2296,7 +2376,7 @@ const H_={start,videre,duell(){slippDuell();visDuell()},lagDuell,lukkDuell(){$("
  kopierRes(){kopierTekst(`${I.tekster.tittel} ${S.dagens?new Date().toLocaleDateString("nb-NO",{day:"numeric",month:"long",timeZone:"Europe/Oslo"})+" kl. "+String(rundeKl()).padStart(2,"0")+": ":""}${sum()+1} 🦌 og framme ved ${stoppet(sum()).navn}\n${S.res.map(x=>x.rein?"🎄":"😈").join("")}`)},
  hent(){let d;try{d=JSON.parse($("#innt").value)}catch{}if(!d||!Array.isArray(d.sporsmal))return toast("Teksten kunne ikke leses. Kopier hele på nytt.");const f=I;I=rens(d);lagre();visRed();toast("Innholdet er hentet inn",()=>{I=f})},
  nullstill(){const f=I;I=rens({});aapen=null;lagre();visRed();toast("Alt er tilbakestilt",()=>{I=f})}};
-document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)H_[b.dataset.a](b.dataset.v)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)H_[b.dataset.a]?.(b.dataset.v)}); // ukjente handlinger gjør ingenting
 document.addEventListener("submit",e=>{if(e.target.id==="skjema"){e.preventDefault();svar()}else if(e.target.id==="blimed"){e.preventDefault();bliMed($("#kodefelt").value)}else if(e.target.id==="nyspiller"){e.preventDefault();const n=$("#spnavn").value.trim();if(!n)return $("#spnavn").focus();const id="p"+Math.random().toString(36).slice(2,12);SP[id]=rensSp({ver:3,navn:n,farge:+e.target.farge.value});leggTilMin(id);endret(id);velgSp(id)}});
 inn.addEventListener("click",e=>{const s=e.target.closest("summary");if(!s)return;e.preventDefault();const id=s.parentNode.dataset.id;aapen=aapen===id?null:id;visRed();inn.querySelector("details[open]")?.scrollIntoView({block:"nearest"})});
 inn.addEventListener("input",e=>{const el=e.target,d=el.dataset,v=el.type==="checkbox"?el.checked:el.value,q=finn(aapen);
@@ -2306,9 +2386,10 @@ inn.addEventListener("input",e=>{const el=e.target,d=el.dataset,v=el.type==="che
 
 /* Tar vare på spillet hvis visningen laster siden på nytt */
 koble();
-const boot=d=>{if(d?.S&&VIS[d.S.skjerm]&&Array.isArray(d.S.ids)&&(d.S.res||[]).every(x=>Number.isFinite(x.rein))){S=d.S;if(S.skjerm==="spill"&&!spm())S.skjerm="start";if(S.duell)kobleDuell(S.duell.kode,S.duell.plass,S.duell.plass==="a"?{sek:S.duell.sek,q:S.duell.q}:null)}
-  else{const t=pagaendeTur();if(t)S=t} // en tur som var i gang da siden ble lastet på nytt
-  document.title=I.tekster.tittel||"Nordover!";kam=kamFra=kamTil=S.skjerm==="start"?0:plass(sum());maal();vis();requestAnimationFrame(ramme)};
+const boot=d=>{let lobby=false;
+  if(d?.S&&!d.S.duell&&VIS[d.S.skjerm]&&Array.isArray(d.S.ids)&&(d.S.res||[]).every(x=>Number.isFinite(x.rein))){S=d.S;if(S.skjerm==="spill"&&!spm())S.skjerm="start"} // claude.ai: der finnes ikke duellen
+  else{const f=fortsettDuell();if(f==="lobby")lobby=true;else if(!f){const t=pagaendeTur();if(t)S=t}} // en duell eller tur som var i gang da siden ble lastet på nytt
+  document.title=I.tekster.tittel||"Nordover!";kam=kamFra=kamTil=S.skjerm==="start"?0:plass(sum());maal();vis();requestAnimationFrame(ramme);if(lobby)visDuell()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S:{...S,svar:$("#svar")?.value||""}}));hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script>
