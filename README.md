@@ -18,7 +18,7 @@ Siden på claude.ai og `index.html` i dette repoet skal alltid være like. Hver 
 
 ## Felles toppliste med Supabase
 
-Den åpne utgaven kan dele toppliste gjennom en gratis Supabase-database:
+Den åpne utgaven deler toppliste gjennom en gratis Supabase-database, og det er satt opp. Slik gjør du det på nytt, for eksempel med et nytt prosjekt:
 
 1. Lag et prosjekt på supabase.com.
 2. Åpne **SQL Editor**, lim inn hele `supabase.sql` og trykk **Run**.

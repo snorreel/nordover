@@ -17,6 +17,10 @@ Eieren vil at alle endringer skal lagres i dette repoet. Derfor:
 
 Hvis artifacten er endret utenfor repoet (for eksempel i appen), les den med `read_artifact` først og legg den inn i repoet før du gjør nye endringer, så ingenting går tapt.
 
+## Felles toppliste (Supabase)
+
+Utenfor claude.ai bruker spillet Supabase-prosjektet `jqsvaqrkwqqsrgnsgdjl` (tabellen `spillere`, oppsett i `supabase.sql`). URL og den offentlige nøkkelen står i `KONFIG.supabase`. Den hemmelige nøkkelen skal aldri inn i repoet. På claude.ai brukes sidens egen database.
+
 ## Regler fra eieren
 
 - Temaet er reinsdyr og julenissen som kommer nærmere Nordpolen. Ikke dykking.
