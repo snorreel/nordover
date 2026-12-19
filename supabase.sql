@@ -13,8 +13,12 @@ create table if not exists public.spillere (
   rad    int  not null default 0 check (rad between 0 and 10000),
   sist   int  not null default 0 check (sist between 0 and 100000),
   dagens int  not null default 0 check (dagens between 0 and 301),
+  runde  int  not null default 0 check (runde between 0 and 10000000),
   ver    int  not null default 3
 );
+
+-- Rundene med nye spørsmål hver fjerde time. Trengs også om tabellen ble laget før rundene kom
+alter table public.spillere add column if not exists runde int not null default 0 check (runde between 0 and 10000000);
 
 alter table public.spillere enable row level security;
 grant select, insert, update, delete on public.spillere to anon;

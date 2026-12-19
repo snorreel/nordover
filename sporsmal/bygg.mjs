@@ -60,7 +60,9 @@ for (const q of sporsmal) {
 }
 
 // Duplikate spørsmål, også mot dem som allerede ligger i spillet
-const iSpillet = [...readFileSync(join(her, "..", "index.html"), "utf8").matchAll(/tekst: "([^"]+)", svar:/g)].map(m => m[1]);
+// Spørsmålene som til-spillet.mjs har lagt inn mellom merkene, er databasen selv og telles ikke
+const spillet = readFileSync(join(her, "..", "index.html"), "utf8").replace(/\n    \/\/ ── SPØRSMÅLSBANKEN ──[\s\S]*?\/\/ ── SPØRSMÅLSBANKEN SLUTT ──/, "");
+const iSpillet = [...spillet.matchAll(/tekst: "([^"]+)", svar:/g)].map(m => m[1]);
 const sett = new Map(iSpillet.map(t => [norm(t), "index.html"]));
 const ider = new Set();
 for (const q of sporsmal) {

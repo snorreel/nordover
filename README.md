@@ -2,6 +2,8 @@
 
 Et norsk ordspill til jul for familie og venner. Dere får fem «Nevn en …»-spørsmål og 30 sekunder på hvert. Jo sjeldnere svaret er, jo flere reinsdyr får julenissen foran sleden. Spannet drar fra Drøbak mot Nordpolen, og rampenissen dukker opp når svaret er feil.
 
+Hver fjerde time (klokka 00, 04, 08, 12, 16 og 20) kommer en ny runde med spørsmål, og alle som spiller i samme runde får de samme spørsmålene.
+
 ## Spill
 
 - På nett for alle, uten konto: https://snorreel.github.io/nordover/
@@ -22,6 +24,7 @@ Den åpne utgaven kan dele toppliste gjennom en gratis Supabase-database:
 
 1. Lag et prosjekt på supabase.com.
 2. Åpne **SQL Editor**, lim inn hele `supabase.sql` og trykk **Run**.
-3. Fyll inn prosjektets URL og den offentlige nøkkelen (publishable/anon) i `KONFIG.supabase` i `index.html`. Bruk aldri secret- eller service_role-nøkkelen.
+3. Har dere kjørt `supabase.sql` før, kjør den én gang til. Den legger til kolonnen for rundene og lar resten stå.
+4. Fyll inn prosjektets URL og den offentlige nøkkelen (publishable/anon) i `KONFIG.supabase` i `index.html`. Bruk aldri secret- eller service_role-nøkkelen.
 
 Står feltene tomme, lagres topplista bare på hver enhet. På claude.ai brukes sidens egen database, så det er to separate lister. Gratisprosjekter på Supabase settes på pause etter en uke uten bruk og må da startes igjen i Supabase.
