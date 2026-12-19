@@ -158,6 +158,14 @@ const KONFIG = {
     { navn: "Nordpolen",      bredde: 90,   rein: 38, bilde: "nordpolen" }
   ],
 
+  // ── FELLES TOPPLISTE PÅ NETT ── fra Supabase: Project Settings → API (eller «Connect»).
+  // Bruk prosjektets URL og den offentlige nøkkelen (publishable/anon), ALDRI secret/service_role.
+  // Står feltene tomme, lagres topplista bare på enheten. På claude.ai brukes sidens egen database.
+  supabase: {
+    url: "",                 // f.eks. "https://abcdefgh.supabase.co"
+    nokkel: ""
+  },
+
   // ── TEKSTER ── {…} byttes ut med riktig verdi
   tekster: {
     tittel: "Nordover!",
@@ -765,7 +773,11 @@ const spiller=()=>SP[meg]||null,stat=()=>spiller()||TOM,lagreSp=()=>{skriv("spil
 const sendes={};async function send(id){if(!db||!SP[id]||sendes[id])return;sendes[id]=1;const{usynk,...d}=SP[id];try{await db.doc("spillere/"+id).set(d);if(SP[id]&&JSON.stringify({...SP[id],usynk:0})===JSON.stringify({...d,usynk:0})){SP[id].usynk=false;lagreSp()}if(deling!=="delt"){deling="delt";oppdater()}delete sendes[id];if(SP[id]?.usynk)send(id)}catch{delete sendes[id];deling="lese";oppdater()}}
 const endret=id=>{SP[id].usynk=true;lagreSp();send(id)};
 const oppdater=()=>{if($("#topp").open)tegnTopp();if($("#lag").open){const n=$("#spnavn")?.value,f=$("#nyspiller")?.farge?.value;tegnLag();if(n)$("#spnavn").value=n;if(f)$("#nyspiller").farge.value=f}const m=$("#mini");if(m)m.innerHTML=liste("dag",5);if(S.skjerm==="start"&&!document.querySelector("dialog[open]"))vis()};
-async function koble(){try{db=await window.claude?.use?.("db")}catch{}if(!db)return;deling="delt";
+/* Supabase: samme grensesnitt som claude.ai-databasen, over vanlige nettkall. Lista hentes på nytt hvert 15. sekund */
+function supabase(){const k=KONFIG.supabase;if(!k?.url||!k?.nokkel)return null;const u=k.url.trim().replace(/\/+$/,"")+"/rest/v1/spillere",h={apikey:k.nokkel,Authorization:"Bearer "+k.nokkel,"Content-Type":"application/json"},ok=r=>{if(!r.ok)throw Error(r.status);return r},idAv=p=>p.split("/")[1];
+  return{doc:p=>({set:d=>fetch(u,{method:"POST",headers:{...h,Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:idAv(p),...d})}).then(ok),delete:()=>fetch(u+"?id=eq."+encodeURIComponent(idAv(p)),{method:"DELETE",headers:h}).then(ok)}),
+   collection:()=>({onSnapshot(cb){const hent=()=>{if(!document.hidden)fetch(u+"?select=*",{headers:h}).then(ok).then(r=>r.json()).then(l=>cb({docs:l.map(({id,...d})=>({id,data:()=>d})),metadata:{fromCache:false}})).catch(()=>{})};hent();setInterval(hent,15000);document.addEventListener("visibilitychange",hent)}})}}
+async function koble(){try{db=await window.claude?.use?.("db")}catch{}db??=supabase();if(!db)return;deling="delt";
   db.collection("spillere").onSnapshot(s=>{const fjern=new Set;s.docs.forEach(d=>{fjern.add(d.id);const n=rensSp(d.data()),l=SP[d.id];if(!l||!l.usynk||n.antall>l.antall)SP[d.id]={...n,usynk:false}});
     if(!s.metadata?.fromCache){for(const id in SP)if(!fjern.has(id)){if(SP[id].usynk)send(id);else delete SP[id]}else if(SP[id].usynk)send(id)}lagreSp();oppdater()},()=>{deling="lese";oppdater()})}
 const av=p=>`<span class="av" style="background:${FARGE[p.farge][1]}" aria-hidden="true">${esc([...p.navn][0]?.toUpperCase()||"?")}</span>`;

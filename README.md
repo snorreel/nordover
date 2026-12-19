@@ -4,7 +4,7 @@ Et norsk ordspill til jul for familie og venner. Dere får fem «Nevn en …»-s
 
 ## Spill
 
-- På nett for alle, uten konto: https://snorreel.github.io/nordover/ (topplista lagres bare på hver enhet)
+- På nett for alle, uten konto: https://snorreel.github.io/nordover/
 - På claude.ai: https://claude.ai/artifact/J9X8ZabR7osuXfpQetxd1v (den delte topplista virker bare her)
 - Lokalt: last ned `index.html` og åpne den i en nettleser. Da lagres resultatene bare i den nettleseren.
 
@@ -15,3 +15,13 @@ Alt innhold (spørsmål, svar, rangering, regler og tekster) ligger i `KONFIG` �
 ## Hvordan endringer lagres
 
 Siden på claude.ai og `index.html` i dette repoet skal alltid være like. Hver gang siden endres, legges den nye utgaven inn her som en commit på `main`. Se `CLAUDE.md`.
+
+## Felles toppliste med Supabase
+
+Den åpne utgaven kan dele toppliste gjennom en gratis Supabase-database:
+
+1. Lag et prosjekt på supabase.com.
+2. Åpne **SQL Editor**, lim inn hele `supabase.sql` og trykk **Run**.
+3. Fyll inn prosjektets URL og den offentlige nøkkelen (publishable/anon) i `KONFIG.supabase` i `index.html`. Bruk aldri secret- eller service_role-nøkkelen.
+
+Står feltene tomme, lagres topplista bare på hver enhet. På claude.ai brukes sidens egen database, så det er to separate lister. Gratisprosjekter på Supabase settes på pause etter en uke uten bruk og må da startes igjen i Supabase.
