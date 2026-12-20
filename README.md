@@ -22,6 +22,14 @@ I den åpne utgaven kan to spillere spille mot hverandre med «Spill mot en venn
 
 Alt innhold (spørsmål, svar, rangering, regler og tekster) ligger i `KONFIG` øverst i skriptet i `index.html`. Det meste kan også endres med «Rediger» i spillets meny.
 
+Hvert spørsmål har en fast `id` som aldri skal endres. Nye spørsmål legges til nederst i spørsmålsbanken.
+
+## Selvtest
+
+Legg til `?selvtest` i adressen (for eksempel `index.html?selvtest`) for å sjekke spillet etter en endring. Den sjekker spørsmålsbanken (faste og unike id-er, ti trinn, at hver skrivemåte gjenkjennes på sitt eget trinn), at «Mente dere …?» alltid kan velges, og at rundene gir de samme spørsmålene som før. Resultatet står i nettleserens konsoll og i en kort melding nederst. Uten `?selvtest` kjører ingenting av dette, og spillerne ser ingen forskjell.
+
+Har dere lagt til spørsmål med vilje, får rundene andre spørsmål, og selvtesten sier fra om det. Oppdater da kontrollverdiene i `KONTROLL` i `index.html`.
+
 ## Hvordan endringer lagres
 
 Siden på claude.ai og `index.html` i dette repoet skal alltid være like. Hver gang siden endres, legges den nye utgaven inn her som en commit på `main`. Se `CLAUDE.md`.
