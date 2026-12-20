@@ -7,8 +7,16 @@ Hver fjerde time (klokka 00, 04, 08, 12, 16 og 20) kommer en ny runde med spørs
 ## Spill
 
 - På nett for alle, uten konto: https://snorreel.github.io/nordover/
-- På claude.ai: https://claude.ai/artifact/J9X8ZabR7osuXfpQetxd1v (den delte topplista virker bare her)
+- På claude.ai: https://claude.ai/artifact/J9X8ZabR7osuXfpQetxd1v (har sin egen delte toppliste, atskilt fra den åpne utgaven)
 - Lokalt: last ned `index.html` og åpne den i en nettleser. Da lagres resultatene bare i den nettleseren.
+
+## Spill mot en venn (duell)
+
+I den åpne utgaven kan to spillere spille mot hverandre med «Spill mot en venn» på forsiden. Den ene lager en duell og får en kode på fire tegn. Den andre skriver inn koden. Begge får de samme spørsmålene, og spannet med flest reinsdyr vinner. Duellen bruker aldri spørsmålene i rundens tur.
+
+- Duellen lagres på enheten, så den fortsetter hvis siden lastes på nytt (i opptil én time).
+- Har den andre ikke vært med på en stund, kan dere fortsette alene. Dere vinner bare hvis den andre har forlatt duellen, har vært borte i over to minutter, eller hvis dere velger «Avslutt duellen».
+- Duellen finnes ikke på claude.ai. Den trenger tabellen `dueller` i Supabase, som lages av `supabase.sql`. Er prosjektet satt opp før duellen kom, må `supabase.sql` kjøres én gang til.
 
 ## Endre spillet
 
