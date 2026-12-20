@@ -30,3 +30,4 @@ Utenfor claude.ai bruker spillet Supabase-prosjektet `jqsvaqrkwqqsrgnsgdjl` (tab
 - Minst 30 sekunder tenketid per spørsmål.
 - Små skrivefeil skal godtas.
 - Topplista viser ulike spillere.
+- En duell teller på Rekord og Totalt, som en vanlig tur.
