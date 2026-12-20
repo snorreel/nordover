@@ -43,4 +43,6 @@ Den åpne utgaven deler toppliste gjennom en gratis Supabase-database, og det er
 3. Har dere kjørt `supabase.sql` før, kjør den én gang til. Den legger til kolonnen for rundene og lar resten stå.
 4. Fyll inn prosjektets URL og den offentlige nøkkelen (publishable/anon) i `KONFIG.supabase` i `index.html`. Bruk aldri secret- eller service_role-nøkkelen.
 
+Alle kan lese topplista, men bare enheten som laget en spiller (eller en plass i en duell), kan endre eller slette den. Hver enhet har en hemmelig, tilfeldig nøkkel som sendes med når den skriver, og databasen tar bare imot skriving gjennom funksjonene i `supabase.sql`. Mister en enhet det den har lagret, mister den også spilleren sin.
+
 Står feltene tomme, lagres topplista bare på hver enhet. På claude.ai brukes sidens egen database, så det er to separate lister. Gratisprosjekter på Supabase settes på pause etter en uke uten bruk og må da startes igjen i Supabase.

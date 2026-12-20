@@ -2126,14 +2126,19 @@ const tidsavbrudd=ms=>{if(AbortSignal.timeout)return AbortSignal.timeout(ms);con
 function rest(tabell){const k=KONFIG.supabase;if(!k?.url||!k?.nokkel)return null;
   const u=k.url.trim().replace(/\/+$/,"")+"/rest/v1/"+tabell,h={apikey:k.nokkel,"Content-Type":"application/json",...(k.nokkel.startsWith("eyJ")?{Authorization:"Bearer "+k.nokkel}:{})};
   return(q="",o={})=>fetch(u+q,{cache:"no-store",...o,headers:{...h,...o.headers},signal:tidsavbrudd(8000)}).then(r=>{if(!r.ok)throw Error(r.status);return r})}
-const LAGRE_RAD={Prefer:"resolution=merge-duplicates,return=minimal"}; // lag raden, eller skriv over den med samme id
+/* Enhetens hemmelige nøkkel. Supabase lar bare enheten som laget en rad (spiller eller duellplass), endre eller slette den.
+   Skriving går derfor gjennom funksjonene lagre_spiller, slett_spiller og skriv_duell, som får nøkkelen med (se supabase.sql) */
+const TEGN="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+function enhetsNokkel(){let k=les("nokkel");if(typeof k==="string"&&/^[A-Za-z0-9]{32}$/.test(k))return k;
+  const b=new Uint8Array(32);crypto.getRandomValues(b);k=[...b].map(x=>TEGN[x%62]).join("");skriv("nokkel",k);return k}
+const rpc=(f,d)=>rest("rpc/"+f)?.("",{method:"POST",body:JSON.stringify({...d,nokkel:enhetsNokkel()})})??Promise.reject(Error("supabase mangler"));
+// Spillere som har fått enhetens nøkkel på serveren. Spillere fra før nøklene kom, sendes én gang, så de får den
+let krevd=les("krevd");if(!Array.isArray(krevd))krevd=[];
 function supabase(){
   const kall=rest("spillere");if(!kall)return null;const GRENSE=1000,idAv=p=>p.split("/")[1];
-  const post=(p,d)=>kall("",{method:"POST",headers:LAGRE_RAD,body:JSON.stringify({id:idAv(p),...d})});
   return{
-    // Mangler tabellen kolonnen «runde» (supabase.sql er ikke kjørt på nytt), lagres resten likevel
-    doc:p=>({set:d=>post(p,d).catch(e=>{if(e.message!=="400"||!("runde"in d))throw e;const{runde,...r}=d;return post(p,r)}),
-             delete:()=>kall("?id=eq."+encodeURIComponent(idAv(p)),{method:"DELETE"})}),
+    doc:p=>({set:d=>rpc("lagre_spiller",{spiller:{id:idAv(p),...d}}).then(r=>{if(!krevd.includes(idAv(p))){krevd.push(idAv(p));skriv("krevd",krevd)}return r}),
+             delete:()=>rpc("slett_spiller",{spiller_id:idAv(p)})}),
     collection:()=>({onSnapshot(cb,feil){
       let tid=0,pause=15000;
       const hent=()=>{clearTimeout(tid);if(document.hidden)return;
@@ -2155,6 +2160,7 @@ async function koble(){try{db=await window.claude?.use?.("db")}catch(e){feil("cl
       // Et svar fra serveren sletter aldri den valgte spilleren eller spillere fra denne enheten.
       // På Supabase sendes de på nytt. På claude.ai kan de være fjernet med vilje av en annen, så der blir de bare liggende her
       if(egen(id)){if(kilde==="supabase")SP[id].usynk=true}else if(!SP[id].usynk)delete SP[id]}
+    if(kilde==="supabase")for(const id in SP)if(egen(id)&&!krevd.includes(id))SP[id].usynk=true; // gir eldre spillere enhetens nøkkel
     for(const id in SP)if(SP[id].usynk)send(id);
     lagreSp();oppdater()},feilDeling)}
 /* ── TOPPLISTA OG SPILLEREN ── */
@@ -2184,15 +2190,21 @@ const navnMerk=()=>kilde==="supabase"?"Navnet vises på den felles topplista. Br
 // Hver person (enhet) har én spiller. Finnes den, kan navn og farge endres. Ellers lages en ny
 function tegnLag(){const p=spiller(),brukt=Object.values(SP).map(x=>x.farge),f=p?p.farge:Math.max(0,FARGE.findIndex((_,i)=>!brukt.includes(i)));
   $("#lag").innerHTML=`<div><div class="topp"><h2>${p?T("egenSpiller"):T("hvem")}</h2><button class="rund" data-a="lukk" aria-label="Lukk" style="background:#e6eef4">✕</button></div>
+  ${!p&&kilde==="claude"&&kjente().length?`<p class="note">Har dere spilt før? Velg spilleren deres:</p>${kjente().map(([id,x])=>`<div class="valg"><button data-a="velgSp" data-v="${esc(id)}">${av(x)}<span>${esc(x.navn)}</span></button></div>`).join("")}<p class="note">Eller lag en ny spiller:</p>`:""}
   ${p?`<div class="valg"><div class="meg">${av(p)}<span>${esc(p.navn)}<br><small class="note">${p.runde===rundeNr()?`${p.dagens} reinsdyr denne runden`:"Har ikke kjørt denne runden"}</small></span></div></div>`:""}
   <form id="nyspiller" autocomplete="off"><label>${p?"Navn":"Navnet deres"}<input id="spnavn" maxlength="24" placeholder="Navn" value="${p?esc(p.navn):""}"${navnMerk()?' aria-describedby="spmerk"':""}></label>${navnMerk()?`<small class="note" id="spmerk">${navnMerk()}</small>`:""}<fieldset class="farger"><legend>Farge på sleden</legend>${FARGE.map((x,i)=>`<input type="radio" name="farge" value="${i}" style="--c:${x[0]}" aria-label="${x[3]}" ${i===f?"checked":""}>`).join("")}</fieldset><p id="lagfeil" class="feil" role="alert"></p><button class="hoved">${p?"Lagre":"Lag spiller"}</button></form>
   <p class="note">${T("enSpiller")}${p?' Vil dere begynne på nytt, kan dere slette spilleren. Da forsvinner den fra topplista.':""}</p>${p?`<div class="rad"><button class="fjern" data-a="slettSp" data-v="${esc(meg)}">Slett spilleren</button></div>`:""}</div>`}
+// På claude.ai deles sidens database bare med dem som har tilgang (familien). Der kan en person som bytter enhet, velge spilleren sin igjen
+const kjente=()=>kilde==="claude"?Object.entries(SP).sort((a,b)=>a[1].navn.localeCompare(b[1].navn,"nb")):[];
 function visLag(s){startEtter=s===true?"start":s||false;tegnLag();$("#lag").showModal();if(!spiller())$("#spnavn").focus()}
 // Etter at spilleren er laget på vei til en tur eller en duell, tegnes forsiden bak på nytt, så den viser den nye spilleren
 function lagreLag(navn,farge){const ny=!spiller(),n=navn.toLocaleLowerCase("nb");
-  if(Object.entries(SP).some(([id,x])=>id!==meg&&x.navn.toLocaleLowerCase("nb")===n)){$("#lagfeil").textContent="Det navnet er tatt. Velg et annet.";return $("#spnavn").focus()}
+  if(Object.entries(SP).some(([id,x])=>id!==meg&&x.navn.toLocaleLowerCase("nb")===n)){$("#lagfeil").textContent=ny&&kjente().length?"Det navnet er tatt. Er det dere, velg spilleren over.":"Det navnet er tatt. Velg et annet.";return $("#spnavn").focus()}
   if(ny){meg="p"+Math.random().toString(36).slice(2,12);SP[meg]=rensSp({ver:3,navn,farge});leggTilMin(meg)}else{SP[meg].navn=navn;SP[meg].farge=farge}
-  endret(meg);lukk();if(ny&&startEtter){if(S.skjerm==="start")vis();return startEtter==="duell"?visDuell():start()}if(S.skjerm!=="spill")vis()}
+  endret(meg);etterLag(ny)}
+function etterLag(ny){lukk();if(ny&&startEtter){if(S.skjerm==="start")vis();return startEtter==="duell"?visDuell():start()}if(S.skjerm!=="spill")vis()}
+// claude.ai: ta i bruk en spiller som finnes i sidens database (for eksempel etter bytte av enhet)
+function velgSp(id){if(kilde!=="claude"||spiller()||!SP[id])return;meg=id;leggTilMin(id);lagreSp();etterLag(true)}
 /* ── TUREN ── */
 /* Turen som er i gang, lagres på enheten per spiller. Da fortsetter den etter omlasting eller «Til forsiden»,
    og rundens tur kan ikke begynnes på nytt med de samme spørsmålene */
@@ -2331,7 +2343,7 @@ const SPILL_H={start,videre,hopp(){ferdig("",-1,"hoppet")},
   S={...S,skjerm:"start",ids:[],res:[],nr:0,ferdig:false,duell:null};reis(0,1600);vis()},
  kopierRes(){const dato=S.dagens?new Date().toLocaleDateString("nb-NO",{day:"numeric",month:"long",timeZone:"Europe/Oslo"})+" kl. "+String(rundeKl()).padStart(2,"0")+": ":"";
   kopierTekst(`${I.tekster.tittel} ${dato}${sum()+1} 🦌 og framme ved ${stoppet(sum()).navn}\n${S.res.map(x=>x.rein?"🎄":"😈").join("")}`)}};
-const SPILLER_H={lag(){visLag(false)},menyLag(){lukk();visLag(false)},lukk(){lukk()},
+const SPILLER_H={velgSp,lag(){visLag(false)},menyLag(){lukk();visLag(false)},lukk(){lukk()},
  toppliste(){tegnTopp();$("#topp").showModal()},menyTopp(){lukk();tegnTopp();$("#topp").showModal()},tl(v){tl=v;tegnTopp()},
  // Bare egen spiller kan slettes. Første trykk spør «Ja, slett spilleren», andre trykk sletter
  slettSp(id){const p=SP[id];if(!p||id!==meg)return;
@@ -2361,7 +2373,7 @@ function duellKilde(){
   if(window.claude?.use)return null; // på claude.ai kan bare eieren lagre, så duellen finnes bare på GitHub Pages
   const kall=rest("dueller");if(!kall)return null;
   const hent=kode=>kall("?select=*&kode=eq."+encodeURIComponent(kode)).then(r=>r.json()).then(l=>Array.isArray(l)?l:[]);
-  return{hent,skriv:r=>kall("",{method:"POST",headers:LAGRE_RAD,body:JSON.stringify(r)}),
+  return{hent,skriv:r=>rpc("skriv_duell",{duell:r}),
     // Henter radene hvert 1,5 sekund (hvert 4. når fanen er skjult). Hvert kall har tidsavbrudd, så hentingen stopper aldri av seg selv
     lytt(kode,cb){let av=false,t=null;const g=()=>{if(av)return;hent(kode).then(l=>{if(!av)cb(l)},e=>feil("duell-henting",e)).finally(()=>{if(!av)t=setTimeout(g,document.hidden?4000:1500)})};g();return()=>{av=true;clearTimeout(t)}}}}
 const tidAv=r=>typeof r?.sett==="number"?r.sett:Date.parse(r?.sett)||0;
@@ -2504,8 +2516,14 @@ regler:()=>`<div class="to"><label>Sekunder per spørsmål<input type="number" i
  <label class="hake"><input type="checkbox" id="r3" data-r="godtaSkrivefeil" ${I.regler.godtaSkrivefeil?"checked":""}>Godta små skrivefeil</label>
  <h2>Rangering</h2><p class="note">Fra det mest opplagte svaret til det sjeldneste.</p>${I.nivaer.map((n,i)=>`<div class="to"><label>Trinn ${i+1}<input id="nn${i}" data-nn="${i}" value="${esc(n.navn)}" maxlength="40"></label><label>Reinsdyr<input type="number" id="nm${i}" data-nm="${i}" min="0" max="20" value="${n.rein}"></label></div>`).join("")}`,
 tekster:()=>`<p class="note">Originalteksten står over hvert felt. Ord i {krøllparentes} byttes ut med riktig verdi.</p>${Object.keys(KONFIG.tekster).map(k=>`<label>${esc(KONFIG.tekster[k])}<input id="t-${k}" data-t="${k}" value="${esc(I.tekster[k])}"></label>`).join("")}`,
-lagre:()=>`<h2>Flytt til en annen maskin</h2><p>Endringene ligger bare i denne nettleseren. Kopier teksten under, og lim den inn samme sted på den andre maskinen.</p><textarea id="ut" rows="6" readonly aria-label="Innholdet som tekst">${esc(JSON.stringify(I))}</textarea><div class="rad"><button class="hoved" data-a="kopier">Kopier alt</button></div>
+lagre:()=>`<h2>Flytt til en annen maskin</h2><p>Endringene ligger bare i denne nettleseren. Kopier teksten under, og lim den inn samme sted på den andre maskinen.</p><textarea id="ut" rows="6" readonly aria-label="Innholdet som tekst">${esc(pakk(I))}</textarea><p class="note">Teksten er pakket, så svarene ikke kan leses i den.</p><div class="rad"><button class="hoved" data-a="kopier">Kopier alt</button></div>
  <h2>Hent inn</h2><textarea id="innt" rows="4" aria-label="Lim inn innhold" placeholder="Lim inn teksten fra den andre maskinen"></textarea><div class="rad"><button data-a="hent">Bruk denne teksten</button></div><h2>Begynn på nytt</h2><p>Setter spørsmål, regler og tekster tilbake til originalen.</p><div class="rad"><button data-a="nullstill">Tilbakestill alt</button></div>`};
+/* «Lagre og del»: innholdet pakkes (UTF-8 og base64), så fasiten ikke står lesbart på skjermen.
+   Tekst fra eldre utgaver (ren JSON) kan fortsatt hentes inn */
+const PAKKE="NORDOVER1:";
+function pakk(o){const b=new TextEncoder().encode(JSON.stringify(o));let t="";for(let i=0;i<b.length;i+=8192)t+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return PAKKE+btoa(t)}
+function pakkUt(t){t=t.trim();if(!t.startsWith(PAKKE))return JSON.parse(t);const b=atob(t.slice(PAKKE.length).replace(/\s+/g,""));
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))))}
 // Spørsmålet som står åpent i en tur som er satt på pause (via «Til forsiden»). Fasiten til det vises ikke i redigeringen
 function iGang(){if(S.skjerm==="spill"&&!S.ferdig&&!S.duell)return S.ids[S.nr];const t=S.skjerm==="start"?pagaendeTur():null;return t&&!t.ferdig?t.ids[t.nr]:null}
 function visRed(){document.querySelectorAll(".faner button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===fane));const y=red.scrollTop;inn.innerHTML=FANER[fane]();red.scrollTop=y}
@@ -2522,7 +2540,7 @@ const RED_H={
   toast("Spørsmålet er slettet",()=>I.sporsmal.splice(i,0,q))},
  angre(){angre?.();angre=null;lagre();visRed();try{$("#toast").hidePopover()}catch{}}, // hidePopover finnes ikke i alle nettlesere
  kopier(){kopierTekst($("#ut").value,$("#ut"))},
- hent(){let d;try{d=JSON.parse($("#innt").value)}catch{} // en tekst som ikke kan leses, får en egen melding rett under
+ hent(){let d;try{d=pakkUt($("#innt").value)}catch{} // en tekst som ikke kan leses, får en egen melding rett under
   if(!d||!Array.isArray(d.sporsmal))return toast("Teksten kunne ikke leses. Kopier hele på nytt.");
   const f=I;I=rens(d);lagre();visRed();toast("Innholdet er hentet inn",()=>{I=f})},
  nullstill(){const f=I;I=rens({});aapen=null;lagre();visRed();toast("Alt er tilbakestilt",()=>{I=f})}};
