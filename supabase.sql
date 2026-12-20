@@ -23,7 +23,7 @@ alter table public.spillere add column if not exists runde int not null default 
 
 alter table public.spillere enable row level security;
 -- Bare lesing direkte. Skriving går gjennom funksjonene nederst
-revoke insert, update, delete on public.spillere from anon, authenticated;
+revoke insert, update, delete, truncate, references, trigger on public.spillere from anon, authenticated;
 grant select on public.spillere to anon;
 
 drop policy if exists "alle kan lese" on public.spillere;
@@ -67,7 +67,7 @@ drop function if exists public.dueller_rydd();
 
 alter table public.dueller enable row level security;
 -- Bare lesing direkte. Skriving går gjennom funksjonene nederst
-revoke insert, update, delete on public.dueller from anon, authenticated;
+revoke insert, update, delete, truncate, references, trigger on public.dueller from anon, authenticated;
 grant select on public.dueller to anon;
 
 drop policy if exists "alle kan lese" on public.dueller;
